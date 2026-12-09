@@ -1,0 +1,2312 @@
+
+
+===== PAGE 1 =====
+FRAC Code List© 2026 
+ 
+Page 1 of 18 
+ 
+ 
+ 
+FRAC Code List©* 2026:  
+Fungal control agents sorted by cross-resistance pattern and 
+mode of action 
+(including coding for FRAC Groups on product labels) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Disclaimer 
+ 
+The technical information contained in this publication is provided to CropLife 
+International/RAC members, non-members, the scientific community, and a broader public 
+audience.  
+ 
+While CropLife International and the RACs make every effort to present accurate and 
+reliable information in the guidelines, CropLife International and the RACs do not guarantee 
+the accuracy, completeness, efficacy, timeliness, or correct sequencing of such information. 
+CropLife International and the RACs assume no responsibility for consequences resulting 
+from the use of their information, or in any respect for the content of such information, 
+including but not limited to errors or omissions, the accuracy or reasonableness of factual 
+or scientific assumptions, studies, or conclusions.  
+ 
+Inclusion of active ingredients and products on the RAC Code Lists is based on scientific 
+evaluation of their modes of action; it does not provide any kind of testimonial for the use of 
+a product or a judgment on efficacy. CropLife International and the RACs are not responsible 
+for, and expressly disclaim all liability for, damages of any kind arising out of use, reference 
+to, or reliance on information provided in the guidelines. 
+ 
+Listing of chemical classes or modes of action in any of the CropLife International/RAC 
+recommendations must not be interpreted as approval for use of a compound in a given 
+country. Prior to implementation, each user must determine the current registration status in 
+the country of use and strictly adhere to the uses and instructions approved in that country. 
+ 
+ 
+ 
+
+
+===== PAGE 2 =====
+FRAC Code List© 2026 
+ 
+Page 2 of 18 
+ 
+ 
+INTRODUCTION 
+ 
+The following table lists fungicides, mainly for use in plant protection, according to their mode of 
+action and resistance risk. The most important bactericides are also included. Grouping is considering 
+the biochemical mode of action, but a main driver is to identify cross-resistance patterns between 
+chemistries.  
+ 
+The Table headings are defined as: 
+ 
+MOA Code 
+Different letters (A to P, with added numbers) are used to distinguish fungicide groups according to 
+their biochemical mode of action (MOA) in the biosynthetic pathways of plant pathogens. The 
+grouping was made according to processes in the metabolism starting from nucleic acids synthesis 
+(A) to secondary metabolism, e.g., melanin synthesis (I), followed by host plant defence inducers (P), 
+recent molecules with an unknown mode of action and unknown resistance risk (U, transient status, 
+until information about mode of action and mechanism of resistance becomes available), and 
+chemical multi-site inhibitors (M). Fungicidal compositions of biological origin are grouped 
+according to the main mode of action within the respective pathway categories. A more recently 
+introduced category “Biologicals with multiple modes of action” (BM) is used for agents from 
+biological origin showing multiple mechanisms of action.  
+ 
+Target Site and Code 
+If available, the biochemical mode of action is given. In several cases the precise target site may not 
+be known, however, a grouping within a given pathway / functional cluster is still possible. Grouping 
+can also be made due to cross resistance profiles within a group or in relation to other groups.  
+ 
+Group Name 
+Where known, the `Group Name´ provides additional details on the mode of action (MoA). If limited 
+(or no) information on the MoA is available, the group name is based on the chemical structure of the 
+first important representative in the group and provides information on chemical similarity among 
+chemicals in that group (chemical structure as accepted in literature, e.g., The Pesticide Manual). 
+ 
+Chemical or Biological Group   
+Grouping is based on chemical considerations. Nomenclature is according to IUPAC and Chemical 
+Abstract name. Taxonomic information may be used for agents of biological origin. 
+ 
+Common name  
+BSI/ISO accepted (or proposed) common name for an individual active ingredient expected to appear 
+on the product label as definition of the product. 
+ 
+Comments on Resistance  
+Details are given for the (molecular) mechanism of resistance and the resistance risk. If field- 
+resistance is known to one member of the Group, it is most likely but not exclusively valid that cross-
+resistance to other group members will be present. There is increasing evidence that the degree of 
+cross-resistance can differ between group members and pathogen species or even within species. For 
+the latest information on resistance and cross-resistance status of a pathogen / fungicide combination, 
+it is advised to contact local FRAC representatives, product manufacturer’s representatives or crop 
+protection advisors. The intrinsic risk for resistance evolution to a given fungicide group is estimated 
+to be low, medium, or high according to the principles described in FRAC Monographs 1, 2 and 3. 
+Resistance management is driven by intrinsic risk of fungicide, pathogen risk and agronomic risk (see 
+FRAC pathogen risk list). 
+ 
+
+
+===== PAGE 3 =====
+FRAC Code List© 2026 
+ 
+Page 3 of 18 
+Similar classification lists of fungicides have been published by T. Locke on behalf of FRAG - UK 
+(Fungicide Resistance, August 2001), and by P. Leroux (Classification des fongicides agricoles et 
+résistance, Phytoma, La Défense des Végétaux, No. 554, 43-51, November 2002). 
+ 
+FRAC Code  
+Numbers and letters are used to distinguish the fungicide groups according to their cross-resistance 
+behaviour. This code should be used to define the “FUNGICIDE GROUP” code, e.g., on product 
+labels. The numbers were assigned primarily according to the time of product introduction to the 
+market. The letters refer to P = host plant defence inducers, M = chemical multi-site inhibitors, U = 
+unknown mode of action and unknown resistance risk, and BM = biologicals with multiple modes of 
+action.  Reclassification of compounds based on new research may result in codes to expire. This is 
+most likely in the U - section when the mode of action gets clarified. These codes are not re-used for 
+new groups; a note is added to indicate reclassification into a new code.   
+ 
+Last update: May 2026 
+Next update decisions: March 2027 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+* Disclaimer 
+The FRAC Code List is the property of FRAC and protected by copyright laws. The FRAC Code 
+List may be used for educational purposes without permission from FRAC. Commercial use of this 
+material may only be made with the express, prior, and written permission of FRAC.  
+ 
+ 
+
+
+===== PAGE 4 =====
+FRAC Code List© 2026 
+ 
+Page 4 of 18 
+ 
+ 
+ 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR 
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+A: nucleic acids metabolism and chromatin regulation 
+A1 
+RNA polymerase I
+PA-fungicides 
+ 
+(PhenylAmides) 
+acylalanines 
+benalaxyl 
+benalaxyl-M 
+(=kiralaxyl) 
+furalaxyl 
+metalaxyl 
+metalaxyl-M 
+(=mefenoxam) 
+resistance and cross-resistance 
+well known in various Oomycetes 
+but mechanism unknown 
+ 
+High Risk  
+ 
+see FRAC Phenylamide 
+Guidelines for Resistance 
+Management 
+4 
+oxazolidinones 
+oxadixyl 
+butyrolactones 
+ofurace 
+A2 
+adenosin-
+deaminase 
+ 
+hydroxy-  
+(2-amino-) 
+pyrimidines 
+hydroxy-  
+(2-amino-) pyrimidines
+bupirimate 
+dimethirimol 
+ethirimol 
+resistance and cross-resistance 
+known in powdery mildews 
+ 
+Medium Risk 
+ 
+Resistance Management required
+8 
+A3 
+DNA/RNA 
+synthesis 
+(proposed) 
+heteroaromatics
+isoxazoles 
+hymexazole 
+resistance not known 
+ 
+32 
+isothiazolones 
+octhilinone 
+imino-tosyl 
+pyrimidinone 
+flumetylsulforim 
+ 
+A4 
+DNA 
+topoisomerase 
+type II (gyrase) 
+carboxylic acids 
+carboxylic acids 
+oxolinic acid 
+bactericide, resistance known, 
+risk in fungi unknown 
+ 
+Resistance Management required
+31 
+ 
+A5 
+inhibition of 
+dihydroorotate 
+dehydrogenase 
+within de novo 
+pyrimidine 
+biosynthesis 
+ 
+DHODHI-
+fungicides 
+phenyl-propanol 
+ipflufenoquin 
+Medium to High Risk 
+ 
+Resistance Management required
+52 
+dihydroisoquinoline 
+quinofumelin 
+quinoline amide 
+feneptamidoquin 
+ 
+A6 
+class II histone 
+deacetylase 
+HDAC 
+inhibitors 
+oxadiazol 
+benzamides 
+flufenoxadiazam 
+resistance not known
+ 
+Medium Risk 
+ 
+Resistance Management required
+ 
+56 
+
+
+===== PAGE 5 =====
+FRAC Code List© 2026 
+ 
+Page 5 of 18 
+ 
+ 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR 
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME 
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+B: Cytoskeleton and motor protein 
+B1 
+tubulin 
+polymerization 
+MBC-fungicides 
+ 
+(Methyl 
+Benzimidazole 
+Carbamates) 
+benzimidazoles 
+benomyl 
+carbendazim 
+fuberidazole 
+thiabendazole 
+resistance common in many 
+fungal species, several target site 
+mutations, mostly E198A/G/K, 
+F200Y in β-tubulin gene 
+positive cross-resistance between 
+the group members, negative 
+cross-resistance to  
+N-phenyl carbamates 
+High Risk 
+ 
+see FRAC Benzimidazole 
+Guidelines for Resistance 
+Management 
+1 
+thiophanates 
+thiophanate 
+thiophanate-methyl
+B2 
+tubulin 
+polymerization 
+N-phenyl 
+carbamates 
+N-phenyl 
+carbamates 
+ 
+diethofencarb 
+resistance known, target site 
+mutation E198K, negative cross-
+resistance to benzimidazoles 
+ 
+High Risk 
+ 
+Resistance Management required
+10 
+B3 
+tubulin 
+polymerization 
+benzamides 
+toluamides 
+zoxamide 
+Low to Medium Risk 
+  
+Resistance Management required
+22 
+thiazole 
+carboxamide 
+ethylamino-thiazole- 
+carboxamide 
+ethaboxam 
+B4 
+cell division 
+(unknown site) 
+phenylureas 
+phenylureas 
+pencycuron 
+resistance not known 
+20 
+B5  
+delocalisation of 
+spectrin-like 
+proteins 
+ 
+benzamides 
+pyridinylmethyl-
+benzamides 
+fluopicolide 
+fluopimomide 
+resistant isolates detected in 
+grapevine downy mildew 
+ 
+Medium Risk 
+  
+Resistance Management required
+43 
+B6 
+actin/ myosin/ 
+fimbrin function  
+cyanoacrylates 
+aminocyanoacrylates
+phenamacril 
+resistance known in Fusarium 
+graminearum, target site 
+mutations in the gene coding for 
+myosin-5 found in lab studies 
+ 
+Medium to High Risk 
+ 
+Resistance Management required
+47 
+aryl-phenyl-
+ketones 
+benzophenone 
+metrafenone 
+less sensitive isolates detected in 
+powdery mildews  
+(Blumeria and Sphaerotheca) 
+ 
+Medium Risk 
+ 
+Resistance management required
+ 
+Reclassified from U8 in 2018 
+50 
+benzoylpyridine 
+pyriofenone 
+B7 
+tubulin dynamics 
+modulator 
+pyridazine 
+pyridazine 
+pyridachlometyl 
+High risk 
+53 
+
+
+===== PAGE 6 =====
+FRAC Code List© 2026 
+ 
+Page 6 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+FRAC
+GROUP
+CODE
+C: respiration 
+C1 
+complex I NADH 
+oxido-reductase 
+pyrimidinamines
+pyrimidinamines 
+diflumetorim 
+resistance not known 
+39 
+pyrazole-MET1 
+pyrazole-5-
+carboxamides 
+tolfenpyrad 
+4-benzyloxyimino-
+methyl-pyrazole 
+fenpyroximate 
+Quinazoline 
+quinazoline 
+fenazaquin 
+C2 
+ 
+complex II: 
+succinate-dehydro-
+genase 
+SDHI-fungicides
+  
+(Succinate- 
+dehydrogenase 
+inhibitors) 
+phenyl-benzamides 
+benodanil
+flutolanil 
+mepronil
+resistance known for several 
+fungal species in field populations 
+and lab mutants, 
+target site mutations in sdh gene, 
+e.g., H/Y (or H/L) at 257, 267, 272 
+or P225L, dependent on fungal 
+species 
+  
+Resistance Management required
+ 
+Medium to High Risk 
+ 
+see FRAC SDHI Guidelines  
+for Resistance Management 
+ 
+7 
+phenyl-oxo-ethyl 
+thiophene amide 
+isofetamid 
+pyridinyl-ethyl-
+benzamides 
+fluopyram 
+phenyl-cyclobutyl-
+pyridineamide 
+cyclobutrifluram 
+furan-carboxamides 
+fenfuram 
+oxathiin-
+carboxamides 
+carboxin
+oxycarboxin 
+thiazole- 
+carboxamides 
+thifluzamide 
+pyrazole-4- 
+carboxamides 
+benzovindiflupyr
+bixafen 
+fluindapyr 
+fluxapyroxad 
+furametpyr 
+inpyrfluxam 
+isopyrazam 
+penflufen 
+penthiopyrad 
+sedaxane 
+N-cyclopropyl-N-
+benzyl-pyrazole-
+carboxamides 
+isoflucypram 
+N-methoxy-(phenyl-
+ethyl)-pyrazole-
+carboxamides 
+pydiflumetofen 
+pyridine- 
+carboxamides 
+boscalid 
+pyrazine-
+carboxamides 
+pyraziflumid 
+ 
+ 
+
+
+===== PAGE 7 =====
+FRAC Code List© 2026 
+ 
+Page 7 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+FRAC
+GROUP
+CODE
+C: respiration 
+C3 
+ 
+complex III: 
+cytochrome bc1 
+(ubiquinol oxidase)
+ at Qo site (cyt b 
+gene) 
+ 
+ 
+ 
+QoI-fungicides 
+   
+(Quinone outside 
+Inhibitors) 
+ 
+methoxy-acrylates 
+azoxystrobin
+bifemetstrobin 
+coumoxystrobin 
+enoxastrobin 
+flufenoxystrobin 
+picoxystrobin 
+pyraoxystrobin 
+resistance known in various 
+fungal species, target site 
+mutations in cyt b gene (G143A, 
+F129L) and additional 
+mechanisms 
+ 
+cross-resistance shown between 
+all members of the Code 11 
+fungicides for G143A mutants 
+ 
+High Risk  
+ 
+Resistance Management required
+ 
+see FRAC QoI Guidelines  
+for Resistance Management 
+ 
+11 
+methoxy-acetamide
+mandestrobin
+methoxy-carbamates
+pyraclostrobin
+pyrametostrobin 
+triclopyricarb
+oximino-acetates 
+kresoxim-methyl
+trifloxystrobin 
+oximino-acetamides 
+dimoxystrobin
+fenaminstrobin 
+metominostrobin 
+orysastrobin 
+oxazolidine-diones
+famoxadone
+dihydro-dioxazines
+fluoxastrobin
+imidazolinones
+fenamidone
+benzyl-carbamates 
+pyribencarb 
+QoI-fungicides 
+   
+(Quinone outside 
+Inhibitors; 
+Subgroup A) 
+ 
+tetrazolinones 
+metyltetraprole 
+Resistance not known, not  
+cross-resistant with Code 11 
+fungicides on G143A mutants 
+ 
+High Risk  
+ 
+see FRAC QoI Guidelines  
+for Resistance Management 
+11A 
+ 
+ 
+ 
+
+
+===== PAGE 8 =====
+FRAC Code List© 2026 
+ 
+Page 8 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+C: respiration (continued) 
+C4 
+ 
+complex III: 
+cytochrome bc1 
+(ubiquinone 
+reductase) at Qi 
+site 
+QiI-fungicides 
+ 
+(Quinone inside
+Inhibitors) 
+ 
+cyano-imidazole 
+cyazofamid 
+resistance risk unknown but 
+assumed to be medium to high 
+(mutations at target site known in 
+model organisms) 
+ 
+Resistance Management required
+ 
+no spectrum overlap with the 
+Oomycete-fungicides cyazofamid 
+and amisulbrom 
+21 
+sulfamoyl-triazole 
+amisulbrom 
+picolinamides 
+fenpicoxamid 
+florylpicoxamid 
+metarylpicoxamid
+C5 
+ 
+uncouplers of 
+oxidative  
+phosphorylation 
+ 
+dinitrophenyl- 
+crotonates 
+binapacryl 
+meptyldinocap 
+dinocap 
+resistance not known, 
+also acaricidal activity 
+29 
+2,6-dinitro-anilines 
+fluazinam 
+Low Risk
+however, resistance claimed in 
+Botrytis in Japan
+(pyr.-hydrazones) 
+(ferimzone) 
+reclassified to U 14 in 2012  
+C6 
+inhibitors of oxid. 
+phosphorylation, 
+ATP synthase  
+organo tin 
+compounds 
+tri-phenyl tin 
+compounds 
+fentin acetate 
+fentin chloride 
+fentin hydroxide 
+some resistance cases known 
+ 
+ Low to Medium Risk 
+30 
+C7 
+ATP transport 
+(proposed) 
+thiophene-
+carboxamides 
+thiophene-
+carboxamides 
+silthiofam 
+resistance reported 
+ 
+Low Risk 
+38 
+C8 
+complex III: 
+cytochrome bc1 
+(ubiq. reductase) 
+at Qi and Qo site 
+(stigmatellin 
+binding mode)
+QioSI fungicide
+ 
+(Quinone inside 
+and outside 
+inhibitor, 
+stigmatellin 
+binding mode) 
+triazolo-pyrimidylamine
+ametoctradin 
+not cross-resistant to QoI 
+fungicides, resistance risk 
+assumed to be medium to high 
+(single site inhibitor) 
+  
+Resistance Management required
+45 
+D: amino acids and protein synthesis 
+D1 
+methionine  
+biosynthesis 
+(proposed) 
+(cgs gene) 
+ 
+AP-fungicides 
+ 
+(Anilino- 
+Pyrimidines)  
+anilino-pyrimidines 
+ 
+cyprodinil 
+mepanipyrim 
+pyrimethanil 
+resistance known in Botrytis and 
+Venturia, sporadically in 
+Oculimacula 
+ 
+Medium Risk 
+ 
+see FRAC AP Guidelines for  
+Resistance Management 
+9 
+D2
+protein synthesis 
+(ribosome, 
+termination step)
+enopyranuronic 
+acid antibiotic 
+enopyranuronic acid 
+antibiotic 
+blasticidin-S 
+Low to Medium Risk 
+ 
+Resistance Management required
+23 
+D3 
+protein synthesis 
+(ribosome, 
+initiation step) 
+hexopyranosyl 
+antibiotic 
+hexopyranosyl 
+antibiotic 
+kasugamycin 
+resistance known in fungal and 
+bacterial (P. glumae) pathogens
+Medium Risk 
+Resistance Management required
+24 
+D4 
+protein synthesis 
+(ribosome, 
+initiation step) 
+glucopyranosyl 
+antibiotic  
+glucopyranosyl 
+antibiotic  
+streptomycin 
+bactericide, resistance known 
+High Risk 
+Resistance Management required
+25 
+D5 
+protein synthesis 
+(ribosome, 
+elongation step)
+tetracycline 
+antibiotic 
+tetracycline antibiotic 
+oxytetracycline 
+bactericide, resistance known 
+High Risk 
+Resistance Management required
+41 
+D6 
+leucyl-tRNA  
+synthetase 
+(LeuRS)
+benzoxaboroles
+benzoxaboroles 
+tavaborole 
+Low Risk 
+due to exclusive post-harvest use
+54 
+ 
+ 
+
+
+===== PAGE 9 =====
+FRAC Code List© 2026 
+ 
+Page 9 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+E: signal transduction 
+E1 
+signal transduction
+(mechanism 
+unknown) 
+aza-
+naphthalenes 
+aryloxyquinoline 
+ 
+quinoxyfen 
+ 
+resistance to quinoxyfen known 
+  
+Medium Risk 
+ 
+Resistance Management required 
+ 
+cross-resistance found in Erysiphe 
+necator but not in Blumeria graminis
+13 
+quinazolinone 
+proquinazid 
+E2 
+MAP/Histidine- 
+Kinase in osmotic 
+signal transduction 
+(os-2, HOG1)
+PP-fungicides 
+ 
+(PhenylPyrroles)
+phenylpyrroles 
+fenpiclonil 
+fludioxonil 
+resistance found sporadically, 
+mechanism speculative 
+  
+Low to Medium Risk  
+ 
+Resistance Management required 
+12 
+E3 
+ 
+MAP/Histidine- 
+Kinase in osmotic 
+signal transduction 
+(os-1, Daf1) 
+dicarboximides
+dicarboximides 
+chlozolinate 
+dimethachlone 
+iprodione 
+procymidone 
+vinclozolin 
+resistance common in Botrytis and 
+some other pathogens, 
+several mutations in OS-1, mostly 
+I365S 
+ 
+cross-resistance common between 
+the group members 
+ 
+Medium to High Risk 
+  
+see FRAC Dicarboximide 
+Guidelines for  
+Resistance Management 
+2 
+ 
+ 
+
+
+===== PAGE 10 =====
+FRAC Code List© 2026 
+ 
+Page 10 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+F: lipid synthesis or transport / membrane integrity or function 
+F1 
+formerly dicarboximides  
+ 
+F2 
+ 
+phospholipid  
+biosynthesis, 
+methyltransferase
+phosphoro-
+thiolates 
+phosphoro-thiolates 
+edifenphos 
+iprobenfos (IBP) 
+pyrazophos 
+resistance known in specific fungi
+ 
+Low to Medium Risk 
+ 
+Resistance Management required 
+if used for risky pathogens 
+6 
+Dithiolanes 
+dithiolanes 
+isoprothiolane 
+F3 
+ 
+cell peroxidation 
+(proposed) 
+AH-fungicides 
+ 
+(Aromatic 
+Hydrocarbons)
+(chlorophenyls, 
+nitroanilines) 
+aromatic hydrocarbons
+ 
+biphenyl 
+chloroneb 
+dicloran 
+quintozene (PCNB)
+tecnazene (TCNB) 
+tolclofos-methyl 
+resistance known in some fungi 
+  
+Low to Medium Risk 
+  
+cross-resistance patterns  
+complex due to different activity 
+spectra 
+14 
+heteroaromatics
+1,2,4-thiadiazoles 
+etridiazole 
+F4 
+ 
+cell membrane 
+permeability, fatty 
+acids (proposed)
+Carbamates 
+carbamates 
+iodocarb 
+propamocarb 
+prothiocarb 
+Low to Medium Risk 
+  
+Resistance Management required
+28 
+F5 
+formerly CAA-fungicides  
+ 
+F6
+ 
+microbial 
+disrupters of 
+pathogen cell 
+membranes
+formerly Bacillus amyloliquefaciens strains (FRAC Code 44),  
+reclassified to BM02 in 2020 
+ 
+F7 
+ 
+cell membrane 
+disruption
+formerly extract from Melaleuca alternifolia (tea tree oil)  
+and plant oils (eugenol, geraniol, thymol)  
+FRAC Code 46, reclassified to BM01 in 2021 
+ 
+F8 
+ 
+ergosterol binding
+Polyene 
+amphoteric macrolide 
+antifungal antibiotic 
+from Streptomyces 
+natalensis or  
+S. chattanoogensis  
+natamycin 
+(pimaricin) 
+resistance not known, 
+agricultural, food and topical 
+medical uses 
+48 
+F9 
+ 
+lipid homeostasis 
+and 
+transfer/storage
+ 
+OSBPI-
+fungicides 
+ 
+oxysterol binding 
+protein 
+homologue 
+inhibition
+piperidinyl-thiazole-
+isoxazolines 
+oxathiapiprolin 
+fluoxapiprolin 
+resistance risk assumed to be 
+medium to high (single site 
+inhibitor)  
+Resistance Management required
+ 
+(previously U15) 
+49 
+F10
+ 
+interaction with 
+lipid fraction of the 
+cell membrane, 
+with multiple 
+effects on cell 
+membrane 
+integrity
+protein fragment
+polypeptide 
+polypeptide  
+ASFBIOF01-02 
+resistance not known 
+51 
+ 
+ 
+
+
+===== PAGE 11 =====
+FRAC Code List© 2026 
+ 
+Page 11 of 18 
+ 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME 
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+G: sterol biosynthesis in membranes 
+G1 
+ 
+C14-demethylase 
+in sterol 
+biosynthesis 
+(erg11/cyp51) 
+DMI-fungicides
+ 
+(DeMethylation 
+Inhibitors) 
+ 
+(SBI: Class I) 
+piperazines 
+triforine 
+there are big differences in the 
+activity spectra of DMI 
+fungicides 
+ 
+resistance is known in various 
+fungal species, several 
+resistance mechanisms are 
+known incl. target site mutations 
+in cyp51 (erg 11) gene, e.g., 
+V136A, Y137F, A379G, I381V; 
+cyp51 promotor; ABC 
+transporters and others 
+ 
+generally wise to accept that 
+cross-resistance is present 
+between DMI fungicides active 
+against the same fungus 
+ 
+DMI fungicides are Sterol 
+Biosynthesis Inhibitors (SBIs) 
+but show no cross-resistance to 
+other SBI classes 
+ 
+Medium risk  
+ 
+see FRAC SBI Guidelines 
+for Resistance Management 
+3 
+pyridines 
+pyrifenox
+pyrisoxazole
+pyrimidines 
+fenarimol
+nuarimol 
+imidazoles 
+imazalil
+oxpoconazole 
+pefurazoate 
+prochloraz 
+triflumizole 
+triazoles 
+azaconazole 
+bitertanol 
+bromuconazole 
+cyproconazole 
+difenoconazole 
+diniconazole 
+epoxiconazole 
+etaconazole 
+fenbuconazole 
+fluquinconazole 
+flusilazole 
+flutriafol 
+hexaconazole 
+imibenconazole 
+ipconazole 
+mefentrifluconazole
+metconazole 
+myclobutanil 
+penconazole 
+propiconazole 
+simeconazole 
+tebuconazole 
+tetraconazole 
+triadimefon 
+triadimenol 
+triticonazole 
+triazolinthiones
+prothioconazole
+G2 
+ 
+14-reductase 
+and 
+87-  
+isomerase 
+in sterol 
+biosynthesis 
+(erg24, erg2) 
+Amines 
+ 
+(“morpholines”)
+ 
+(SBI: Class II) 
+morpholines 
+aldimorph 
+dodemorph 
+fenpropimorph 
+tridemorph 
+decreased sensitivity for 
+powdery mildews,  
+cross-resistance within the 
+group generally found but not to 
+other SBI classes 
+ 
+Low to Medium Risk 
+ 
+see FRAC SBI Guidelines 
+ for Resistance Management 
+5 
+piperidines 
+fenpropidin 
+piperalin 
+spiroketal-amines 
+spiroxamine 
+G3 
+ 
+3-keto reductase, 
+C4-demethylation
+(erg27)  
+ 
+KRI-fungicides
+ 
+(KetoReductase 
+Inhibitors) 
+ 
+ (SBI: Class III)
+hydroxyanilides 
+fenhexamid 
+Low to Medium Risk 
+ 
+Resistance Management 
+required 
+17 
+amino-pyrazolinone 
+fenpyrazamine 
+G4 
+ 
+squalene-
+epoxidase in sterol 
+biosynthesis 
+(erg1) 
+(SBI class IV) 
+thiocarbamates 
+pyributicarb 
+resistance not known,  
+fungicidal and herbicidal activity
+18 
+allylamines 
+naftifine 
+terbinafine 
+medical fungicides only 
+ 
+
+
+===== PAGE 12 =====
+FRAC Code List© 2026 
+ 
+Page 12 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC 
+GROUP
+CODE
+H: cell wall biosynthesis 
+H3 
+ 
+formerly glucopyranosyl 
+antibiotic (validamycin)  
+reclassified to U18 
+26 
+H4 
+ 
+chitin synthase 
+polyoxins 
+peptidyl pyrimidine 
+nucleoside 
+polyoxin 
+resistance known 
+ 
+Medium Risk  
+ 
+Resistance Management required
+19 
+H5 
+ 
+cellulose synthase
+CAA-fungicides 
+ 
+(Carboxylic Acid 
+Amides) 
+cinnamic acid amides
+dimethomorph 
+flumorph 
+pyrimorph 
+resistance known in Plasmopara 
+viticola but not in Phytophthora 
+infestans 
+cross-resistance between all 
+members of the CAA group 
+ 
+Low to Medium Risk  
+ 
+see FRAC CAA Guidelines for 
+Resistance Management  
+40 
+valinamide 
+carbamates 
+benthiavalicarb 
+iprovalicarb 
+valifenalate  
+mandelic acid amides
+mandipropamid 
+H6 
+ 
+GWT-1 protein in 
+glycosylphosphat-
+idylinositol-anchor 
+biosynthesis
+GWT-1 inhibitors pyridine carboxylates
+aminopyrifen 
+resistance not known 
+ 
+Medium Risk 
+  
+Resistance Management required
+55 
+I: melanin synthesis in cell wall 
+I1 
+ 
+reductase in 
+melanin 
+biosynthesis 
+MBI-R 
+ 
+(Melanin 
+Biosynthesis 
+Inhibitors - 
+Reductase) 
+isobenzo-furanone 
+fthalide 
+resistance not known 
+ 
+16.1 
+pyrrolo-quinolinone 
+pyroquilon 
+triazolobenzo- 
+thiazole 
+tricyclazole 
+I2 
+ 
+dehydratase in 
+melanin 
+biosynthesis 
+MBI-D 
+ 
+(Melanin 
+Biosynthesis 
+Inhibitors - 
+Dehydratase) 
+cyclopropane-
+carboxamide 
+carpropamid 
+resistance known 
+ 
+Medium Risk 
+  
+Resistance Management required
+16.2 
+carboxamide 
+diclocymet 
+propionamide 
+fenoxanil 
+ 
+I3 
+ 
+polyketide 
+synthase in 
+melanin 
+biosynthesis 
+MBI-P 
+ 
+(Melanin 
+Biosynthesis 
+Inhibitors -
+Polyketide 
+synthase) 
+trifluoroethyl-
+carbamate 
+ 
+tolprocarb 
+resistance not known 
+ 
+additional activity against  
+bacteria and fungi through 
+induction of host plant defence 
+16.3 
+J: RNA interference (RNAi)  
+J1 
+ 
+Erysiphe necator’s
+cytochrome P450 
+sterol 14-alpha 
+demethylase; 
+CYP51 (ERG11); 
+OR896534 
+RNAi-fungicides
+ 
+RNA interference 
+mediated target 
+suppressor 
+erysichrona 
+resistance not known 
+ 
+Medium Risk 
+ 
+57 
+ 
+ 
+
+
+===== PAGE 13 =====
+FRAC Code List© 2026 
+ 
+Page 13 of 18 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME 
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+P: host plant defence induction 
+P 01 
+salicylate-related 
+benzo-thiadiazole
+(BTH) 
+benzo-thiadiazole 
+(BTH) 
+acibenzolar-S-methyl 
+resistance not known 
+P 01
+P 02 
+salicylate-related 
+benzisothiazole 
+benzisothiazole 
+probenazole  
+(also antibacterial and 
+antifungal activity) 
+resistance not known 
+P 02
+P 03 
+salicylate-related
+thiadiazole-
+carboxamide 
+thiadiazole-
+carboxamide 
+tiadinil 
+isotianil 
+resistance not known 
+P 03
+P 04 
+polysaccharide 
+elicitors 
+natural compound
+polysaccharides 
+laminarin 
+resistance not known 
+P 04
+P 05 
+anthraquinone 
+elicitors 
+plant extract 
+complex mixture, 
+ethanol extract 
+(anthraquinones, 
+resveratrol) 
+extract from Reynoutria 
+sachalinensis (giant 
+knotweed) 
+resistance not known 
+P 05
+P 06 
+microbial elicitors
+microbial 
+bacterial
+Bacillus spp. 
+Bacillus mycoides
+isolate J 
+resistance not known 
+P 06
+fungal 
+Saccharomyces spp. 
+cell walls of 
+Saccharomyces cerevisiae 
+strain LAS117  
+P 07 
+phosphonates 
+phosphonates 
+ethyl phosphonates 
+fosetyl-Al 
+few resistance cases 
+reported in few 
+pathogens  
+ 
+Low Risk 
+ 
+reclassified from U33 in 
+2018 
+P 07
+ 
+phosphorous acid and salts
+P 08 
+salicylate-related 
+isothiazole 
+isothiazolylmethyl 
+ether 
+dichlobentiazox 
+activates SAR both up- 
+and downstream of SA,
+resistance not known 
+ 
+P 08
+ 
+P 09 
+peptide elicitors 
+flagellin 
+peptide 
+peptide derived from 
+Bacillus thuringiensis
+flagellin 
+Flg22-Bt 
+peptide 
+resistance not known 
+P 09
+P 10 
+defence priming 
+agents 
+natural  
+small molecule 
+metabolite 
+ascaroside 
+ascr#18 
+resistance not known 
+P 10
+P 11 
+SAR elicitor- 
+activation of PR 
+protein genes and 
+phytoalexins
+plant extract 
+botanical (plant-deri-
+ved) lead compound: 
+trimethylglycine  
+(TMG, glycine betaine)
+beet extract (Beta vulgaris)
+resistance not known 
+P 11
+ 
+ 
+
+
+===== PAGE 14 =====
+FRAC Code List© 2026 
+ 
+Page 14 of 18 
+ 
+MOA
+ 
+TARGET SITE 
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+U: Unknown mode of action 
+(U numbers not appearing in the list derive from reclassified fungicides) 
+unknown 
+cyanoacetamide-
+oxime 
+cyanoacetamide-oxime
+cymoxanil 
+resistance claims described
+ 
+Low to Medium Risk 
+ 
+Resistance Management required
+27 
+formerly phosphonates (FRAC code 33), reclassified to P 07 in 2018 
+ 
+unknown 
+phthalamic acids
+phthalamic acids 
+tecloftalam 
+(Bactericide) 
+resistance not known 
+34 
+unknown 
+benzotriazines 
+benzotriazines 
+triazoxide 
+resistance not known 
+35 
+unknown 
+benzene- 
+sulfonamides 
+benzene- 
+sulphonamides 
+flusulfamide 
+resistance not known 
+36 
+unknown 
+pyridazinones 
+pyridazinones 
+diclomezine 
+resistance not known 
+37 
+formerly methasulfocarb (FRAC code 42), reclassified to M 12 in 2018 
+ 
+unknown 
+phenyl-
+acetamide 
+phenyl-acetamide 
+cyflufenamid 
+resistance in Sphaerotheca 
+Resistance Management required U 06 
+cell membrane 
+disruption 
+(proposed) 
+guanidines 
+guanidines 
+dodine 
+resistance known in 
+Venturia inaequalis,  
+Low to Medium Risk 
+Resistance Management 
+recommended 
+U 12
+unknown 
+thiazolidine 
+cyano-methylene-
+thiazolidines 
+flutianil 
+resistance in Sphaerotheca and 
+Podosphaera xanthii 
+Resistance Management required
+U 13
+unknown 
+pyrimidinone-
+hydrazones 
+pyrimidinone-
+hydrazones 
+ferimzone 
+resistance not known  
+(previously C5) 
+U 14
+complex III:
+cytochrome bc1, 
+unknown binding 
+site (proposed) 
+4-quinolyl-
+acetate 
+4-quinolyl-acetates 
+tebufloquin 
+not cross-resistant to QoI,
+resistance risk unknown but 
+assumed to be medium 
+Resistance Management required
+U 16
+unknown 
+tetrazolyloxime 
+tetrazolyloximes 
+picarbutrazox 
+resistance not known, 
+not cross-resistant to  
+PA, QoI, CAA  
+U 17
+unknown  
+(inhibition of 
+trehalase)  
+glucopyranosyl 
+antibiotic  
+glucopyranosyl 
+antibiotics 
+validamycin 
+resistance not known,
+induction of host plant defence by 
+trehalose proposed 
+(previously H3) 
+U 18
+unknown 
+nereistoxin 
+analogues 
+nereistoxin analogues
+cartap 
+resistance not known, 
+not cross-resistant to  
+DMI, QoI, SDHI 
+U 19
+ 
+ 
+
+
+===== PAGE 15 =====
+FRAC Code List© 2026 
+ 
+Page 15 of 18 
+MOA
+ 
+TARGET SITE
+AND CODE 
+GROUP NAME
+ 
+CHEMICAL OR 
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME
+COMMENTS
+ 
+FRAC
+GROUP
+CODE
+Not 
+specified 
+unknown 
+diverse 
+diverse 
+mineral oils, 
+organic oils, 
+inorganic salts, 
+material of 
+biological origin 
+resistance not known 
+ 
+NC 
+M: Chemicals with multi-site activity 
+multi-site 
+contact 
+activity 
+inorganic 
+(electrophiles) 
+inorganic 
+copper 
+(different salts) 
+also applies to organic copper 
+complexes 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+generally considered as a low 
+risk group without any signs of 
+resistance developing to the 
+fungicides 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+M 01
+inorganic 
+(electrophiles) 
+inorganic 
+sulphur 
+M 02
+dithiocarbamates
+ and relatives 
+(electrophiles) 
+dithio-carbamates 
+ and relatives 
+amobam
+ferbam 
+mancozeb 
+maneb 
+metiram 
+propineb 
+thiram 
+zinc thiazole 
+zineb 
+ziram 
+M 03
+phthalimides 
+(electrophiles) 
+phthalimides 
+captan 
+captafol 
+folpet 
+M 04
+chloronitriles
+(phthalonitriles) 
+(unspecified 
+mechanism) 
+chloronitriles 
+(phthalonitriles) 
+chlorothalonil 
+M 05
+sulfamides 
+(electrophiles) 
+sulfamides 
+dichlofluanid 
+ tolylfluanid 
+M 06
+bis-guanidines 
+(membrane 
+disruptors, 
+detergents) 
+bis-guanidines 
+guazatine 
+iminoctadine 
+M 07
+triazines 
+(unspecified 
+mechanism) 
+triazines 
+anilazine 
+M 08
+quinones 
+(anthraquinones) 
+(electrophiles) 
+quinones 
+(anthraquinones) 
+dithianon 
+M 09
+quinoxalines 
+(electrophiles) 
+quinoxalines 
+chinomethionat / 
+quinomethionate 
+M 10
+maleimide 
+(electrophiles) 
+maleimide 
+fluoroimide 
+M 11
+thiocarbamate 
+(electrophiles) 
+thiocarbamate 
+methasulfocarb 
+reclassified from U42 in 2018 
+M 12
+inorganic 
+(electrophiles) 
+inorganic 
+zinc oxide 
+ 
+M 13
+ 
+ 
+ 
+
+
+===== PAGE 16 =====
+FRAC Code List© 2026 
+ 
+Page 16 of 18 
+MOA 
+TARGET SITE
+GROUP NAME
+CHEMICAL OR 
+BIOLOGICAL GROUP
+(ISO)
+COMMON NAME
+COMMENTS
+FRAC
+GROUP 
+CODE 
+BM: Biologicals with multiple modes of action: 
+Plant extracts 
+multiple effects on 
+ion membrane 
+transporters; 
+chelating effects 
+ 
+ 
+ 
+plant extract 
+ 
+ 
+polypeptide (lectin) 
+ 
+ 
+ 
+extract from the 
+cotyledons of 
+lupine plantlets 
+(“BLAD”) 
+ 
+ 
+resistance not known 
+ 
+(previously M12) 
+ 
+ 
+ 
+ 
+ 
+BM 01
+affects fungal 
+spores and 
+germ tubes, 
+induced plant 
+defense 
+ 
+ 
+plant extract 
+ 
+phenols, 
+sesquiterpenes, 
+triterpenoids, 
+coumarins 
+ 
+ 
+extracts from 
+Swinglea glutinosa
+ 
+ 
+resistance not known 
+cell membrane 
+disruption, cell 
+wall,           
+induced plant 
+defense 
+mechanisms 
+plant extract 
+terpene hydrocarbons, 
+terpene alcohols and 
+terpene phenols 
+extract from 
+Melaleuca  
+alternifolia 
+(tea tree oil) 
+ 
+ 
+ 
+resistance not known 
+ 
+(previously F7) 
+ 
+ 
+ 
+ 
+plant oils 
+(mixtures): 
+eugenol, geraniol,
+thymol 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 17 =====
+FRAC Code List© 2026 
+ 
+Page 17 of 18 
+ 
+MOA
+ 
+TARGET SITE
+ 
+GROUP NAME
+ 
+CHEMICAL OR  
+BIOLOGICAL GROUP
+(ISO) 
+COMMON NAME 
+COMMENTS
+ 
+FRAC
+GROUP 
+CODE 
+BM: Biologicals with multiple modes of action: 
+Microbial (living microbes, or extracts from microbes or metabolites) 
+multiple effects 
+described 
+(examples, not all 
+apply to all 
+biological groups):
+ 
+competition, 
+mycoparasitism, 
+antibiosis,  
+membrane 
+disruption by 
+fungicidal 
+lipopeptides, 
+lytic enzymes, 
+induced plant 
+defence 
+microbial  
+ 
+(strains of living 
+microbes or 
+extract, 
+metabolites) 
+fungal 
+Trichoderma spp.  
+T. atroviride
+strain I-1237 
+strain LU132 
+strain SC1 
+strain SKT-1 
+strain 77B 
+strain K5
+ 
+ 
+ 
+ 
+ 
+nomenclature change from 
+Trichoderma harzianum to 
+Trichoderma afroharzianum 
+ 
+ 
+nomenclature change from 
+Gliocladium catenulatum to 
+Clonostachys rosea 
+ 
+ 
+ 
+resistance not known 
+ 
+ 
+ 
+ 
+Bacillus amyloliquefaciens 
+reclassified from F6, Code 44 
+in 2020 
+ 
+synonyms for Bacillus 
+amyloliquefaciens are Bacillus 
+subtilis and B. subtilis var. 
+amyloliquefaciens (previous 
+taxonomic classification) 
+ 
+synonym for B. subtilis and   
+B. amyloliquefaciens (previous 
+taxonomic classification) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BM 02
+T. asperellum
+strain T34 
+strain kd
+T. afroharzianum
+strain T-22 
+T. virens
+ strain G-41 
+fungal  
+Clonostachys spp. 
+C. rosea
+strain J1446 
+strain CR-7
+fungal
+Coniothyrium spp. 
+C. minitans
+strain CON/M/91-08 
+fungal 
+Hanseniaspora spp. 
+H. uvarum
+strain BC18Y 
+fungal
+Talaromyces spp.
+T. flavus
+strain SAY-Y-94-01 
+fungal 
+Saccharomyces spp.
+S. cerevisae
+strain LAS02 
+strain DDSF623
+bacterial 
+Bacillus spp. 
+B. amyloliquefaciens
+strain QST713 
+strain FZB24 
+strain MBI600 
+strain D747 
+strain F727 
+strain AT-332
+B. subtilis 
+strain AFS032321 
+strain Y1336 
+strain HAI-0404 
+strain RTI477 
+B. velezensis
+strain RTI301 
+strain 11604 
+bacterial 
+Erwinia spp. (peptide)
+PHC25279 
+bacterial
+Gluconobacter spp. 
+G. cerinus
+strain BC18B
+bacterial 
+Pseudomonas spp. 
+P. chlororaphis 
+strain AFS009 
+strain MA342
+P. syringae
+strain ESC‐10 
+bacterial 
+Rhizobium spp. 
+R. vitis
+strain ARK-1 
+bacterial 
+Streptomyces spp. 
+S. griseovirides
+strain K61
+S. lydicus 
+strain WYEC108
+S. griseofuscus
+strain M1A1 
+ 
+protozoal 
+Willaertia spp. 
+W. magna strain 
+C2c Maky 
+ 
+
+
+===== PAGE 18 =====
+FRAC Code List© 2026 
+ 
+Page 18 of 18 
+ 
+ 
+MOA 
+TARGET SITE
+GROUP NAME
+CHEMICAL OR 
+BIOLOGICAL GROUP
+(ISO)
+COMMON NAME
+COMMENTS
+FRAC
+GROUP 
+CODE 
+BM: Purified metabolites from plant or microbial sources, or 
+synthetic or enzymatically produced versions of these metabolites 
+inhibition of beta 
+(1,3) glucan 
+synthase and 
+chitin synthase 
+and resulting cell 
+wall biosynthesis, 
+disruption of 
+membranes and 
+membrane 
+function, 
+destruction of 
+mitochondria and 
+disruption of 
+oxidative 
+processes,       
+or D-mannose 
+metabolic pathway 
+or alteration of lipid 
+metabolism, 
+plasma membrane 
+detachment from 
+the cell wall, 
+cytoplasmic 
+disorganization 
+purified 
+metabolites from 
+plant or microbial 
+sources, or 
+synthetic versions 
+of these 
+metabolites 
+nature-derived or 
+nature-identical single 
+molecules originally 
+derived from plants  
+(or other organisms) 
+cinnamaldehyde 
+resistance not known 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+              
+BM 03 
+purified 
+metabolites from 
+plant or microbial 
+sources, or 
+synthetic or 
+enzymatically 
+produced versions 
+of these 
+metabolites 
+D-tagatose 
+resistance not known 
+purified 
+metabolites from 
+plant or microbial 
+sources, or 
+synthetic versions 
+of these 
+metabolites or 
+their organic salts
+choline 
+pelargonate 
+resistance not known 
+ 
