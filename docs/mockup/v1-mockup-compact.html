@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ต้นแบบหน้าจอ แบบกระชับ (v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b1b; --muted:#5f6368; --line:#e3e3e3; --bg:#f3f1ec;
+    --brand:#2f5d34; --brand-2:#e8f0e6;
+    --ok:#1e7b34; --ok-bg:#e6f4ea;
+    --wait:#b45309; --wait-bg:#fff1e0;
+    --ban:#b3261e; --ban-bg:#fde7e6;
+    --info:#1f5fa8; --info-bg:#e7f0fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Sarabun",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  header.page{padding:20px 24px 8px;max-width:1200px;margin:0 auto}
+  header.page h1{margin:0 0 4px;font-size:24px}
+  header.page p{margin:0;color:var(--muted);font-size:15px}
+  .layout{display:flex;gap:28px;max-width:1200px;margin:0 auto;padding:16px 24px 40px;align-items:flex-start}
+  nav.index{flex:0 0 260px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:12px}
+  nav.index h2{font-size:15px;margin:4px 6px 8px;color:var(--muted);font-weight:600}
+  nav.index button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+  nav.index button span.code{color:var(--muted);width:30px;flex:none}
+  nav.index button:hover{background:#f4f4f4}
+  nav.index button.on{background:var(--brand-2);color:var(--brand);font-weight:600}
+  .stage{flex:1;display:flex;gap:28px;flex-wrap:wrap}
+  .phone{width:380px;height:780px;background:#111;border-radius:42px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);flex:none}
+  .screen{width:100%;height:100%;background:#fff;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;font-size:17px;line-height:1.45}
+  .statusbar{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;color:#444}
+  .appbar{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px 10px;border-bottom:1px solid var(--line)}
+  .appbar .back{border:0;background:none;font:inherit;font-size:22px;cursor:pointer;padding:0 6px;color:var(--brand)}
+  .appbar .title{flex:1;font-size:21px;font-weight:700}
+  .appbar .chip-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .body{flex:1;overflow-y:auto;padding:12px 14px 18px}
+  .footer{flex:none;padding:10px 14px 14px;border-top:1px solid var(--line);background:#fff}
+  .btn{display:block;width:100%;min-height:56px;border-radius:14px;border:0;font:inherit;font-size:19px;font-weight:700;cursor:pointer;margin:8px 0}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.secondary{background:var(--brand-2);color:var(--brand)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid #cfcfcf;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid2 .btn{margin:0;font-size:16px;min-height:54px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .muted{color:var(--muted);font-size:15px}
+  .small{font-size:14px}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;border-radius:8px;padding:1px 8px;margin-right:6px;white-space:nowrap}
+  .tag.ok{background:var(--ok-bg);color:var(--ok)} .tag.ok::before{content:"●"}
+  .tag.wait{background:var(--wait-bg);color:var(--wait)} .tag.wait::before{content:"▲"}
+  .tag.ban{background:var(--ban-bg);color:var(--ban)} .tag.ban::before{content:"■"}
+  .tag.est{background:#eee;color:#444;font-weight:600}
+  .warn{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:16px}
+  .warn.wait{background:var(--wait-bg);border-left:5px solid var(--wait)}
+  .warn.ban{background:var(--ban-bg);border-left:5px solid var(--ban)}
+  .warn.info{background:var(--info-bg);border-left:5px solid var(--info)}
+  .warn.ok{background:var(--ok-bg);border-left:5px solid var(--ok)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0}
+  .row:last-child{border-bottom:0}
+  .field{border:1px solid #cfcfcf;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fafafa}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .chip{border:1px solid #cfcfcf;border-radius:20px;padding:5px 12px;font-size:15px;background:#fff;cursor:pointer}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .map{height:250px;border-radius:12px;margin:8px 0;position:relative;overflow:hidden;
+    background:
+      linear-gradient(90deg,transparent 48%,#f6e7b0 48%,#f6e7b0 52%,transparent 52%),
+      linear-gradient(20deg,transparent 60%,#fff 60%,#fff 62%,transparent 62%),
+      linear-gradient(160deg,transparent 30%,#cfe6f5 30%,#cfe6f5 36%,transparent 36%),
+      #e4eedb}
+  .map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:38px;color:var(--ban)}
+  .map .attr{position:absolute;right:6px;bottom:4px;font-size:11px;background:rgba(255,255,255,.8);padding:0 4px;border-radius:4px}
+  .thumb{width:64px;height:64px;border-radius:10px;background:#dfe7d9;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555;text-align:center;flex:none}
+  .bottles{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+  .bottles .b{width:88px;flex:none;text-align:center;font-size:14px;cursor:pointer}
+  .bottles .b .thumb{width:88px;height:88px;margin-bottom:4px}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:16px}
+  .check .box{width:24px;height:24px;border:2px solid #888;border-radius:6px;flex:none;margin-top:2px}
+  .check.done .box{background:var(--brand);border-color:var(--brand)}
+  .sheet{background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.15);padding:16px;margin:-12px -14px 0;min-height:100%}
+  .sheet .grab{width:44px;height:5px;background:#ccc;border-radius:3px;margin:0 auto 12px}
+  .dim{background:rgba(0,0,0,.35);padding-top:150px;margin:-12px -14px -18px;min-height:calc(100% + 30px)}
+  .big-ok{font-size:44px;color:var(--ok);text-align:center;margin:10px 0 0}
+  .disclaimer{font-size:13px;color:var(--muted);margin-top:10px}
+  .note{max-width:380px;font-size:15px;background:#fff;border:1px dashed #bbb;border-radius:12px;padding:12px 14px}
+  .note h3{margin:0 0 6px;font-size:17px}
+  .note ul{margin:6px 0 0;padding-left:20px}
+  .note .q{color:var(--wait);font-weight:600}
+  .link{color:var(--info);cursor:pointer;text-decoration:underline}
+  .tabs{display:flex;gap:6px;margin-bottom:8px}
+  .seg{display:flex;border:1px solid #cfcfcf;border-radius:10px;overflow:hidden}
+  .seg span{padding:6px 12px;font-size:15px}
+  .seg span.on{background:var(--brand);color:#fff}
+  .stepper{display:flex;align-items:center;gap:8px}
+  .stepper b{border:1px solid #cfcfcf;border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .hour{display:grid;grid-template-columns:54px 1fr 70px 70px;gap:4px;font-size:14px;padding:4px 0;border-bottom:1px solid #f2f2f2}
+  .bar{height:12px;border-radius:6px;background:var(--info);align-self:center}
+
+  .gantt{position:relative;margin:6px 0 20px;font-size:12px}
+  .g-axis{position:relative;height:18px;margin-left:66px;color:var(--muted);font-size:11px}
+  .g-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .g-row{display:flex;align-items:stretch;min-height:52px;border-top:1px solid #eee}
+  .g-label{width:66px;flex:none;font-size:13px;font-weight:600;padding:6px 4px 0 0;line-height:1.25}
+  .g-label small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .g-plot{position:relative;flex:1}
+  .g-gen{position:absolute;top:0;bottom:0;border-left:1px dashed #d6d6d6}
+  .g-gen.alt{background:#fafafa}
+  .g-bar{position:absolute;top:8px;height:22px;border-radius:4px;color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;border:2px solid #fff;cursor:default}
+  .g-bar.used{background:#257de0}
+  .g-bar.plan{background:#e3eefb;color:#1757ac;border:2px dashed #257de0}
+  .g-bar.block{top:32px;height:14px;background:repeating-linear-gradient(135deg,#fde2c4 0 4px,#fff 4px 8px);color:#8a4b08;font-weight:600;font-size:10px;border:0}
+  .g-dot{position:absolute;top:13px;width:12px;height:12px;border-radius:50%;background:#0e3d7e;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 0 0 1px #0e3d7e}
+  .g-dot.plan{background:#fff;box-shadow:0 0 0 2px #257de0}
+  .g-dlabel{position:absolute;top:29px;transform:translateX(-50%);font-size:10px;font-weight:700;color:#333;white-space:nowrap}
+  .g-today{position:absolute;top:18px;bottom:-16px;width:0;border-left:2px solid var(--ban);z-index:2}
+  .g-today::before{content:"วันนี้";white-space:nowrap;position:absolute;bottom:0;left:3px;font-size:10px;color:var(--ban);font-weight:700;background:#fff}
+  .g-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#333;margin:6px 0}
+  .g-legend i{display:inline-block;width:16px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+
+  .stage-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;margin:6px 0;text-align:center;background:#fcfcfa}
+  .stage-icon{height:96px;display:flex;align-items:center;justify-content:center;transition:opacity .15s}
+  .stage-icon svg{height:92px;width:auto}
+  .stage-name{font-size:20px;font-weight:700;color:var(--brand)}
+  .stage-desc{font-size:14px;color:var(--muted);min-height:40px}
+  .stage-range{width:100%;margin:8px 0 2px;accent-color:var(--brand);height:28px}
+  .stage-ticks{position:relative;height:20px;font-size:13px;color:#444;margin:0 10px}
+  .stage-ticks span{cursor:pointer;position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .stage-ticks span:first-child{transform:none;left:-10px!important}.stage-ticks span:last-child{transform:none;left:auto!important;right:-10px}
+  .stage-unknown{display:block;text-align:left;font-size:15px;margin-top:8px}
+  .stage-box.unk .stage-icon,.stage-box.unk .stage-range,.stage-box.unk .stage-ticks{opacity:.35}
+
+  details.more{margin:6px 0}
+  details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary .chev{margin-left:auto;color:var(--muted);font-size:14px}
+  details.more[open] summary .chev{transform:rotate(90deg)}
+  details.more .detail{font-size:14px;color:#333;background:#f7f7f7;border-radius:10px;padding:8px 10px;margin-top:6px}
+  .ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:middle}
+  .ico svg{width:20px;height:20px}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;border-radius:20px;padding:2px 10px 2px 6px;margin:2px 4px 2px 0;background:#f2f2f2;color:#333}
+  .pill.bee{background:var(--ban-bg);color:var(--ban)}
+  .pill.wait{background:var(--wait-bg);color:var(--wait)}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+  .wx div{background:#f7f7f7;border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--muted)}
+  .wx b{display:block;font-size:17px;color:var(--ink)}
+  .caution{font-size:13px;color:var(--muted);margin-top:8px}
+  .caution summary{color:var(--info);text-decoration:underline;cursor:pointer;list-style:none}
+  .caution summary::-webkit-details-marker{display:none}
+  .firsttime{background:var(--info-bg);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+  .tiles div{background:#f7f7f7;border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--muted)}
+  .tiles b{display:block;font-size:20px;color:var(--ink)}
+  .sec{font-weight:700;font-size:17px;margin:14px 0 4px}
+  .tl{border-left:3px solid #d6d6d6;margin-left:8px;padding-left:12px}
+  .tl .it{position:relative;padding:6px 0}
+  .tl .it::before{content:"";position:absolute;left:-19px;top:12px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #257de0}
+  .tl .it.done::before{background:#257de0}
+  .tl .d{font-size:13px;color:var(--muted)}
+  table.t{width:100%;border-collapse:collapse;font-size:13px}
+  table.t th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:5px 4px;position:sticky;top:0;background:#fff}
+  table.t td{border-bottom:1px solid #f0f0f0;padding:6px 4px;vertical-align:top}
+  table.t td.n{text-align:center;white-space:nowrap}
+  .gbadge{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 5px;font-weight:700;font-size:12px;background:#e3eefb;color:#1757ac}
+  .gbadge.f{background:#eaf3e4;color:#2f5d34}
+  .bar2{height:8px;border-radius:4px;background:#eee;overflow:hidden;margin-top:3px}
+  .bar2 i{display:block;height:100%;background:#257de0}
+  .bar2 i.full{background:var(--wait)}
+
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+  .cal .dow{font-size:12px;color:var(--muted);padding:2px 0}
+  .cal .d{min-height:46px;border-radius:10px;padding:3px 0;cursor:pointer;font-size:14px;position:relative}
+  .cal .d:hover{background:#f4f4f4}
+  .cal .d.today{box-shadow:inset 0 0 0 2px var(--ban)}
+  .cal .d.sel{background:var(--brand-2)}
+  .cal .d.past{color:#999}
+  .cal .dots{display:flex;justify-content:center;gap:3px;margin-top:3px;min-height:8px}
+  .cal .dots i{width:7px;height:7px;border-radius:50%;display:block}
+  .cal .dots i.o{background:#fff!important;box-shadow:inset 0 0 0 1.5px currentColor}
+  .ev{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f0f0}
+  .ev .k{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+  .ev .k.o{background:#fff!important;box-shadow:inset 0 0 0 2px currentColor}
+  .ev .t{flex:1}
+  .ev .s{font-size:13px;color:var(--muted)}
+  .lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin:6px 0}
+  .lg span{display:inline-flex;align-items:center;gap:4px}
+  .lg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;flex:none;padding:4px 0 8px}
+  .bnav span{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);cursor:pointer;gap:1px}
+  .bnav span svg{width:24px;height:24px}
+  .bnav span.on{color:var(--brand);font-weight:700}
+  .fab{margin:6px 14px 4px;flex:none}
+  .fab .btn{margin:0;min-height:52px}
+  .hcard{border-radius:16px;padding:12px 14px;margin:8px 0;background:#fff;border:1px solid var(--line)}
+  .hcard.next{background:var(--brand-2);border-color:#cfe0cb}
+  .hcard .lbl{font-size:13px;color:var(--muted)}
+  .hcard .big{font-size:22px;font-weight:700;line-height:1.2}
+  .wxrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .wxrow div{border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+  .wxrow b{font-size:18px}
+  .task{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:15px}
+  .task .dt{font-size:13px;color:var(--muted);line-height:1.1}
+  .task .dt b{display:block;font-size:17px;color:var(--ink)}
+  .task i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
+  .alert{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--wait-bg);color:#7a3d06;font-size:14px;margin:6px 0;cursor:pointer}
+  .alert span:last-child{margin-left:auto}
+  @media (max-width:900px){.layout{flex-direction:column}nav.index{position:static;width:100%;flex:none}}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>ต้นแบบหน้าจอ: แบบกระชับ (ลดตัวหนังสือ)</h1>
+  <p><b>แบบหลัก (กระชับ) 11 ธ.ค. 2569:</b> ทุกหน้าเป็นแบบกระชับแล้ว · หน้าใหม่ S18 ภาพรวมการพ่นสาร (รวมประวัติ), S19 กลุ่มสาร IRAC/FRAC, S20 ปฏิทินงานสวน · ลำดับกลุ่มสารของเพลี้ยไฟและไรแดงใช้ข้อมูลจริงจาก data/rotation_sequences.csv · Mockup ดูหน้าตาก่อนเขียนโค้ด (ปรับภาษาเป็นแบบแอปทั่วไป 11 ธ.ค. 2569) ตามแบบ docs/v1-prototype-design.md กดปุ่มในจอเพื่อไปหน้าถัดไปได้ ตัวเลข ชื่อขวด และวันที่ทุกตัวเป็นข้อมูลตัวอย่างประกอบภาพเท่านั้น</p>
+</header>
+<div class="layout">
+  <nav class="index" id="index"><h2>หน้าจอทั้งหมด (22 หน้า)</h2></nav>
+  <div class="stage">
+    <div class="phone"><div class="screen" id="screen"></div></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+
+<script>
+const S = {};
+// ---- stage slider (chili thrips; offsets from data/pest_life_cycle.csv days_from_gen_start, generation 14 d)
+const STAGES=[
+ {short:'ไข่',name:'ไข่',desc:'ไข่ฝังอยู่ในเนื้อใบอ่อน มองเห็นยาก',off:0},
+ {short:'ตัวอ่อน',name:'ตัวอ่อน',desc:'ตัวเล็กสีเหลืองอ่อน ไม่มีปีก เดินอยู่ใต้ใบอ่อน',off:6},
+ {short:'ดักแด้',name:'ดักแด้',desc:'มีตุ่มปีกสั้น เคลื่อนไหวน้อย มักอยู่ในดินหรือซอกใบ',off:12},
+ {short:'ตัวเต็มวัย',name:'ตัวเต็มวัย',desc:'ลำตัวยาว มีปีกเป็นขนฝอย บินได้',off:null}];
+const STAGE_ICON=[
+ `<svg viewBox="0 0 120 90"><path d="M8 70 Q60 20 112 64 Q60 86 8 70Z" fill="#8bbf6a"/><path d="M14 69 Q60 52 108 64" stroke="#5d9446" stroke-width="2" fill="none"/><g fill="#fff6d6" stroke="#b9a35a" stroke-width="1.5"><ellipse cx="48" cy="58" rx="6" ry="4"/><ellipse cx="62" cy="55" rx="6" ry="4"/><ellipse cx="74" cy="60" rx="6" ry="4"/></g></svg>`,
+ `<svg viewBox="0 0 120 90"><g transform="rotate(-20 60 45)"><ellipse cx="60" cy="50" rx="9" ry="26" fill="#f2d35c" stroke="#b8961f" stroke-width="2"/><ellipse cx="60" cy="22" rx="6" ry="6" fill="#f2d35c" stroke="#b8961f" stroke-width="2"/><path d="M56 17 L48 6 M64 17 L72 6" stroke="#8a6d10" stroke-width="2"/><path d="M52 40 L38 34 M52 50 L37 52 M52 60 L39 68 M68 40 L82 34 M68 50 L83 52 M68 60 L81 68" stroke="#8a6d10" stroke-width="2"/></g></svg>`,
+ `<svg viewBox="0 0 120 90"><g transform="rotate(-20 60 45)"><ellipse cx="60" cy="50" rx="10" ry="26" fill="#e9b949" stroke="#a5761a" stroke-width="2"/><ellipse cx="60" cy="22" rx="6" ry="6" fill="#e9b949" stroke="#a5761a" stroke-width="2"/><path d="M57 18 Q50 22 52 34 M63 18 Q70 22 68 34" stroke="#7a5510" stroke-width="2" fill="none"/><path d="M52 36 L44 54 L52 52Z M68 36 L76 54 L68 52Z" fill="#f6e2a8" stroke="#a5761a" stroke-width="1.5"/></g></svg>`,
+ `<svg viewBox="0 0 120 90"><g transform="rotate(-20 60 45)"><path d="M54 34 Q20 40 14 58 Q34 50 54 44Z M66 34 Q100 40 106 58 Q86 50 66 44Z" fill="#e8e3d8" stroke="#9a9384" stroke-width="1"/><path d="M16 58 l-4 4 M22 55 l-4 5 M28 52 l-3 5 M104 58 l4 4 M98 55 l4 5 M92 52 l3 5" stroke="#9a9384" stroke-width="1.5"/><ellipse cx="60" cy="52" rx="8" ry="28" fill="#5a3b1c" stroke="#2e1d0c" stroke-width="2"/><ellipse cx="60" cy="22" rx="6" ry="6" fill="#5a3b1c"/><path d="M56 17 L46 5 M64 17 L74 5" stroke="#2e1d0c" stroke-width="2"/></g></svg>`];
+const TH_MONTH=d=>`${d} ธ.ค. 2569`;
+function stageResult(i,unk){
+  const st=STAGES[i], seen=9, gen=14;
+  const noData = unk || st.off===null;
+  const off = noData ? 0 : st.off;
+  const last = seen + (gen - off) - 1;
+  const start = seen - off;
+  const title = unk ? 'เพลี้ยไฟพริก (ไม่ทราบระยะ)' : `เพลี้ยไฟพริก ระยะ${st.name}`;
+  const startTxt = noData ? '' : `รุ่นปัจจุบันเริ่มประมาณ ${start>0?start+' ธ.ค.':(30+start)+' พ.ย.'} `;
+  return `<h3>${title}</h3>พบเมื่อ 9 ธ.ค. 2569<br>${startTxt}<b>สิ้นสุด ${TH_MONTH(last)}</b>`+
+    (noData?`<div class="warn info small">ไม่มีข้อมูลระยะนี้ นับเต็มรุ่นจากวันที่พบ</div>`:'')+
+    `<div class="muted small">ระบบจะแจ้งเตือนให้ติดตามผลในวันที่ ${last} ธ.ค.</div>`;
+}
+function setStage(i){
+  const unk=document.getElementById('stUnk').checked;
+  document.getElementById('stRange').value=i;
+  document.querySelector('.stage-box').classList.toggle('unk',unk);
+  document.getElementById('stIcon').innerHTML=STAGE_ICON[i];
+  document.getElementById('stName').textContent=unk?'ไม่ทราบระยะ':STAGES[i].name;
+  document.getElementById('stDesc').textContent=unk?'ระบบจะนับเต็มรุ่นจากวันที่พบ':STAGES[i].desc;
+  document.getElementById('stResult').innerHTML=stageResult(i,unk);
+}
+
+const appbar = (title, opts={}) => `
+  <div class="statusbar"><span>19:52</span><span>4G ▮▮▮ 78%</span></div>
+  <div class="appbar">
+    ${opts.back===false?'':`<button class="back" onclick="go('${opts.back||'S2'}')" aria-label="ย้อนกลับ">‹</button>`}
+    <div class="title">${title}</div>
+    ${opts.settings?`<button class="chip-btn" onclick="go('S17')">การตั้งค่า</button>`:''}
+    <button class="chip-btn" onclick="go('S15')">แจ้งปัญหา</button>
+  </div>`;
+const DISC = `<div class="disclaimer">ข้อมูลในแอปใช้ประกอบการตัดสินใจเท่านั้น โปรดปฏิบัติตามฉลากและคำแนะนำของเจ้าหน้าที่เกษตร</div>`;
+
+S.S0 = {name:'เข้าสู่ระบบ', html:`
+  <div class="statusbar"><span>09:00</span><span>4G ▮▮▮</span></div>
+  <div class="body" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+    <div style="font-size:30px;font-weight:700;color:var(--brand)">สมุดพ่นยา<br>สวนทุเรียน</div>
+    <p style="font-size:18px">บันทึกการพ่นสาร แนะนำการสลับกลุ่มสาร<br>และตรวจสอบสภาพอากาศก่อนพ่น</p>
+    <button class="btn primary" onclick="go('S1')">เข้าสู่ระบบด้วย Google</button>
+    <p class="muted">ข้อมูลของคุณจัดเก็บในบัญชีของคุณเท่านั้น<br>แอปใช้ตำแหน่งสวนเพื่อขอข้อมูลพยากรณ์อากาศเท่านั้น</p>
+  </div>`,
+  note:`<h3>S0 เข้าสู่ระบบ</h3>เข้าครั้งเดียวแล้วจำไว้ ถ้าบัญชีนี้มีสวนแล้ว (เช่น เจ้าของเข้าบัญชีลุง) ไปหน้าแรกเลย`};
+
+S.S1 = {name:'ตั้งค่าสวนและตำแหน่ง', html:`${appbar('ตั้งค่าสวน (2/2)',{back:'S0'})}
+  <div class="body">
+    <div style="font-weight:700">ระบุตำแหน่งสวน</div>
+    <div class="muted">เลื่อนแผนที่ให้หมุดอยู่ตรงกลางสวนของคุณ</div>
+    <div class="map"><div class="pin">📍</div><div class="attr">© OpenStreetMap</div></div>
+    <div class="field muted">ค้นหาตำบลหรือหมู่บ้าน</div>
+    <button class="btn ghost">ใช้ตำแหน่งปัจจุบัน (เมื่ออยู่ที่สวน)</button>
+    <div class="warn wait small">ใช้ปุ่มนี้เฉพาะเมื่อคุณอยู่ที่สวนเท่านั้น หากอยู่ที่บ้าน ตำแหน่งจะคลาดเคลื่อน</div>
+  </div>
+  <div class="footer">
+    <button class="btn primary" onclick="go('S2')">ยืนยันตำแหน่ง</button>
+    <div style="text-align:center"><span class="link" onclick="go('S2')">ข้ามขั้นตอนนี้</span></div>
+  </div>`,
+  note:`<h3>S1 ตั้งสวนครั้งแรก</h3>ขั้น 1 ตั้งชื่อสวน ขั้น 2 ปักหมุด แผนที่เริ่มที่อำเภอเมืองตราด ไม่ใช้ GPS ตอนเปิดหน้า เพราะบ้านลุงอยู่ห่างสวน 25 กม.`};
+
+S.S2 = {name:'หน้าหลัก', html:`${appbar('สวนของฉัน',{back:false,settings:true})}
+  <div class="body">
+    <div class="muted">วันพุธ 9 ธ.ค. 2569</div>
+    <div class="card" onclick="go('S11b')" style="cursor:pointer">
+      <h3>แผนพ่นสาร พรุ่งนี้ 10 ธ.ค. (ช่วงเช้า)</h3>
+      <span class="tag wait">ควรตรวจสอบอีกครั้ง</span> โปรดตรวจสอบสภาพอากาศในเช้าวันพ่น
+      <div class="muted small">พยากรณ์รอบ 13:00 น.</div>
+    </div>
+    <div class="card">
+      <h3>รายการที่ต้องติดตาม</h3>
+      <div class="row"><span>เพลี้ยไฟ: รุ่นปัจจุบันสิ้นสุด 16 ธ.ค.</span></div>
+      <div class="row"><span><span class="tag wait">งดใช้</span>สารกลุ่ม 4 ถึง 25 ธ.ค.</span></div>
+      <div class="row"><span>โรคที่มีความเสี่ยงเดือนนี้: ราแป้ง ใบจุด รากเน่า</span></div>
+    </div>
+  </div>
+  <div class="footer">
+    <button class="btn primary" onclick="go('S3')">บันทึกการพ่นสาร</button>
+    <button class="btn secondary" style="font-size:16px" onclick="go('S3')">ใช้สูตรล่าสุด (7 ธ.ค.: ทริปโมดา + สารจับใบ)</button>
+    <div class="grid2">
+      <button class="btn ghost" onclick="go('S11')">วางแผนพ่นสาร</button>
+      <button class="btn ghost" onclick="go('S10')">บันทึกการสำรวจ</button>
+      <button class="btn ghost" onclick="go('S8')">คำแนะนำกลุ่มสาร</button>
+      <button class="btn ghost" onclick="go('S12')">ค่าใช้จ่าย</button>
+      <button class="btn ghost" onclick="go('S14')">คลังภาพศัตรูพืช</button>
+      <button class="btn ghost" onclick="go('S16')">ประวัติการพ่นสาร</button>
+    </div>
+  </div>`,
+  note:`<h3>S2 หน้าแรก</h3>ปุ่มใหญ่ที่สุดคือ "บันทึกการพ่น" การ์ดบนสุดบอกผลอากาศพรุ่งนี้
+  <ul><li class="q">ปุ่ม "ตั้งค่า" มุมบนเป็นข้อเสนอ Q5 ยังไม่อยู่ในแบบหลัก</li></ul>`};
+
+S.S3 = {name:'บันทึกการพ่นสาร', html:`${appbar('บันทึกการพ่นสาร')}
+  <div class="body">
+    <div class="row"><span>วันที่พ่นสาร</span><span class="field" style="margin:0">9 ธ.ค. 2569 ▾</span></div>
+    <div class="muted small">พื้นที่: ทั้งสวน</div>
+    <div style="margin-top:8px">ศัตรูพืชเป้าหมาย</div>
+    <div class="chips"><span class="chip on">เพลี้ยไฟ ✕</span><span class="chip" onclick="go('S10')">+ เพิ่มเป้าหมาย</span></div>
+    <div class="card">
+      <h3>1. ทริปโมดา <span class="muted small">อัตรา 10 มล. ต่อถัง</span></h3>
+      <div class="muted small">อิมิดาโคลพริด · สารกลุ่ม 4 · <span class="link" onclick="go('S9')">ข้อมูลเพิ่มเติม</span></div>
+      <div class="warn wait"><span class="tag wait">งดใช้</span>ใช้สารกลุ่มนี้ครบ 3 ครั้งในรุ่นปัจจุบันแล้ว<br>งดใช้ถึง 25 ธ.ค. ใช้ได้อีกครั้งตั้งแต่ 26 ธ.ค.</div>
+      <div class="warn ban">เป็นพิษร้ายแรงต่อผึ้ง ห้ามพ่นในช่วงดอกบาน</div>
+    </div>
+    <div class="card">
+      <h3>2. สารจับใบ ABC <span class="muted small">อัตรา 20 มล. ต่อถัง</span></h3>
+      <div class="muted small">สารจับใบ · ไม่นับรวมในการสลับกลุ่มสาร</div>
+    </div>
+    <button class="btn ghost" onclick="go('S4')">+ เพิ่มผลิตภัณฑ์</button>
+    <div class="warn info">การผสมร่วมกัน: ไม่มีข้อมูลสำหรับคู่นี้ โปรดตรวจสอบฉลาก หรือทดลองผสมในภาชนะขนาดเล็กก่อน<br><span class="link" onclick="go('S6')">ดูลำดับการผสมสาร</span></div>
+    <div class="row"><span>ขนาดถัง</span><span><b>200</b> ลิตร</span></div>
+    <div class="row"><span>จำนวนถัง</span><span class="stepper"><b>−</b> 3 <b>+</b></span></div>
+    <div class="row"><span>ค่าสาร 85 บาท/ถัง</span><b>รวม 255 บาท</b></div>
+    <div class="muted small">(สารจับใบ ABC ยังไม่ได้ระบุราคา)</div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S3x')">บันทึก</button></div>`,
+  note:`<h3>S3 บันทึกการพ่น</h3>"พ่นเพื่อ" เติมจากสิ่งที่เจอให้ก่อน คำเตือนไม่บล็อก ถ้ามีคำเตือนส้มหรือแดง กดบันทึกแล้วถามยืนยัน 1 ครั้ง ขนาดถังและจำนวนถังจำค่าครั้งก่อน`};
+
+S.S3x = {name:'ยืนยันคำเตือน', hidden:true, html:`${appbar('บันทึกการพ่นสาร')}
+  <div class="body"><div class="dim"><div class="sheet" style="border-radius:20px;margin:0 16px;min-height:auto">
+    <h3 style="margin-top:0">มีคำเตือน 1 รายการ</h3>
+    <div class="warn wait">สารกลุ่ม 4 ใช้ครบ 3 ครั้งในรุ่นปัจจุบันแล้ว ต้องการบันทึกต่อหรือไม่</div>
+    <button class="btn secondary" onclick="go('S4')">เปลี่ยนผลิตภัณฑ์</button>
+    <button class="btn ghost" onclick="go('S7')">ยืนยันการบันทึก</button>
+  </div></div></div>`,
+  note:`<h3>กล่องยืนยัน</h3>ถามครั้งเดียว ไม่บล็อกการบันทึก เพราะถ้าลุงพ่นไปแล้วแต่บันทึกไม่ได้ ประวัติจะขาด`};
+
+S.S4 = {name:'เลือกผลิตภัณฑ์', html:`${appbar('เลือกผลิตภัณฑ์',{back:'S3'})}
+  <div class="body">
+    <div class="field">อิมิ<span style="color:#aaa">|</span></div>
+    <div style="font-weight:600;margin-top:6px">ผลิตภัณฑ์ของฉัน</div>
+    <div class="bottles">
+      <div class="b" onclick="go('S5')"><div class="thumb">ภาพสินค้า</div>ทริปโมดา</div>
+      <div class="b" onclick="go('S5')"><div class="thumb">ภาพสินค้า</div>ไวต์ออยล์</div>
+      <div class="b" onclick="go('S5')"><div class="thumb">ภาพสินค้า</div>สารจับใบ ABC</div>
+    </div>
+    <div class="card">
+      <h3>ผลการค้นหา "อิมิ"</h3>
+      <div class="row" onclick="go('S5')" style="cursor:pointer"><span>ทริปโมดา<br><span class="muted small">อิมิดาโคลพริด 70% WG</span></span><span>›</span></div>
+      <div class="row" onclick="go('S5')" style="cursor:pointer"><span>ชื่อการค้าตัวอย่าง<br><span class="muted small">อิมิดาโคลพริด 10% SL</span></span><span>›</span></div>
+    </div>
+  </div>
+  <div class="footer">
+    <button class="btn ghost">ไม่พบในรายการ (ถ่ายภาพฉลาก)</button>
+    <button class="btn ghost">ปุ๋ยทางใบ / สารจับใบ / อื่นๆ</button>
+  </div>`,
+  note:`<h3>S4 เลือกขวด</h3>ค้นได้ทั้งชื่อการค้าและชื่อสาร ขวดนอกรายการได้สถานะ "รอระบุสาร" บันทึกได้ทันทีแต่ยังไม่นับกลุ่มยา`};
+
+S.S5 = {name:'รายละเอียดการใช้', html:`${appbar('รายละเอียดการใช้',{back:'S4'})}
+  <div class="body">
+    <h3 style="margin:4px 0">ทริปโมดา</h3>
+    <div class="muted">อิมิดาโคลพริด 70% WG · สารกลุ่ม 4 · <span class="link" onclick="go('S9')">ข้อมูลเพิ่มเติม</span></div>
+    <div class="card">
+      <div>อัตราการใช้ต่อถัง</div>
+      <div class="row"><span class="field" style="margin:0;font-size:24px;min-width:120px;text-align:center">10</span><span class="seg"><span class="on">มล.</span><span>กรัม</span></span></div>
+      <div class="muted small">ครั้งล่าสุด: 10 มล.</div>
+    </div>
+    <div class="card">
+      <div>ราคาต่อหน่วยบรรจุ</div>
+      <div class="row"><span class="field" style="margin:0">350</span><span>บาท</span></div>
+      <div class="row"><span>ขนาดบรรจุ</span><span class="field" style="margin:0">100</span><span class="seg"><span>มล.</span><span class="on">กรัม</span></span></div>
+      <div class="muted small">ไม่บังคับ สามารถระบุภายหลังได้</div>
+    </div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S3')">บันทึก</button></div>`,
+  note:`<h3>S5 ใส่ขวด</h3>แป้นตัวเลขใหญ่ เลือกหน่วยด้วยปุ่ม ราคาและขนาดถามเฉพาะครั้งแรกของขวดนั้น แอปไม่เสนออัตราผสมเอง`};
+
+S.S6 = {name:'ลำดับการผสมสาร', html:`${appbar('ลำดับการผสมสาร',{back:'S3'})}
+  <div class="body">
+    ${['อ่านฉลากทุกผลิตภัณฑ์ก่อน หากฉลากระบุลำดับไว้ ให้ปฏิบัติตามฉลาก','ใช้น้ำสะอาด ค่า pH ประมาณ 6.5–7','ละลายแต่ละผลิตภัณฑ์ในภาชนะขนาดเล็กก่อน แล้วจึงเทรวม','เติมน้ำครึ่งถัง แล้วกวนตลอดจนพ่นเสร็จ','เติมทริปโมดา (ชนิดผง/เม็ด) รอ 3–5 นาทีให้กระจายตัว','เติมสารจับใบ ABC เป็นลำดับสุดท้าย แล้วเติมน้ำจนเต็มถัง']
+      .map((t,i)=>`<div class="check ${i<2?'done':''}"><div class="box"></div><div><b>${i+1}.</b> ${t}</div></div>`).join('')}
+    <div class="warn info">หากไม่เคยผสมคู่นี้ ควรทดลองในภาชนะใสก่อน ตั้งทิ้งไว้ 10–15 นาที หากแยกชั้น จับตัวเป็นก้อน เกิดฟอง มีความร้อน หรือตกตะกอน ไม่ควรผสมร่วมกัน</div>
+    <span class="link" onclick="go('S9')">ข้อมูลเพิ่มเติม</span>
+    ${DISC}
+  </div>`,
+  note:`<h3>S6 ลำดับเติมยา</h3>เรียงเฉพาะขวดในถังนี้ (ผง/เม็ดก่อน → น้ำ → อีซี → สารจับใบสุดท้าย) ติ๊กได้ทีละขั้น`};
+
+S.S7 = {name:'บันทึกสำเร็จ', html:`${appbar('บันทึกสำเร็จ',{back:false})}
+  <div class="body">
+    <div class="big-ok">✓</div>
+    <h3 style="text-align:center;margin:4px 0 12px">บันทึกการพ่นสารเรียบร้อย</h3>
+    <div class="card">
+      <div>9 ธ.ค. 2569 · ทั้งสวน · 3 ถัง</div>
+      <div class="muted">ทริปโมดา, สารจับใบ ABC</div>
+      <div class="row"><span>ค่าใช้จ่ายครั้งนี้</span><b>255 บาท</b></div>
+      <div class="row"><span>ยอดรวมเดือนนี้</span><b>1,120 บาท</b></div>
+    </div>
+    <div class="card">
+      <h3>คำแนะนำครั้งถัดไป: เพลี้ยไฟ</h3>
+      <div class="row"><span><span class="tag wait">งดใช้</span>สารกลุ่ม 4</span><span class="small">ถึง 25 ธ.ค.</span></div>
+      <div class="row"><span><span class="tag ok">ใช้ได้</span>สารกลุ่ม 2</span></div>
+    </div>
+    <div class="muted small">บันทึกไว้ในเครื่องแล้ว ระบบจะซิงก์ข้อมูลเมื่อเชื่อมต่ออินเทอร์เน็ต</div>
+  </div>
+  <div class="footer"><div class="grid2">
+    <button class="btn primary" onclick="go('S2')">กลับหน้าหลัก</button>
+    <button class="btn secondary" onclick="go('S8')">ดูคำแนะนำทั้งหมด</button>
+  </div></div>`,
+  note:`<h3>S7 บันทึกเสร็จ</h3>บรรทัด "บันทึกในเครื่องแล้ว..." ขึ้นเฉพาะตอนไม่มีสัญญาณ
+  <ul><li class="q">ปุ่ม "ดูทั้งหมด" ไปหน้า S8 เป็นข้อเสนอ Q7</li></ul>`};
+
+S.S8 = {name:'คำแนะนำกลุ่มสาร', html:`${appbar('คำแนะนำกลุ่มสาร')}
+  <div class="body">
+    <div>ศัตรูพืชเป้าหมาย</div>
+    <div class="chips"><span class="chip on">เพลี้ยไฟ ✕</span><span class="chip on">ไร ✕</span><span class="chip">+ เพิ่ม</span></div>
+    <div class="card">
+      <h3>เพลี้ยไฟ</h3>
+      <div class="muted small">รุ่นปัจจุบัน 12–25 ธ.ค. · วงจรชีวิต 14 วัน</div>
+      <div class="warn wait"><span class="tag wait">งดใช้</span><b>สารกลุ่ม 4</b><br>ใช้ครบ 3 ครั้งในรุ่นก่อนหน้าแล้ว<br>งดใช้ตลอดรุ่นนี้ (12–25 ธ.ค.)<br>ใช้ได้อีกครั้งตั้งแต่ 26 ธ.ค. 2569</div>
+      <div class="row"><span><span class="tag ok">ใช้ได้</span>สารกลุ่ม 2</span><span class="muted small">ใช้แล้ว 0/3 ครั้ง</span></div>
+      <div class="row"><span><span class="tag ok">ใช้ได้</span>สารกลุ่ม 5</span><span class="muted small">ใช้แล้ว 0/3 ครั้ง</span></div>
+    </div>
+    <div class="card">
+      <h3>ไร <span class="muted small">(ไม่ระบุชนิด)</span></h3>
+      <div class="muted small">รุ่นปัจจุบันสิ้นสุด 16 ธ.ค. · วงจรชีวิต 14 วัน</div>
+      <div class="row"><span><span class="tag ok">ใช้ได้</span>สารกลุ่ม 10<br><span class="muted small">ใช้ได้ 1 ครั้งต่อรุ่น</span></span></div>
+    </div>
+    <div class="card">
+      <h3>โรคพืช (เดือนธันวาคม)</h3>
+      <div class="muted small">โรคที่มีความเสี่ยง: ราแป้ง · ใบจุด · รากเน่าโคนเน่า</div>
+      <div class="row"><span><span class="tag ok">ใช้ได้</span>สารกลุ่ม 3</span><span class="muted small">ห้ามใช้ติดต่อกัน</span></div>
+      <div class="row"><span><span class="tag wait">ต้องสลับกลุ่ม</span>สารกลุ่ม 1<br><span class="muted small">ต้องใช้สารกำจัดเชื้อรากลุ่มอื่นคั่น 1 ครั้งก่อน</span></span></div>
+      <div class="row"><span><span class="tag ok">ใช้ได้</span>สารกลุ่ม M3</span><span class="muted small">ไม่จำกัดจำนวนครั้ง</span></div>
+    </div>
+    <span class="link" onclick="go('S9')">ข้อมูลเพิ่มเติม</span>
+    <div class="muted small">คำแนะนำนี้ครอบคลุมการพ่นครั้งถัดไปเท่านั้น</div>
+    ${DISC}
+  </div>`,
+  note:`<h3>S8 ครั้งหน้าใช้ยากลุ่มไหน</h3>ตัวอย่างเพลี้ยไฟตามแบบ: พ่นกลุ่ม 4 ครบ 3 ครั้งในรุ่น 28 พ.ย.–11 ธ.ค. จึงเว้นทั้งรุ่น 12–25 ธ.ค. ใช้ได้อีก 26 ธ.ค. แตะการ์ดกลุ่มเพื่อดูชื่อขวดในกลุ่มนั้น`};
+
+S.S9 = {name:'ข้อมูลเพิ่มเติม', html:`${appbar('คำแนะนำกลุ่มสาร',{back:'S8'})}
+  <div class="body" style="background:rgba(0,0,0,.35);padding-top:90px"><div class="sheet">
+    <div class="grab"></div>
+    <h3 style="margin-top:0">ข้อมูลเพิ่มเติม</h3>
+    <div class="row"><span>สารออกฤทธิ์</span><span>อิมิดาโคลพริด (imidacloprid)</span></div>
+    <div class="row"><span>กลุ่มกลไก</span><span>IRAC 4 (4A) Neonicotinoids</span></div>
+    <div class="row"><span>สถานะการขึ้นทะเบียน</span><span>อนุญาตให้ใช้</span></div>
+    <div class="row"><span>ความเป็นพิษต่อผึ้ง</span><span>สูง (กรมวิชาการเกษตร 2566)</span></div>
+    <div class="row"><span>PHI</span><span>ไม่มีข้อมูล ให้ดูฉลาก</span></div>
+    <div class="row"><span>วงจรชีวิตเพลี้ยไฟ</span><span>14 วัน (กรมวิชาการเกษตร 2566)</span></div>
+    <div class="muted small" style="margin-top:8px">"แล้วในช่วงเวลาถัดมาจะต้องหลีกเลี่ยงการใช้สารกลุ่มเดิมซ้ำกันกับสารที่ใช้ในช่วงอายุขัยแรก" (กรมวิชาการเกษตร 2566)</div>
+    <div class="muted small">สถานะการตรวจ: ยืนยันจากแหล่งที่เปิดอ่าน · ข้อมูลรุ่น ref 2569-12-09</div>
+  </div></div>`,
+  note:`<h3>S9 ดูข้อมูลเต็ม</h3>ที่เดียวในแอปที่แสดงคำ IRAC FRAC PHI และที่มาของข้อมูล`};
+
+S.S10 = {name:'บันทึกการสำรวจ', html:`${appbar('บันทึกการสำรวจ')}
+  <div class="body">
+    <div class="tabs"><span class="chip on">แมลง</span><span class="chip">ไร</span><span class="chip">โรคพืช</span></div>
+    <div style="font-weight:600">ศัตรูพืชที่พบ</div>
+    <div class="chips">${['เพลี้ยไฟ','เพลี้ยแป้ง','เพลี้ยไก่แจ้','เพลี้ยหอย','เพลี้ยจักจั่น','หนอนเจาะผล','หนอนกินใบ','ด้วงหนวดยาว','ไม่ทราบชนิด'].map((t,i)=>`<span class="chip ${i==0?'on':''}">${t}</span>`).join('')}</div>
+    <span class="link" onclick="go('S14')">ดูภาพเปรียบเทียบ</span>
+    <div style="font-weight:600;margin-top:10px">ระยะที่พบ</div>
+    <div class="stage-box">
+      <div class="stage-icon" id="stIcon">${STAGE_ICON[1]}</div>
+      <div class="stage-name" id="stName">ตัวอ่อน</div>
+      <div class="stage-desc" id="stDesc">${STAGES[1].desc}</div>
+      <input type="range" min="0" max="3" step="1" value="1" class="stage-range" id="stRange" oninput="setStage(+this.value)" aria-label="ระยะที่พบ">
+      <div class="stage-ticks">${STAGES.map((st,i)=>`<span style="left:${i/3*100}%" onclick="setStage(${i})">${st.short}</span>`).join('')}</div>
+      <label class="stage-unknown"><input type="checkbox" id="stUnk" onchange="setStage(+document.getElementById('stRange').value)"> ไม่ทราบระยะ</label>
+    </div>
+    <div class="grid2" style="margin-top:8px"><button class="btn ghost">ถ่ายภาพ</button><button class="btn ghost">เลือกจากอัลบั้ม</button></div>
+    <div class="card" style="background:var(--brand-2)">
+      <div id="stResult">${stageResult(1,false)}</div>
+      <div class="muted small">ในแต่ละรุ่นใช้สารกลุ่มเดียวกันได้ไม่เกิน 3 ครั้ง เมื่อครบแล้วต้องงดใช้กลุ่มนั้นตลอดรุ่นถัดไป</div>
+    </div>
+  </div>
+  <div class="footer"><div class="grid2">
+    <button class="btn secondary" onclick="go('S8')">ดูคำแนะนำกลุ่มสาร</button>
+    <button class="btn primary" onclick="go('S2')">บันทึก</button>
+  </div></div>`,
+  note:`<h3>S10 บันทึกการสำรวจ</h3>เลื่อนแถบเพื่อเลือกระยะ ไอคอนและคำอธิบายเปลี่ยนตามระยะ และวันสิ้นสุดรุ่นคำนวณใหม่ทันที ใช้ค่าจริงของเพลี้ยไฟพริกจาก data/pest_life_cycle.csv: ไข่ → 22 ธ.ค., ตัวอ่อน → 16 ธ.ค., ดักแด้ → 10 ธ.ค., ตัวเต็มวัยไม่มีค่า จึงนับเต็มรุ่นถึง 22 ธ.ค. เช่นเดียวกับ "ไม่ทราบระยะ"
+  <ul><li>ไอคอนเป็นภาพวาดชั่วคราว ตอนทำจริงควรทำไอคอนแยกตามกลุ่มศัตรูพืช (เพลี้ย หนอน ด้วง ไร)</li><li>หนอนผีเสื้อมีระยะเดียวกัน 4 ระยะ ส่วนเพลี้ยหลายชนิดไม่มีดักแด้ แถบจะมีจำนวนช่องตามระยะของศัตรูพืชที่เลือก</li></ul> ชนิดที่ใช้ค่าประมาณจะมีป้าย <span class="tag est">ค่าประมาณ</span>`};
+
+
+// ---- rotation timeline (illustrative): day 0 = 28 พ.ย. 2569, 42 days to 8 ม.ค. 2570
+const G0 = 42, TODAY = 11; // 9 ธ.ค.
+const pct = d => (d/G0*100).toFixed(2)+'%';
+function planTabs(i){return `<div class="tabs"><span class="chip ${i==0?'on':''}" onclick="go('S11')">แผนสลับกลุ่มสาร</span><span class="chip ${i==1?'on':''}" onclick="go('S11w')">สภาพอากาศพรุ่งนี้</span></div>`}
+function gantt(){
+  const ticks=[[0,'28 พ.ย.'],[14,'12 ธ.ค.'],[28,'26 ธ.ค.'],[41,'8 ม.ค.']];
+  const rows=[
+    {name:'เพลี้ยไฟ',sub:'รุ่นละ 14 วัน',gens:[[0,14],[14,28],[28,42]],
+     bars:[[0,14,'used','กลุ่ม 4 (3/3)','ใช้สารกลุ่ม 4 ครบ 3 ครั้ง (28 พ.ย., 2 ธ.ค., 7 ธ.ค.)'],
+           [14,28,'plan','กลุ่ม 2','รุ่นที่ 2 (12–25 ธ.ค.): แนะนำสารกลุ่ม 2'],
+           [28,42,'plan','กลุ่ม 4','รุ่นที่ 3 (26 ธ.ค.–8 ม.ค.): สารกลุ่ม 4 ใช้ได้อีกครั้ง']],
+     block:[14,28,'งด กลุ่ม 4'],dots:[0,4,9]},
+    {name:'ไรแดง',sub:'รุ่นละ 14 วัน',gens:[[5,19],[19,33],[33,42]],
+     bars:[[5,19,'plan','กลุ่ม 12','รุ่นปัจจุบัน (3–16 ธ.ค.): แนะนำสารกลุ่ม 12'],
+           [19,33,'plan','กลุ่ม 10','รุ่นถัดไป (17–30 ธ.ค.): สารกลุ่ม 10 ใช้ได้ 1 ครั้งต่อรุ่น'],
+           [33,42,'plan','กลุ่ม 19','รุ่นถัดไป (31 ธ.ค.–): แนะนำสารกลุ่ม 19']],
+     dots:[]},
+    {name:'ใบจุด',sub:'โรคพืช',gens:[],bars:[],
+     sprays:[[3,'M3','used','1 ธ.ค. สารกลุ่ม M3 (พ่นแล้ว)'],[14,'3','plan','12 ธ.ค. แนะนำสารกลุ่ม 3'],[22,'M3','plan','20 ธ.ค. แนะนำสารกลุ่ม M3'],[30,'11','plan','28 ธ.ค. แนะนำสารกลุ่ม 11'],[38,'M3','plan','5 ม.ค. แนะนำสารกลุ่ม M3']]}
+  ];
+  let h=`<div class="gantt"><div class="g-axis">${ticks.map(t=>`<span style="left:${pct(t[0])}">${t[1]}</span>`).join('')}</div>`;
+  rows.forEach(r=>{
+    h+=`<div class="g-row"><div class="g-label">${r.name}<small>${r.sub}</small></div><div class="g-plot">`;
+    r.gens.forEach((g,i)=>h+=`<div class="g-gen ${i%2?'alt':''}" style="left:${pct(g[0])};width:${pct(g[1]-g[0])}"></div>`);
+    r.bars.forEach(b=>h+=`<div class="g-bar ${b[2]}" title="${b[4]}" style="left:${pct(b[0])};width:${pct(b[1]-b[0])}">${b[3]}</div>`);
+    if(r.block) h+=`<div class="g-bar block" title="งดใช้สารกลุ่ม 4 ตลอดรุ่นที่ 2" style="left:${pct(r.block[0])};width:${pct(r.block[1]-r.block[0])}">${r.block[2]}</div>`;
+    (r.sprays||[]).forEach(d=>h+=`<div class="g-dot ${d[2]=='plan'?'plan':''}" title="${d[3]}" style="left:${pct(d[0])}"></div><div class="g-dlabel" style="left:${pct(d[0])}">${d[1]}</div>`);
+    h+=`</div></div>`;
+  });
+  h+=`<div class="g-today" style="left:calc(66px + (100% - 66px) * ${TODAY/G0})"></div></div>`;
+  h+=`<div class="g-legend"><span><i style="background:#257de0"></i>พ่นแล้ว</span><span><i style="background:#e3eefb;border:2px dashed #257de0"></i>แผนแนะนำ</span><span><i style="background:repeating-linear-gradient(135deg,#fde2c4 0 3px,#fff 3px 6px)"></i>งดใช้</span><span><i style="background:#0e3d7e;border-radius:50%;width:10px"></i>จุดพ่น (โรค)</span></div>`;
+  return h;
+}
+S.S11 = {name:'วางแผนพ่นสาร', html:`${appbar('วางแผนพ่นสาร')}
+  <div class="body">
+    ${planTabs(0)}
+    <div class="muted small">อ้างอิงจากศัตรูพืชที่บันทึกการสำรวจไว้</div>
+    <div class="chips"><span class="chip on">เพลี้ยไฟ</span><span class="chip on">ไรแดง</span><span class="chip on">ใบจุด</span><span class="chip" onclick="go('S10')">+ เพิ่ม</span></div>
+    <div class="card" style="padding:10px 8px">
+      <h3 style="margin-left:4px">แผนสลับกลุ่มสาร 6 สัปดาห์</h3>
+      ${gantt()}
+      <div class="muted small" style="margin-left:4px">แถบแต่ละช่วงคือ 1 รุ่นของศัตรูพืช แตะแถบเพื่อดูรายละเอียด</div>
+    </div>
+    <div class="card">
+      <h3>เพลี้ยไฟ</h3>
+      <div class="row"><span>รุ่นที่ 1 · 28 พ.ย.–11 ธ.ค.</span><span><span class="tag ok">พ่นแล้ว</span>กลุ่ม 4 (3/3)</span></div>
+      <div class="row"><span>รุ่นที่ 2 · 12–25 ธ.ค.</span><span>แนะนำ <b>กลุ่ม 5</b></span></div>
+      <div class="warn wait small"><span class="tag wait">งดใช้</span>สารกลุ่ม 4 ตลอดรุ่นที่ 2</div>
+      <div class="row"><span>รุ่นที่ 3 · 26 ธ.ค.–8 ม.ค.</span><span>แนะนำ <b>กลุ่ม 6</b></span></div>
+      <div class="muted small">ผลิตภัณฑ์ของฉันในกลุ่ม 5: ยังไม่มี · <span class="link">ดูผลิตภัณฑ์ที่มีจำหน่าย</span></div>
+    </div>
+    <div class="card">
+      <h3>ไรแดง</h3>
+      <div class="row"><span>รุ่นปัจจุบัน · 3–16 ธ.ค.</span><span>แนะนำ <b>กลุ่ม 10</b></span></div>
+      <div class="muted small">สารกลุ่ม 10 ใช้ได้ 1 ครั้งต่อรุ่น</div>
+      <div class="row"><span>รุ่นถัดไป · 17–30 ธ.ค.</span><span>แนะนำ <b>กลุ่ม 12</b></span></div>
+    </div>
+    <div class="card">
+      <h3>ใบจุด <span class="muted small">(โรคพืช)</span></h3>
+      <div class="row"><span>1 ธ.ค.</span><span><span class="tag ok">พ่นแล้ว</span>กลุ่ม M3</span></div>
+      <div class="row"><span>ครั้งถัดไป</span><span>แนะนำ <b>กลุ่ม 3</b></span></div>
+      <div class="muted small">สารกลุ่ม 3 ห้ามใช้ติดต่อกัน ต้องสลับกับกลุ่มอื่นทุกครั้ง</div>
+    </div>
+    <span class="link" onclick="go('S9')">ข้อมูลเพิ่มเติม</span>
+    ${DISC}
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S11w')">วางแผนพ่นพรุ่งนี้</button></div>`,
+  note:`<h3>S11 วางแผนพ่นสาร (ข้อเสนอใหม่)</h3>
+  แท็บ "แผนสลับกลุ่มสาร" สร้างจากศัตรูพืชที่บันทึกการสำรวจไว้ แมลงและไรวางแผนเป็นรุ่น (ห้ามใช้กลุ่มเดียวกันเกิน 3 ครั้งต่อรุ่น ครบแล้วงดทั้งรุ่นถัดไป) โรคพืชวางแผนเป็นรายครั้งตามกติกาการพ่นติดต่อกัน
+  <ul><li>เลขกลุ่มบนจอมาจาก IRAC (แมลง/ไร) และ FRAC (โรค) แต่ไม่แสดงคำว่า IRAC/FRAC นอกหน้าข้อมูลเพิ่มเติม</li>
+  <li>ชื่อกลุ่มที่แนะนำและวันที่เป็นตัวอย่างประกอบภาพ ยังไม่ผ่าน durian-expert</li>
+  <li class="q">เป็นการขยายขอบเขตจาก "แนะนำเฉพาะครั้งถัดไป" เป็นแผนล่วงหน้าหลายรุ่น ต้องให้เจ้าของยืนยัน</li></ul>`};
+S.S11w = {name:'วางแผนพ่นสาร: สภาพอากาศ', hidden:true, html:`${appbar('วางแผนพ่นสาร')}
+  <div class="body">
+    ${planTabs(1)}
+    <h3>พฤหัสบดี 10 ธ.ค. 2569</h3>
+    <div>ช่วงเวลาที่จะพ่น</div>
+    <div class="row"><span class="field" style="margin:0">06:00</span><span>ถึง</span><span class="field" style="margin:0">10:00</span></div>
+    <div class="warn info">ระบบจะแจ้งผลการประเมินสภาพอากาศเวลาประมาณ 20:00 น.</div>
+    <div class="card"><div class="muted small">ผลเบื้องต้น (พยากรณ์รอบ 07:00 น.)</div><span class="tag wait">ควรตรวจสอบอีกครั้ง</span> ลมค่อนข้างสงบ รอพยากรณ์รอบถัดไป</div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S11n')">บันทึกแผนพ่นพรุ่งนี้</button></div>`,
+  note:`<h3>แท็บสภาพอากาศพรุ่งนี้</h3>แอปดึงพยากรณ์ 19:45 น. ถ้ารอบใหม่ยังไม่ออก ลองใหม่ 20:15 น. แจ้งเตือนสำรอง 20:30 น.`};
+
+S.S11n = {name:'การแจ้งเตือนช่วงค่ำ', hidden:true, html:`
+  <div class="statusbar"><span>19:46</span><span>4G ▮▮▮</span></div>
+  <div class="body" style="background:#20262b;color:#fff">
+    <div style="font-size:48px;text-align:center;margin:30px 0 4px;font-weight:300">19:46</div>
+    <div style="text-align:center;margin-bottom:24px">พุธ 9 ธันวาคม</div>
+    <div onclick="go('S11b')" style="cursor:pointer;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px">
+      <div class="muted small">สมุดพ่นยา · ตอนนี้</div>
+      <b>ไม่แนะนำให้พ่นสารพรุ่งนี้ (06:00–10:00 น.)</b><br>คาดว่าจะมีฝนช่วง 06:00–08:00 น.
+    </div>
+    <p class="small" style="text-align:center;opacity:.7">แตะเพื่อดูรายละเอียด</p>
+  </div>`,
+  note:`<h3>แจ้งเตือนตอนหัวค่ำ</h3>ข้อความมี 3 แบบตาม docs/weather-rules.md: พ่นได้ / ยังไม่แน่ ดูฟ้าตอนเช้าอีกที / ควรเลื่อน`};
+
+S.S11b = {name:'ผลประเมินสภาพอากาศ', hidden:true, html:`${appbar('ผลประเมินสภาพอากาศ')}
+  <div class="body">
+    <div class="warn ban" style="font-size:20px"><span class="tag ban">ไม่แนะนำให้พ่น</span><br>คาดว่าจะมีฝนช่วง 06:00–08:00 น.</div>
+    <div class="card">
+      <div>หลังพ่น: คาดว่าฝนจะเริ่มประมาณ 14:00 น.</div>
+      <div class="muted small">สูตรที่เลือกต้องการช่วงปลอดฝนประมาณ 24 ชั่วโมง หากฉลากระบุต่างจากนี้ ให้ปฏิบัติตามฉลาก</div>
+    </div>
+    <div class="card">
+      <h3>พยากรณ์รายชั่วโมง</h3>
+      ${[['06',70,'1.2',8],['07',65,'0.8',9],['08',40,'0.1',10],['09',20,'0',11],['10',15,'0',12]].map(h=>`<div class="hour"><span>${h[0]}:00</span><div class="bar" style="width:${h[1]}%"></div><span>${h[2]} มม.</span><span>ลม ${h[3]}</span></div>`).join('')}
+    </div>
+    <div class="muted small">พยากรณ์รอบ 13:00 น. อัปเดตเมื่อ 19:46 น.<br>พยากรณ์อากาศอาจคลาดเคลื่อนจากสภาพจริงในพื้นที่<br><b>หากได้ยินเสียงฟ้าร้อง ให้หยุดปฏิบัติงานและเข้าที่กำบังทันที</b><br>โปรดตรวจสอบสภาพอากาศจริงอีกครั้งก่อนผสมสาร</div>
+    ${DISC}
+  </div>
+  <div class="footer"><div class="grid2">
+    <button class="btn secondary" onclick="go('S11w')">เปลี่ยนวันพ่น</button>
+    <button class="btn ghost" onclick="go('S2')">ยกเลิกแผน</button>
+  </div>
+  <div style="text-align:center"><span class="link" onclick="go('S11c')">(ตัวอย่างหน้าตรวจสอบก่อนพ่นตอนเช้า)</span></div></div>`,
+  note:`<h3>S11b ผล</h3>ตัวเลขฝนและลมเป็นตัวอย่างประกอบภาพ เกณฑ์จริงอยู่ใน docs/weather-rules.md`};
+
+S.S11c = {name:'ตรวจสอบก่อนพ่น (เช้าวันพ่น)', hidden:true, html:`${appbar('ตรวจสอบก่อนพ่น')}
+  <div class="body">
+    <div class="card"><span class="tag ok">เหมาะสมต่อการพ่น</span> พยากรณ์ล่าสุด 05:50 น. ฝนน้อย ลมอ่อน</div>
+    ${['ไม่มีเมฆฝนก่อตัวและไม่มีเสียงฟ้าร้อง','ลมอ่อน ใบไม้ไหวเล็กน้อย ฝุ่นไม่ฟุ้ง กิ่งเล็กไม่เคลื่อนไหว','ใบพืชไม่เปียกชุ่มจนมีน้ำหยด','อ่านฉลากผลิตภัณฑ์เรียบร้อยแล้ว'].map((t,i)=>`<div class="check ${i<2?'done':''}"><div class="box"></div><div>${t}</div></div>`).join('')}
+    <button class="btn ghost">ดูเรดาร์ตรวจอากาศ</button>
+    <div class="muted small">เปิดเรดาร์ของกรมอุตุนิยมวิทยาในเบราว์เซอร์</div>
+  </div>
+  <div class="footer"><div class="grid2">
+    <button class="btn primary" onclick="go('S3')">เริ่มพ่นและบันทึก</button>
+    <button class="btn ghost" onclick="go('S11w')">เลื่อนการพ่น</button>
+  </div></div>`,
+  note:`<h3>S11c เช็กก่อนผสม</h3>เปิดจากแจ้งเตือนตอนเช้า ข้อติ๊กฟ้าร้องและเมฆเป็นตัวกันฟ้าคะนองหลัก เพราะพยากรณ์ไม่มีข้อมูลฟ้าคะนองที่ใช้ได้`};
+
+S.S12 = {name:'ค่าใช้จ่าย', html:`${appbar('ค่าใช้จ่าย')}
+  <div class="body">
+    <div class="row"><span class="link">‹ พ.ย.</span><b>ธ.ค. 2569</b><span class="link">ม.ค. ›</span></div>
+    <div class="card" style="text-align:center"><div class="muted">ค่าสารรวมเดือนนี้</div><div style="font-size:32px;font-weight:700">1,120 บาท</div><div class="muted small">พ่นสาร 4 ครั้ง</div></div>
+    <div class="warn wait">มี 2 ผลิตภัณฑ์ที่ยังไม่ได้ระบุราคา <span class="link" onclick="go('S13')">ระบุราคา</span></div>
+    <div class="card"><h3>รายการพ่นสาร</h3>
+      <div class="row"><span>9 ธ.ค. · 3 ถัง</span><span>255 บาท</span></div>
+      <div class="row"><span>7 ธ.ค. · 4 ถัง</span><span>340 บาท</span></div>
+      <div class="row"><span>3 ธ.ค. · 3 ถัง</span><span>270 บาท</span></div>
+      <div class="row"><span>1 ธ.ค. · 3 ถัง</span><span>255 บาท</span></div>
+    </div>
+    <div class="card"><h3>แยกตามผลิตภัณฑ์</h3>
+      <div class="row"><span>ทริปโมดา</span><span>620 บาท</span></div>
+      <div class="row"><span>ไวต์ออยล์</span><span>300 บาท</span></div>
+    </div>
+  </div>`,
+  note:`<h3>S12 ค่ายา</h3>ค่ายาต่อถัง = ผลรวม (ถังละเท่าไร × ราคาต่อหน่วย) ใช้ราคาตอนพ่น เปลี่ยนราคาทีหลังครั้งเก่าไม่เปลี่ยน`};
+
+S.S13 = {name:'ผลิตภัณฑ์ของฉัน', html:`${appbar('ผลิตภัณฑ์ของฉัน',{back:'S12'})}
+  <div class="body">
+    ${[['ทริปโมดา','อิมิดาโคลพริด · สารกลุ่ม 4','350 บาท / 100 กรัม',''],['ไวต์ออยล์','ปิโตรเลียมออยล์','ยังไม่ระบุราคา',''],['ผลิตภัณฑ์ไม่ทราบชื่อ','','ยังไม่ระบุราคา','รอระบุสารออกฤทธิ์'],['สารจับใบ ABC','สารจับใบ · ไม่นับรวมในการสลับกลุ่มสาร','ยังไม่ระบุราคา','']]
+      .map(b=>`<div class="row"><div class="thumb">ภาพสินค้า</div><div style="flex:1"><b>${b[0]}</b>${b[3]?` <span class="tag wait">${b[3]}</span>`:''}<br><span class="muted small">${b[1]}</span><br><span class="small">${b[2]}</span></div><span>›</span></div>`).join('')}
+  </div>`,
+  note:`<h3>S13 ขวดของลุง</h3>แตะเพื่อแก้ราคา ถ่ายรูปขวด หรือ (เจ้าของ) เลือกสารให้ขวดที่ "รอระบุสาร"
+  <ul><li class="q">ทางเข้าจากคำเตือน "รอระบุสาร" และจากหน้าตั้งค่า เป็นข้อเสนอ Q6</li></ul>`};
+
+S.S14 = {name:'คลังภาพศัตรูพืช', html:`${appbar('คลังภาพศัตรูพืช')}
+  <div class="body">
+    <div class="tabs"><span class="chip on">แมลง</span><span class="chip">ไร</span><span class="chip">โรค</span></div>
+    <h3>เพลี้ยไฟ <span class="muted small">(4 ภาพ)</span></h3>
+    <div class="thumb" style="width:100%;height:190px;font-size:15px">ภาพ (ปัดซ้าย-ขวา)</div>
+    <div class="muted small">ที่มาภาพ: ...</div>
+    ${['ลักษณะแต่ละระยะ','ตำแหน่งที่พบ','ช่วงที่มักพบ','ลักษณะความเสียหาย','ชนิดที่คล้ายกันและวิธีแยก','วิธีสำรวจในสวน'].map(t=>`<div class="row"><span>${t}</span><span>›</span></div>`).join('')}
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S10')">บันทึกการพบศัตรูพืชนี้</button></div>`,
+  note:`<h3>S14 คลังรูปศัตรูพืช</h3>ข้อมูลจาก 19 ชนิด 77 รูป แสดงเครดิตทุกรูป รูปกรมฯ ใช้ได้เฉพาะต้นแบบ`};
+
+S.S15 = {name:'แจ้งปัญหา', html:`${appbar('แจ้งปัญหา')}
+  <div class="body">
+    <div>รายละเอียดปัญหาหรือข้อเสนอแนะ</div>
+    <div class="field" style="height:150px;color:#999">พิมพ์รายละเอียด...</div>
+    <div class="grid2"><button class="btn ghost">แนบภาพ</button><button class="btn ghost">แนบภาพหน้าจอ</button></div>
+    <div class="muted small">เมื่อกดส่ง ระบบจะเปิดหน้าแชร์ โปรดเลือก LINE และแชทของผู้ดูแล</div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S15d')">ส่งข้อความ</button></div>`,
+  note:`<h3>S15 บอกปัญหา</h3>บันทึกลงบัญชี และเปิดหน้าแชร์ของเครื่องให้ส่งทาง LINE ไม่ต้องมีเซิร์ฟเวอร์`};
+
+S.S15d = {name:'แจ้งปัญหา: ส่งสำเร็จ', hidden:true, html:`${appbar('แจ้งปัญหา')}
+  <div class="body"><div class="big-ok">✓</div><h3 style="text-align:center">ส่งข้อความเรียบร้อย</h3><p style="text-align:center" class="muted">ขอบคุณสำหรับข้อเสนอแนะ</p></div>
+  <div class="footer"><button class="btn primary" onclick="go('S2')">กลับหน้าหลัก</button></div>`,
+  note:`<h3>ส่งแล้ว</h3><ul><li class="q">ข้อความ "ส่งแล้ว" หลังกลับจาก LINE เป็นข้อเสนอ Q8</li></ul>`};
+
+S.S16 = {name:'ประวัติการพ่นสาร', html:`${appbar('ประวัติการพ่นสาร')}
+  <div class="body">
+    ${[['9 ธ.ค. 2569','ทริปโมดา, สารจับใบ ABC','เพลี้ยไฟ'],['7 ธ.ค. 2569','ทริปโมดา, สารจับใบ ABC','เพลี้ยไฟ'],['3 ธ.ค. 2569','สารกำจัดเชื้อรา (ตัวอย่าง)','ใบจุด'],['2 ธ.ค. 2569','ทริปโมดา','เพลี้ยไฟ'],['28 พ.ย. 2569','ทริปโมดา','เพลี้ยไฟ']]
+      .map(r=>`<div class="row"><div><b>${r[0]}</b><br><span class="small">${r[1]}</span><br><span class="muted small">เป้าหมาย: ${r[2]}</span></div><span>›</span></div>`).join('')}
+    <div style="text-align:center;margin-top:10px"><span class="link">รายการที่ถูกลบ</span></div>
+  </div>`,
+  note:`<h3>S16 ประวัติการพ่น</h3>แตะเพื่อดู แก้ หรือลบ (กู้คืนได้ใน 30 วัน) แก้ย้อนหลังแล้วคำนวณกลุ่มยาใหม่ทันที`};
+
+S.S17 = {name:'การตั้งค่า', html:`${appbar('การตั้งค่า')}
+  <div class="body">
+    ${[['ตำแหน่งสวน','S1'],['ผลิตภัณฑ์ของฉัน','S13'],['ขนาดถังเริ่มต้น',''],['ช่วงเวลาพ่นที่ใช้ประจำ',''],['การแจ้งเตือน',''],['การตั้งค่าแบตเตอรี่ (ป้องกันแจ้งเตือนหาย)',''],['เวอร์ชันข้อมูลอ้างอิง',''],['ส่งออกข้อมูล (CSV)',''],['ออกจากระบบ','S0']]
+      .map(r=>`<div class="row" ${r[1]?`onclick="go('${r[1]}')" style="cursor:pointer"`:''}><span>${r[0]}</span><span>›</span></div>`).join('')}
+  </div>`,
+  note:`<h3>S17 ตั้งค่า</h3>ตั้งแบตเตอรี่ของแอปเป็น "ไม่จำกัด" เพื่อให้แจ้งเตือน 19:45 ไม่หายบน Samsung
+  <ul><li class="q">ทางเข้าจากหน้าแรก (Q5) และแถว "ขวดของลุง" (Q6) เป็นข้อเสนอ</li></ul>`};
+
+
+// ================= COMPACT OVERRIDES =================
+const ICO={
+ bee:`<span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="5" ry="6" fill="#f2b705" stroke="#5a3b00" stroke-width="1.4"/><path d="M7.5 12h9M7.2 15h9.6" stroke="#5a3b00" stroke-width="1.6"/><ellipse cx="8" cy="7" rx="3.2" ry="2.2" fill="#dbeafe" stroke="#5a7fa8"/><ellipse cx="16" cy="7" rx="3.2" ry="2.2" fill="#dbeafe" stroke="#5a7fa8"/></svg></span>`,
+ rain:`<span class="ico"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.6 1.4A3.4 3.4 0 0 1 17 14Z" fill="#9db4cc"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3" stroke="#1f5fa8" stroke-width="1.8" stroke-linecap="round"/></svg></span>`,
+ wind:`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/></svg></span>`,
+ clock:`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>`,
+ mix:`<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1f5fa8" stroke-width="1.8"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg></span>`
+};
+const CAUTION=`<details class="caution"><summary>ข้อควรระวัง</summary><div class="detail" style="margin-top:4px">ข้อมูลในแอปใช้ประกอบการตัดสินใจเท่านั้น โปรดปฏิบัติตามฉลากและคำแนะนำของเจ้าหน้าที่เกษตร · พยากรณ์อาจคลาดเคลื่อนจากสภาพจริง · หากได้ยินเสียงฟ้าร้อง ให้หยุดปฏิบัติงานและเข้าที่กำบังทันที</div></details>`;
+const more=(summary,detail)=>`<details class="more"><summary>${summary}<span class="chev">›</span></summary><div class="detail">${detail}</div></details>`;
+
+S.S3.html=`${appbar('บันทึกการพ่นสาร')}
+  <div class="body">
+    <div class="row"><span>9 ธ.ค. 2569 · ทั้งสวน</span><span class="link">แก้ไข</span></div>
+    <div class="chips"><span class="chip on">เพลี้ยไฟ ✕</span><span class="chip" onclick="go('S10')">+ เป้าหมาย</span></div>
+    <div class="card">
+      <div class="row" style="border:0;padding:0"><b>ทริปโมดา</b><span class="muted small">10 มล./ถัง</span></div>
+      <div class="muted small">สารกลุ่ม 4</div>
+      ${more('<span class="tag wait">งดใช้ถึง 25 ธ.ค.</span>','ใช้สารกลุ่ม 4 ครบ 3 ครั้งในรุ่นปัจจุบันแล้ว ใช้ได้อีกครั้งตั้งแต่ 26 ธ.ค. <span class="link" onclick="go(\'S9\')">ข้อมูลเพิ่มเติม</span>')}
+      <div class="warn ban" style="padding:6px 10px">${ICO.bee} <b>อันตรายต่อผึ้ง</b> ห้ามพ่นช่วงดอกบาน</div>
+    </div>
+    <div class="card">
+      <div class="row" style="border:0;padding:0"><b>สารจับใบ ABC</b><span class="muted small">20 มล./ถัง</span></div>
+      <div class="muted small">สารจับใบ</div>
+    </div>
+    <button class="btn ghost" onclick="go('S4')">+ เพิ่มผลิตภัณฑ์</button>
+    <div class="row" onclick="go('S6')" style="cursor:pointer">${ICO.mix}<span style="flex:1">ลำดับการผสม · <span class="muted small">ไม่มีข้อมูลคู่นี้</span></span><span>›</span></div>
+    <div class="row"><span>200 ลิตร × <span class="stepper" style="display:inline-flex"><b>−</b> 3 <b>+</b></span> ถัง</span><b>255 บาท</b></div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S3x')">บันทึก</button></div>`;
+S.S3.note=`<h3>S3 แบบกระชับ</h3><ul>
+<li><b>วิธี 1</b> คำเตือนงดใช้เหลือป้าย 1 บรรทัด กดป้ายจึงกางคำอธิบาย (ลองกดป้ายส้ม)</li>
+<li><b>วิธี 2</b> ไอคอนผึ้งแทนประโยค แต่ยังแสดงเต็มเพราะเป็นคำเตือนแรง</li>
+<li>ผสมสารเหลือแถวเดียว กดไปหน้าลำดับการผสม</li>
+<li>ขนาดถัง จำนวนถัง และราคารวมอยู่บรรทัดเดียว</li></ul>`;
+
+S.S7.html=`${appbar('บันทึกสำเร็จ',{back:false})}
+  <div class="body">
+    <div class="big-ok">✓</div>
+    <h3 style="text-align:center;margin:4px 0 12px">บันทึกเรียบร้อย</h3>
+    <div class="card">
+      <div class="row"><span>9 ธ.ค. · 3 ถัง</span><b>255 บาท</b></div>
+      <div class="row"><span class="muted">เดือนนี้</span><span>1,120 บาท</span></div>
+    </div>
+    <div class="card">
+      <h3>ครั้งถัดไป: เพลี้ยไฟ</h3>
+      <span class="tag wait">กลุ่ม 4 งดถึง 25 ธ.ค.</span> <span class="tag ok">กลุ่ม 2</span>
+    </div>
+  </div>
+  <div class="footer"><div class="grid2">
+    <button class="btn primary" onclick="go('S2')">กลับหน้าหลัก</button>
+    <button class="btn secondary" onclick="go('S8')">ดูคำแนะนำ</button>
+  </div></div>`;
+S.S7.note=`<h3>S7 แบบกระชับ</h3>สรุปเป็นตัวเลขและป้ายสถานะ ไม่มีประโยคอธิบาย`;
+
+S.S8.html=`${appbar('คำแนะนำกลุ่มสาร')}
+  <div class="body">
+    <div class="chips"><span class="chip on">เพลี้ยไฟ ✕</span><span class="chip on">ไร ✕</span><span class="chip">+ เพิ่ม</span></div>
+    <div class="card">
+      <h3>เพลี้ยไฟ <span class="muted small">· ถึง 25 ธ.ค.</span></h3>
+      ${more('<span class="tag wait">กลุ่ม 4 งดถึง 25 ธ.ค.</span>','ใช้ครบ 3 ครั้งในรุ่นก่อนหน้า งดใช้ตลอดรุ่นนี้ (12–25 ธ.ค.) ใช้ได้อีกตั้งแต่ 26 ธ.ค.')}
+      <span class="tag ok">กลุ่ม 2</span>
+    </div>
+    <div class="card">
+      <h3>ไร <span class="muted small">· ถึง 16 ธ.ค.</span></h3>
+      <span class="tag ok">กลุ่ม 12</span><span class="tag ok">กลุ่ม 10 (1 ครั้ง/รุ่น)</span><span class="tag ok">กลุ่ม 19</span>
+    </div>
+    <div class="card">
+      <h3>โรคพืช <span class="muted small">· ราแป้ง ใบจุด รากเน่า</span></h3>
+      <span class="tag ok">กลุ่ม 3</span><span class="tag ok">กลุ่ม M3</span>
+      ${more('<span class="tag wait">กลุ่ม 1 ต้องสลับกลุ่ม</span>','ครั้งก่อนใช้กลุ่ม 1 แล้ว ต้องใช้สารกำจัดเชื้อรากลุ่มอื่นคั่น 1 ครั้งก่อน')}
+    </div>
+    <span class="link" onclick="go('S9')">ทำไมต้องสลับกลุ่ม</span>
+    ${CAUTION}
+  </div>`;
+S.S8.note=`<h3>S8 แบบกระชับ</h3><ul><li>แต่ละศัตรูพืชเหลือหัวข้อ 1 บรรทัด + ป้ายกลุ่ม</li><li><b>วิธี 4</b> คำอธิบายกติกา 3 ครั้งต่อรุ่นย้ายไป "ทำไมต้องสลับกลุ่ม" (หน้าข้อมูลเพิ่มเติม)</li><li><b>วิธี 3</b> ข้อความเตือนท้ายจอเหลือลิงก์ "ข้อควรระวัง"</li></ul>`;
+
+S.S10.html=S.S10.html.replace(/<div class="card" style="background:var\(--brand-2\)">[\s\S]*?<\/div>\n  <\/div>\n  <div class="footer">/,
+ `<div class="card" style="background:var(--brand-2)"><div id="stResult">\${stageResult(1,false)}</div></div>\n  </div>\n  <div class="footer">`);
+stageResult=function(i,unk){
+  const st=STAGES[i], seen=9, gen=14, noData=unk||st.off===null, off=noData?0:st.off, last=seen+(gen-off)-1;
+  return `<div class="row" style="border:0;padding:0"><b>รุ่นนี้สิ้นสุด</b><b style="font-size:20px">${last} ธ.ค.</b></div>`+
+   (noData?`<div class="muted small">ไม่มีข้อมูลระยะนี้ นับเต็มรุ่นเพื่อความปลอดภัย</div>`:`<div class="muted small">แจ้งเตือนติดตามผลวันที่ ${last} ธ.ค.</div>`);
+};
+S.S10.html=S.S10.html.replace('${stageResult(1,false)}',stageResult(1,false));
+S.S10.note=`<h3>S10 แบบกระชับ</h3>การ์ดผลเหลือ "รุ่นนี้สิ้นสุด" ตัวใหญ่ 1 บรรทัด + บรรทัดเล็ก 1 บรรทัด ไม่อธิบายกติกาซ้ำ (วิธี 4) ลองเลื่อนแถบระยะ`;
+
+S.S11.html=S.S11.html
+ .replace(/<div class="card">\s*<h3>เพลี้ยไฟ<\/h3>[\s\S]*?<span class="link" onclick="go\('S9'\)">ข้อมูลเพิ่มเติม<\/span>/,
+ `${more('<b>เพลี้ยไฟ</b> <span class="tag wait">งดกลุ่ม 4</span> ถัดไป <b>กลุ่ม 2</b>','รุ่นที่ 1 (28 พ.ย.–11 ธ.ค.) กลุ่ม 4 ครบ 3/3 · รุ่นที่ 2 (12–25 ธ.ค.) กลุ่ม 2 · รุ่นที่ 3 (26 ธ.ค.–8 ม.ค.) กลุ่ม 4<br>กรมฯ แนะนำ 2 กลุ่มสำหรับเพลี้ยไฟ (อ้างอิงจากเพลี้ยไฟพริก) · ผลิตภัณฑ์ของฉันในกลุ่ม 2: ยังไม่มี')}
+  ${more('<b>ไรแดง</b> ถัดไป <b>กลุ่ม 12</b>','รุ่นปัจจุบัน (3–16 ธ.ค.) กลุ่ม 12 · รุ่นถัดไป (17–30 ธ.ค.) กลุ่ม 10 (1 ครั้งต่อรุ่น) · จากนั้นกลุ่ม 19')}
+  ${more('<b>ใบจุด</b> ถัดไป <b>กลุ่ม 3</b>','1 ธ.ค. พ่นกลุ่ม M3 แล้ว · ครั้งถัดไปกลุ่ม 3 (ห้ามใช้ติดต่อกัน)')}`)
+ .replace('<div class="muted small" style="margin-left:4px">แถบแต่ละช่วงคือ 1 รุ่นของศัตรูพืช แตะแถบเพื่อดูรายละเอียด</div>','')
+ .replace('<div class="muted small">อ้างอิงจากศัตรูพืชที่บันทึกการสำรวจไว้</div>','')
+ .split(DISC).join('');
+S.S11.html=S.S11.html.replace('<h3 style="margin-left:4px">แผนสลับกลุ่มสาร 6 สัปดาห์</h3>','<h3 style="margin-left:4px">6 สัปดาห์ข้างหน้า</h3>')+'';
+S.S11.html=S.S11.html.replace('</div>\n  <div class="footer">',CAUTION+'</div>\n  <div class="footer">');
+S.S11.note=`<h3>S11 แบบกระชับ</h3><b>วิธี 5</b> กราฟเป็นหลัก การ์ดรายการพับเหลือ 1 บรรทัดต่อศัตรูพืช กดเพื่อกาง`;
+
+S.S11b.html=`${appbar('ผลประเมินสภาพอากาศ')}
+  <div class="body">
+    <div class="warn ban" style="font-size:20px"><span class="tag ban">ไม่แนะนำให้พ่น</span><br>${ICO.rain} ฝน 06:00–08:00 น.</div>
+    <div class="wx">
+      <div>${ICO.rain}<b>70%</b>โอกาสฝน</div>
+      <div>${ICO.wind}<b>8–12</b>กม./ชม.</div>
+      <div>${ICO.clock}<b>24 ชม.</b>ต้องปลอดฝน</div>
+    </div>
+    ${more('<span>พยากรณ์รายชั่วโมง</span>',[['06',70,'1.2',8],['07',65,'0.8',9],['08',40,'0.1',10],['09',20,'0',11],['10',15,'0',12]].map(h=>`<div class="hour"><span>${h[0]}:00</span><div class="bar" style="width:${h[1]}%"></div><span>${h[2]} มม.</span><span>ลม ${h[3]}</span></div>`).join(''))}
+    <div class="muted small">พยากรณ์รอบ 13:00 น.</div>
+    ${CAUTION}
+  </div>
+  <div class="footer"><div class="grid2">
+    <button class="btn secondary" onclick="go('S11w')">เปลี่ยนวันพ่น</button>
+    <button class="btn ghost" onclick="go('S2')">ยกเลิกแผน</button>
+  </div><div style="text-align:center"><span class="link" onclick="go('S11c')">(ตัวอย่างหน้าตรวจสอบก่อนพ่น)</span></div></div>`;
+S.S11b.note=`<h3>S11b แบบกระชับ</h3><ul><li><b>วิธี 2</b> ไอคอนฝน ลม เวลา แทนประโยค</li><li>ตารางรายชั่วโมงพับไว้</li><li><b>วิธี 3</b> ข้อควรระวัง (ฉลาก ฟ้าร้อง ความแม่น) รวมเป็นลิงก์เดียว</li></ul>`;
+
+S.S2.html=S.S2.html.replace('<span class="tag wait">ควรตรวจสอบอีกครั้ง</span> โปรดตรวจสอบสภาพอากาศในเช้าวันพ่น','<span class="tag wait">ควรตรวจสอบอีกครั้ง</span>')
+ .replace('<div class="row"><span>โรคที่มีความเสี่ยงเดือนนี้: ราแป้ง ใบจุด รากเน่า</span></div>','<div class="row"><span>เสี่ยงเดือนนี้: ราแป้ง ใบจุด รากเน่า</span></div>');
+
+S.S0x={name:'ข้อควรระวัง (แสดงครั้งแรกครั้งเดียว)', html:`${appbar('ก่อนเริ่มใช้งาน',{back:'S0'})}
+  <div class="body">
+    <div class="firsttime"><b>ข้อควรทราบ</b></div>
+    <div class="check done"><div class="box"></div><div>ข้อมูลในแอปใช้ประกอบการตัดสินใจ ฉลากและคำแนะนำของเจ้าหน้าที่เกษตรมาก่อนเสมอ</div></div>
+    <div class="check done"><div class="box"></div><div>พยากรณ์อากาศอาจคลาดเคลื่อนจากสภาพจริงที่สวน</div></div>
+    <div class="check done"><div class="box"></div><div>หากได้ยินเสียงฟ้าร้อง ให้หยุดปฏิบัติงานและเข้าที่กำบังทันที</div></div>
+    <p class="muted small">ข้อความนี้แสดงครั้งเดียว ดูซ้ำได้จากลิงก์ "ข้อควรระวัง" ในแต่ละหน้า</p>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S1')">รับทราบ</button></div>`,
+  note:`<h3>หน้าใหม่: ข้อควรระวังครั้งแรก</h3><b>วิธี 3</b> อธิบายครบครั้งเดียวหลังเข้าสู่ระบบ หน้าอื่นเหลือลิงก์เล็ก`};
+S.S0.html=S.S0.html.replace("onclick=\"go('S1')\">เข้าสู่ระบบด้วย Google","onclick=\"go('S0x')\">เข้าสู่ระบบด้วย Google");
+
+// ================= NEW PAGES: overview + MoA guide =================
+const AI=[["ไทอะมีทอกแซม", "thiamethoxam", "สารกำจัดแมลง", "IRAC", "4", "Neonicotinoids", "ใช้ได้", "high", "0", ""], ["อิมิดาโคลพริด", "imidacloprid", "สารกำจัดแมลง", "IRAC", "4", "Neonicotinoids", "ใช้ได้", "high", "1", ""], ["ไดโนทีฟูแรน", "dinotefuran", "สารกำจัดแมลง", "IRAC", "4", "Neonicotinoids", "ใช้ได้", "high", "1", ""], ["โคลไทอะนิดิน", "clothianidin", "สารกำจัดแมลง", "IRAC", "4", "Neonicotinoids", "ใช้ได้", "high", "1", ""], ["อะซีทามิพริด", "acetamiprid", "สารกำจัดแมลง", "IRAC", "4", "Neonicotinoids", "ใช้ได้", "high", "1", ""], ["แลมบ์ดา-ไซฮาโลทริน", "lambda-cyhalothrin", "สารกำจัดแมลง", "IRAC", "3", "Pyrethroids, Pyrethrins", "ใช้ได้", "high", "0", ""], ["เดลทาเมทริน", "deltamethrin", "สารกำจัดแมลง", "IRAC", "3", "Pyrethroids, Pyrethrins", "ใช้ได้", "high", "0", ""], ["เบตา-ไซฟลูทริน", "beta-cyfluthrin", "สารกำจัดแมลง", "IRAC", "3", "Pyrethroids, Pyrethrins", "ใช้ได้", "high", "0", ""], ["คาร์บาริล", "carbaryl", "สารกำจัดแมลง", "IRAC", "1", "Carbamates", "ใช้ได้", "high", "0", ""], ["คาร์โบซัลแฟน", "carbosulfan", "สารกำจัดแมลง", "IRAC", "1", "Carbamates", "ไม่มีทะเบียนที่ใช้ได้", "high", "0", ""], ["ไดอะซินอน", "diazinon", "สารกำจัดแมลง", "IRAC", "1", "Organophosphates", "ใช้ได้", "high", "0", ""], ["มาลาไทออน", "malathion", "สารกำจัดแมลง", "IRAC", "1", "Organophosphates", "ใช้ได้", "high", "0", ""], ["คลอร์ไพริฟอส", "chlorpyrifos", "สารกำจัดแมลง", "IRAC", "1", "Organophosphates", "ห้ามใช้", "", "0", ""], ["ฟิโพรนิล", "fipronil", "สารกำจัดแมลง", "IRAC", "2", "Phenylpyrazoles (Fiproles)", "ใช้ได้", "high", "0", ""], ["ฟลอนิคามิด", "flonicamid", "สารกำจัดแมลง", "IRAC", "29", "Flonicamid", "ใช้ได้", "", "0", ""], ["บูโพรเฟซิน", "buprofezin", "สารกำจัดแมลง", "IRAC", "16", "Buprofezin", "ใช้ได้", "", "0", ""], ["ไพมีโทรซีน", "pymetrozine", "สารกำจัดแมลง", "IRAC", "9", "Pyridine azomethine derivatives", "ใช้ได้", "", "0", ""], ["ไวต์ออยล์ หรือ รีไฟน์ปิโตรเลียมออยล์", "mineral oil (white oil, refined petroleum oil)", "สารกำจัดแมลง", "IRAC", "UNM", "Mineral oil", "ใช้ได้", "", "0", ""], ["โพรพาร์ไกต์", "propargite", "สารกำจัดไร", "IRAC", "12", "Propargite", "ใช้ได้", "", "0", ""], ["อะมิทราซ", "amitraz", "สารกำจัดไร", "IRAC", "19", "Amitraz", "ใช้ได้", "", "0", ""], ["เฮกซีไทอะซอกซ์", "hexythiazox", "สารกำจัดไร", "IRAC", "10", "Clofentezine, Diflovidazin, Hexythiazox", "ใช้ได้", "", "0", "1"], ["เมทาแลกซิล", "metalaxyl", "สารป้องกันกำจัดโรคพืช", "FRAC", "4", "PA-fungicides (PhenylAmides): acylalanines", "ใช้ได้", "", "0", ""], ["ฟอสอีทิล-อะลูมิเนียม", "fosetyl-aluminium (fosetyl-Al)", "สารป้องกันกำจัดโรคพืช", "FRAC", "P 07", "Phosphonates: ethyl phosphonates", "ใช้ได้", "", "0", ""], ["ฟอสโฟนิก แอซิด (กรดฟอสโฟนิก)", "phosphonic acid (phosphorous acid and salts)", "สารป้องกันกำจัดโรคพืช", "FRAC", "P 07", "Phosphonates: phosphorous acid and salts", "ใช้ได้", "", "0", ""], ["คอปเปอร์ออกซีคลอไรด์", "copper oxychloride", "สารป้องกันกำจัดโรคพืช", "FRAC", "M 01", "Inorganic: copper (different salts)", "ใช้ได้", "", "0", ""], ["คอปเปอร์ไฮดรอกไซด์", "copper hydroxide", "สารป้องกันกำจัดโรคพืช", "FRAC", "M 01", "Inorganic: copper (different salts)", "ใช้ได้", "", "0", ""], ["คิวปรัสออกไซด์", "cuprous oxide", "สารป้องกันกำจัดโรคพืช", "FRAC", "M 01", "Inorganic: copper (different salts)", "ใช้ได้", "", "0", ""], ["ซัลเฟอร์ หรือกำมะถัน", "sulphur (sulfur)", "สารป้องกันกำจัดโรคพืช", "FRAC", "M 02", "Inorganic: sulphur", "ใช้ได้", "", "0", ""], ["แมนโคเซบ", "mancozeb", "สารป้องกันกำจัดโรคพืช", "FRAC", "M 03", "Dithiocarbamates and relatives", "ใช้ได้", "", "0", ""], ["คาร์เบนดาซิม", "carbendazim", "สารป้องกันกำจัดโรคพืช", "FRAC", "1", "MBC-fungicides: benzimidazoles", "ใช้ได้", "", "0", ""], ["เบโนมิล", "benomyl", "สารป้องกันกำจัดโรคพืช", "FRAC", "1", "MBC-fungicides: benzimidazoles", "ใช้ได้", "", "0", ""], ["เฮกซะโคนาโซล", "hexaconazole", "สารป้องกันกำจัดโรคพืช", "FRAC", "3", "DMI-fungicides: triazoles", "ใช้ได้", "", "0", ""], ["ทีบูโคนาโซล", "tebuconazole", "สารป้องกันกำจัดโรคพืช", "FRAC", "3", "DMI-fungicides: triazoles", "ใช้ได้", "", "0", ""], ["ฟลูไตรอะฟอล", "flutriafol", "สารป้องกันกำจัดโรคพืช", "FRAC", "3", "DMI-fungicides: triazoles", "ใช้ได้", "", "0", ""], ["โพรคลอราซ", "prochloraz", "สารป้องกันกำจัดโรคพืช", "FRAC", "3", "DMI-fungicides: imidazoles", "ใช้ได้", "", "0", ""], ["อะซอกซีสโตรบิน", "azoxystrobin", "สารป้องกันกำจัดโรคพืช", "FRAC", "11", "QoI-fungicides: methoxy-acrylates", "ใช้ได้", "", "0", ""], ["ไตรฟลอกซีสโตรบิน", "trifloxystrobin", "สารป้องกันกำจัดโรคพืช", "FRAC", "11", "QoI-fungicides: oximino-acetates", "ใช้ได้", "", "0", ""], ["ไพราโคลสโตรบิน", "pyraclostrobin", "สารป้องกันกำจัดโรคพืช", "FRAC", "11", "QoI-fungicides: methoxy-carbamates", "ใช้ได้", "", "0", ""], ["ไพราโซฟอส", "pyrazophos", "สารป้องกันกำจัดโรคพืช", "FRAC", "6", "Phosphoro-thiolates", "ไม่มีทะเบียนที่ใช้ได้", "", "0", ""], ["เพนทิโอไพแรด", "penthiopyrad", "สารป้องกันกำจัดโรคพืช", "FRAC", "7", "SDHI: pyrazole-4-carboxamides", "ใช้ได้", "", "0", ""], ["เชื้อราไตรโคเดอร์มา", "Trichoderma spp.", "ชีวภัณฑ์", "FRAC", "BM 02", "Microbial: fungal (Trichoderma spp.)", "ใช้ได้", "", "0", ""], ["เชื้อแบคทีเรียบาซิลลัส ซับทิลิส", "Bacillus subtilis", "ชีวภัณฑ์", "FRAC", "BM 02", "Microbial: bacterial (Bacillus spp.)", "ใช้ได้", "", "0", ""], ["ก้อนเชื้อเห็ดเรืองแสง", "luminous mushroom (species not stated in source)", "ชีวภัณฑ์", "", "", "", "ยังไม่ได้ยืนยัน", "", "0", ""]];
+S.S18={name:'ภาพรวมการพ่นสาร', html:`${appbar('ภาพรวมการพ่นสาร')}
+  <div class="body">
+    <div class="tiles"><div><b>4</b>พ่นแล้ว ธ.ค.</div><div><b>5</b>แผนที่เหลือ</div><div><b>12 ธ.ค.</b>ครั้งถัดไป</div></div>
+
+    <div class="sec">ผลิตภัณฑ์ของฉัน: ใช้ได้อีกกี่ครั้ง</div>
+    <table class="t">
+      <tr><th>ผลิตภัณฑ์</th><th>กลุ่ม</th><th>รุ่นนี้</th><th>ใช้ได้อีก</th></tr>
+      <tr><td>ทริปโมดา<div class="bar2"><i class="full" style="width:100%"></i></div></td><td><span class="gbadge">4</span></td><td class="n">3/3</td><td><span class="tag wait">0 ถึง 25 ธ.ค.</span></td></tr>
+      <tr><td>ผลิตภัณฑ์ ก (ตัวอย่าง)<div class="bar2"><i style="width:0%"></i></div></td><td><span class="gbadge">2</span></td><td class="n">0/3</td><td><span class="tag ok">3 ครั้ง</span></td></tr>
+      <tr><td>ผลิตภัณฑ์ ข (ตัวอย่าง)<div class="bar2"><i style="width:0%"></i></div></td><td><span class="gbadge">12</span></td><td class="n">0/3</td><td><span class="tag ok">3 ครั้ง</span></td></tr>
+      <tr><td>ยากันรา (ตัวอย่าง)<div class="bar2"><i style="width:50%"></i></div></td><td><span class="gbadge f">3</span></td><td class="n">1/2 ต่อปี</td><td><span class="tag ok">1 ครั้ง</span></td></tr>
+    </table>
+    <div class="muted small">แมลงและไรนับต่อรุ่น (ไม่เกิน 3 ครั้ง) · โรคพืชนับต่อ 365 วันและการพ่นติดกัน</div>
+
+    <div class="sec">แผนการพ่นที่เหลือ</div>
+    <div class="tl">
+      <div class="it"><b>12 ธ.ค.</b> เพลี้ยไฟ · <span class="gbadge">2</span> + ใบจุด · <span class="gbadge f">3</span><div class="d">เริ่มรุ่นที่ 2 ของเพลี้ยไฟ งดกลุ่ม 4</div></div>
+      <div class="it"><b>17 ธ.ค.</b> ไรแดง · <span class="gbadge">10</span><div class="d">ถ้ายังพบไรหลังติดตามผล 16 ธ.ค.</div></div>
+      <div class="it"><b>20 ธ.ค.</b> ใบจุด · <span class="gbadge f">M3</span></div>
+      <div class="it"><b>26 ธ.ค.</b> เพลี้ยไฟ · <span class="gbadge">4</span><div class="d">กลุ่ม 4 กลับมาใช้ได้</div></div>
+      <div class="it"><b>28 ธ.ค.</b> ใบจุด · <span class="gbadge f">11</span></div>
+    </div>
+
+    <div class="sec">พ่นไปแล้ว</div>
+    <div class="tl">
+      <div class="it done"><b>9 ธ.ค.</b> ทริปโมดา <span class="gbadge">4</span> + สารจับใบ<div class="d">เพลี้ยไฟ · 3 ถัง · 255 บาท</div></div>
+      <div class="it done"><b>7 ธ.ค.</b> ทริปโมดา <span class="gbadge">4</span><div class="d">เพลี้ยไฟ · 4 ถัง · 340 บาท</div></div>
+      <div class="it done"><b>2 ธ.ค.</b> ทริปโมดา <span class="gbadge">4</span><div class="d">เพลี้ยไฟ · 3 ถัง · 255 บาท</div></div>
+      <div class="it done"><b>1 ธ.ค.</b> ยากันรา <span class="gbadge f">M3</span><div class="d">ใบจุด · 3 ถัง · 270 บาท</div></div>
+    </div>
+    <span class="link" onclick="go('S16')">ประวัติทั้งหมด</span> · <span class="link" onclick="go('S19')">กลุ่มสารคืออะไร</span>
+  </div>`,
+  note:`<h3>หน้าใหม่: ภาพรวมการพ่นสาร</h3>รวม 3 เรื่องในหน้าเดียว
+  <ul><li><b>ใช้ได้อีกกี่ครั้ง</b> ต่อผลิตภัณฑ์ที่มี ตามกติกาสลับกลุ่ม (แถบเต็มสีส้ม = ใช้ครบแล้ว)</li>
+  <li><b>แผนการพ่นที่เหลือ</b> เรียงตามวันที่ จากแผนสลับกลุ่ม</li>
+  <li><b>พ่นไปแล้ว</b> เรียงล่าสุดก่อน</li></ul>
+  <span class="q">วันที่ในแผนที่เหลือยังไม่มีข้อมูลรองรับ: ข้อมูลตอนนี้มีแค่ความยาวรุ่น ยังไม่มี "ระยะห่างระหว่างการพ่น" ต่อศัตรูพืช (เช่น ทุก 5–7 วัน) ต้องให้ durian-expert เติม ชื่อผลิตภัณฑ์ที่มีคำว่า (ตัวอย่าง) เป็นชื่อสมมติ</span>`};
+
+function moaRows(f){
+  return AI.filter(a=>f=='all'||(f=='ins'?a[3]=='IRAC':a[3]=='FRAC'||a[2]=='ชีวภัณฑ์'))
+   .sort((a,b)=>((a[3]?'':'~')+(a[3]=='IRAC'?'0':'1')+a[4]).localeCompare((b[3]?'':'~')+(b[3]=='IRAC'?'0':'1')+b[4],undefined,{numeric:true}))
+   .map(a=>{
+     const st=a[6]=='ใช้ได้'?'':`<br><span class="tag ${a[6]=='ห้ามใช้'?'ban':'wait'}" style="font-size:11px">${a[6]}</span>`;
+     const bee=a[7]=='high'?`<span class="pill bee" style="font-size:11px;padding:0 6px">${a[8]=='1'?'สูง':'สูง*'}</span>`:'<span class="muted">–</span>';
+     return `<tr><td><b>${a[0]}</b>${a[9]=='1'?' <span class="muted small">(1 ครั้ง/รุ่น)</span>':''}<br><span class="muted" style="font-size:11px">${a[5]||''}</span>${st}</td><td class="n"><span class="gbadge ${a[3]=='FRAC'?'f':''}">${a[4]||'–'}</span><br><span class="muted" style="font-size:10px">${a[3]}</span></td><td class="n">${bee}</td></tr>`;}).join('');
+}
+function moaFilter(f){document.getElementById('moaBody').innerHTML=moaRows(f);document.querySelectorAll('#moaTabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.f==f));}
+S.S19={name:'กลุ่มสาร (IRAC / FRAC)', html:`${appbar('กลุ่มสารคืออะไร')}
+  <div class="body">
+    ${more('<b>ทำไมต้องสลับกลุ่มสาร</b>','สารแต่ละกลุ่มทำลายศัตรูพืชด้วยกลไกต่างกัน ถ้าใช้กลุ่มเดิมซ้ำ ศัตรูพืชที่รอดจะดื้อต่อสารทั้งกลุ่ม แม้เปลี่ยนยี่ห้อแต่สารอยู่กลุ่มเดียวกันก็ไม่ช่วย จึงต้องดูเลขกลุ่ม ไม่ใช่ชื่อการค้า')}
+    ${more('<b>IRAC</b> · สารกำจัดแมลงและไร','จัดกลุ่มโดย Insecticide Resistance Action Committee เลขกลุ่มเช่น 4 (นีโอนิโคตินอยด์) 3 (ไพรีทรอยด์) กติกากรมวิชาการเกษตร: ใช้กลุ่มเดียวกันไม่เกิน 3 ครั้งต่อ 1 รุ่นของศัตรูพืช แล้วงดกลุ่มนั้นตลอดรุ่นถัดไป')}
+    ${more('<b>FRAC</b> · สารกำจัดเชื้อรา','จัดกลุ่มโดย Fungicide Resistance Action Committee เลขกลุ่มเช่น 3, 11 กลุ่มที่ขึ้นต้นด้วย M (เช่น M3) ออกฤทธิ์หลายจุด เสี่ยงดื้อต่ำ แต่ละกลุ่มมีเพดานการพ่นติดกันและจำนวนครั้งต่อปีต่างกัน')}
+    ${more('<b>ดูเลขกลุ่มจากฉลากอย่างไร</b>','ฉลากบางยี่ห้อพิมพ์เลขกลุ่มไว้ ถ้าไม่มี ให้ดูชื่อสารออกฤทธิ์บนฉลากแล้วค้นในตารางด้านล่าง แอปจะแปลงจากชื่อการค้าให้อัตโนมัติเมื่อเลือกผลิตภัณฑ์')}
+    <div class="sec">ตารางสาร (${AI.length} สาร)</div>
+    <div class="tabs" id="moaTabs"><span class="chip on" data-f="all" onclick="moaFilter('all')">ทั้งหมด</span><span class="chip" data-f="ins" onclick="moaFilter('ins')">แมลงและไร</span><span class="chip" data-f="fun" onclick="moaFilter('fun')">โรคพืช</span></div>
+    <div class="field muted" style="font-size:14px">ค้นหาชื่อสาร</div>
+    <table class="t"><thead><tr><th>สาร</th><th>กลุ่ม</th><th>ผึ้ง</th></tr></thead><tbody id="moaBody">${moaRows('all')}</tbody></table>
+    <div class="muted small" style="margin-top:6px">* ข้อมูลพิษต่อผึ้งยังไม่ยืนยัน · แตะชื่อสารเพื่อดูข้อมูลเพิ่มเติม</div>
+  </div>`,
+  note:`<h3>หน้าใหม่: กลุ่มสาร (IRAC / FRAC)</h3>หน้าเดียวที่อธิบายคำว่า IRAC และ FRAC ตรงๆ หัวข้ออธิบายพับไว้ 4 ข้อ ตารางใช้ข้อมูลจริงจาก data/active_ingredients.csv (${AI.length} สาร) เรียงตามกลุ่ม กรองได้ แสดงกลุ่มทางเคมี สถานะทะเบียน (ถ้าไม่ใช่ "ใช้ได้") พิษต่อผึ้ง และสารที่ใช้ได้ 1 ครั้งต่อรุ่น`};
+
+S.S2.html=S.S2.html.replace(`<button class="btn ghost" onclick="go('S16')">ประวัติการพ่นสาร</button>`,`<button class="btn ghost" onclick="go('S18')">ภาพรวมการพ่นสาร</button>`);
+S.S2.html=S.S2.html.replace(`<button class="btn ghost" onclick="go('S14')">คลังภาพศัตรูพืช</button>`,`<button class="btn ghost" onclick="go('S14')">คลังภาพศัตรูพืช</button>`);
+S.S8.html=S.S8.html.replace(`<span class="link" onclick="go('S9')">ทำไมต้องสลับกลุ่ม</span>`,`<span class="link" onclick="go('S19')">ทำไมต้องสลับกลุ่ม</span>`);
+S.S9.html=S.S9.html.replace('<div class="muted small">สถานะการตรวจ','<div class="link small" onclick="go(\'S19\')">กลุ่มสารคืออะไร</div><div class="muted small">สถานะการตรวจ');
+S.S17.html=S.S17.html.replace(`<span>เวอร์ชันข้อมูลอ้างอิง</span>`,`<span>เวอร์ชันข้อมูลอ้างอิง</span>`);
+
+// ================= CALENDAR =================
+const CT={spray:{c:'#257de0',n:'พ่นสาร'},fert:{c:'#f47230',n:'ใส่ปุ๋ย'},water:{c:'#00b894',n:'ให้น้ำ'}};
+const EV={
+ 1:[['spray','done','ใบจุด · สารกลุ่ม M3','3 ถัง · 270 บาท']],
+ 2:[['spray','done','เพลี้ยไฟ · ทริปโมดา (กลุ่ม 4)','3 ถัง']],
+ 3:[['water','done','ให้น้ำ','บันทึกเอง']],
+ 5:[['fert','done','ปุ๋ยทางใบ (ตัวอย่าง)','บันทึกเอง']],
+ 6:[['water','done','ให้น้ำ','บันทึกเอง']],
+ 7:[['spray','done','เพลี้ยไฟ · ทริปโมดา (กลุ่ม 4)','4 ถัง']],
+ 9:[['spray','done','เพลี้ยไฟ · ทริปโมดา (กลุ่ม 4)','ครั้งที่ 3/3 ในรุ่น'],['water','done','ให้น้ำ','บันทึกเอง']],
+ 10:[['spray','plan','แผนพ่นพรุ่งนี้','ผลอากาศ: ควรตรวจสอบอีกครั้ง']],
+ 12:[['spray','plan','เพลี้ยไฟ · สารกลุ่ม 2 + ใบจุด · กลุ่ม 3','เริ่มรุ่นที่ 2 งดกลุ่ม 4'],['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']],
+ 15:[['fert','plan','ใส่ปุ๋ย (ตัวอย่าง)','ตามที่ตั้งเตือนไว้'],['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']],
+ 16:[['spray','plan','ติดตามผลเพลี้ยไฟพริก','รุ่นปัจจุบันสิ้นสุด']],
+ 17:[['spray','plan','ไรแดง · สารกลุ่ม 10','ถ้ายังพบไร (1 ครั้งต่อรุ่น)']],
+ 18:[['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']],
+ 20:[['spray','plan','ใบจุด · สารกลุ่ม M3','']],
+ 21:[['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']],
+ 24:[['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']],
+ 26:[['spray','plan','เพลี้ยไฟ · สารกลุ่ม 4','กลุ่ม 4 กลับมาใช้ได้']],
+ 27:[['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']],
+ 28:[['spray','plan','ใบจุด · สารกลุ่ม 11','']],
+ 30:[['water','plan','ให้น้ำ','ตามรอบที่ตั้งไว้']]};
+let CAL_F={spray:1,fert:1,water:1};
+function calGrid(sel){
+  let h=['อา','จ','อ','พ','พฤ','ศ','ส'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div></div><div></div>';
+  for(let d=1;d<=31;d++){
+    const ev=(EV[d]||[]).filter(e=>CAL_F[e[0]]);
+    h+=`<div class="d ${d==9?'today':''} ${d==sel?'sel':''} ${d<9?'past':''}" onclick="calPick(${d})">${d}<div class="dots">${ev.map(e=>`<i class="${e[1]=='plan'?'o':''}" style="background:${CT[e[0]].c};color:${CT[e[0]].c}"></i>`).join('')}</div></div>`;
+  }
+  return `<div class="cal">${h}</div>`;
+}
+function calList(d){
+  const ev=(EV[d]||[]).filter(e=>CAL_F[e[0]]);
+  return `<div class="sec">${d} ธ.ค. 2569${d==9?' · วันนี้':''}</div>`+(ev.length?ev.map(e=>`<div class="ev"><i class="k ${e[1]=='plan'?'o':''}" style="background:${CT[e[0]].c};color:${CT[e[0]].c}"></i><div class="t"><b>${e[2]}</b><div class="s">${CT[e[0]].n} · ${e[1]=='plan'?'แผน':'ทำแล้ว'}${e[3]?' · '+e[3]:''}</div></div>${e[1]=='plan'&&e[0]=='spray'?'<span class="link" onclick="go(\'S11\')">ดูแผน</span>':''}</div>`).join(''):'<div class="muted small">ไม่มีรายการ</div>');
+}
+let CAL_SEL=12;
+function calPick(d){CAL_SEL=d;document.getElementById('calG').innerHTML=calGrid(d);document.getElementById('calL').innerHTML=calList(d);}
+function calToggle(k){CAL_F[k]=CAL_F[k]?0:1;document.querySelectorAll('#calF .chip').forEach(c=>c.classList.toggle('on',!!CAL_F[c.dataset.k]));calPick(CAL_SEL);}
+S.S20={name:'ปฏิทินงานสวน', html:`${appbar('ปฏิทินงานสวน')}
+  <div class="body">
+    <div class="cal-head"><span class="link">‹ พ.ย.</span><b>ธันวาคม 2569</b><span class="link">ม.ค. ›</span></div>
+    <div class="tabs" id="calF">${Object.keys(CT).map(k=>`<span class="chip on" data-k="${k}" onclick="calToggle('${k}')"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${CT[k].c};margin-right:4px"></i>${CT[k].n}</span>`).join('')}</div>
+    <div id="calG">${calGrid(12)}</div>
+    <div class="lg"><span><i style="background:#555"></i>ทำแล้ว</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #555"></i>แผน</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px var(--ban);border-radius:3px"></i>วันนี้</span></div>
+    <div id="calL">${calList(12)}</div>
+  </div>
+  <div class="footer"><div class="grid2"><button class="btn secondary">+ ให้น้ำ / ใส่ปุ๋ย</button><button class="btn primary" onclick="go('S3')">+ พ่นสาร</button></div></div>`,
+  note:`<h3>หน้าใหม่: ปฏิทินงานสวน</h3>กดวันที่เพื่อดูรายการ กรองประเภทงานได้ จุดทึบ = ทำแล้ว จุดกลวง = แผน
+  <ul><li><b>พ่นสาร</b>: แผนมาจากแผนสลับกลุ่มสารและวันติดตามผล (คำนวณอัตโนมัติ)</li>
+  <li><b>ให้น้ำ / ใส่ปุ๋ย</b>: ในร่างนี้เป็นงานที่บันทึกเองหรือตั้งรอบเตือนเอง แอปไม่คำนวณให้ว่าควรให้น้ำหรือใส่ปุ๋ยเมื่อไร</li></ul>
+  <span class="q">ให้น้ำและปุ๋ยทางดินอยู่นอกขอบเขตรุ่นแรกที่ตกลงไว้ ดูคำถาม Q19</span>`};
+S.S2.html=S.S2.html.replace(`<button class="btn ghost" onclick="go('S18')">ภาพรวมการพ่นสาร</button>`,`<button class="btn ghost" onclick="go('S18')">ภาพรวมการพ่นสาร</button><button class="btn ghost" onclick="go('S20')">ปฏิทินงานสวน</button><button class="btn ghost" onclick="go('S19')">กลุ่มสาร</button>`);
+
+// ================= COMPACT: remaining screens =================
+S.S1.html=`${appbar('ตำแหน่งสวน',{back:'S0'})}
+  <div class="body">
+    <div class="field muted">ค้นหาตำบลหรือหมู่บ้าน</div>
+    <div class="map" style="height:330px"><div class="pin">📍</div><div class="attr">© OpenStreetMap</div></div>
+    <div class="muted small">เลื่อนแผนที่ให้หมุดอยู่กลางสวน</div>
+    ${more('<span class="link">ใช้ตำแหน่งปัจจุบัน</span>','ใช้เฉพาะเมื่ออยู่ที่สวน หากอยู่ที่บ้าน ตำแหน่งจะคลาดเคลื่อน<br><button class="btn ghost" style="margin-top:6px">ใช้ตำแหน่งปัจจุบัน</button>')}
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S2')">ยืนยันตำแหน่ง</button><div style="text-align:center"><span class="link" onclick="go('S2')">ข้าม</span></div></div>`;
+S.S1.note=`<h3>S1 แบบกระชับ</h3>แผนที่ใหญ่ขึ้น ปุ่มตำแหน่งปัจจุบันพับไว้พร้อมคำเตือน เพราะบ้านลุงห่างสวน 25 กม.`;
+
+S.S4.html=`${appbar('เลือกผลิตภัณฑ์',{back:'S3'})}
+  <div class="body">
+    <div class="field">อิมิ<span style="color:#aaa">|</span></div>
+    <div class="bottles">
+      <div class="b" onclick="go('S5')"><div class="thumb">ภาพ</div>ทริปโมดา</div>
+      <div class="b" onclick="go('S5')"><div class="thumb">ภาพ</div>ไวต์ออยล์</div>
+      <div class="b" onclick="go('S5')"><div class="thumb">ภาพ</div>สารจับใบ ABC</div>
+    </div>
+    <div class="row" onclick="go('S5')" style="cursor:pointer"><span>ทริปโมดา <span class="muted small">อิมิดาโคลพริด 70% WG</span></span><span class="gbadge">4</span></div>
+    <div class="row" onclick="go('S5')" style="cursor:pointer"><span>ผลิตภัณฑ์ ค <span class="muted small">อิมิดาโคลพริด 10% SL</span></span><span class="gbadge">4</span></div>
+  </div>
+  <div class="footer"><div class="grid2"><button class="btn ghost">ถ่ายภาพฉลาก</button><button class="btn ghost">ปุ๋ย / สารจับใบ</button></div></div>`;
+S.S4.note=`<h3>S4 แบบกระชับ</h3>ผลค้นหา 1 บรรทัดพร้อมป้ายเลขกลุ่ม ปุ่มล่างเหลือคำสั้น`;
+
+S.S5.html=`${appbar('ทริปโมดา',{back:'S4'})}
+  <div class="body">
+    <div class="muted">อิมิดาโคลพริด 70% WG · <span class="gbadge">4</span></div>
+    <div class="sec">อัตราต่อถัง</div>
+    <div class="row"><span class="field" style="margin:0;font-size:26px;min-width:130px;text-align:center">10</span><span class="seg"><span class="on">มล.</span><span>กรัม</span></span></div>
+    <div class="muted small">ครั้งล่าสุด 10 มล.</div>
+    ${more('<span>ราคาและขนาดบรรจุ <span class="muted small">(ไม่บังคับ)</span></span>','<div class="row"><span>ราคา</span><span class="field" style="margin:0">350</span><span>บาท</span></div><div class="row"><span>ขนาด</span><span class="field" style="margin:0">100</span><span class="seg"><span>มล.</span><span class="on">กรัม</span></span></div>')}
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S3')">บันทึก</button></div>`;
+S.S5.note=`<h3>S5 แบบกระชับ</h3>เหลือช่องหลักช่องเดียวคืออัตราต่อถัง ราคาพับไว้`;
+
+S.S6.html=`${appbar('ลำดับการผสม',{back:'S3'})}
+  <div class="body">
+    <div class="warn info small">${ICO.mix} ไม่มีข้อมูลการผสมคู่นี้ · ${more('<span class="link">ทดลองผสมอย่างไร</span>','ผสมในภาชนะใส ตั้งทิ้ง 10–15 นาที หากแยกชั้น จับเป็นก้อน เกิดฟอง ร้อน หรือตกตะกอน ไม่ควรผสม')}</div>
+    ${['เติมน้ำครึ่งถัง เริ่มกวน','<b>ทริปโมดา</b> (ผง) รอ 3–5 นาที','<b>สารจับใบ ABC</b>','เติมน้ำจนเต็ม กวนจนพ่นเสร็จ'].map((t,i)=>`<div class="check ${i<1?'done':''}"><div class="box"></div><div><b>${i+1}</b> · ${t}</div></div>`).join('')}
+    ${CAUTION}
+  </div>`;
+S.S6.note=`<h3>S6 แบบกระชับ</h3>เหลือเฉพาะขั้นที่เกี่ยวกับถังนี้ 4 ขั้น ขั้นทั่วไป (อ่านฉลาก น้ำสะอาด ละลายแยก) ย้ายไปหน้าข้อควรระวังครั้งแรก`;
+
+S.S9.html=`${appbar('อิมิดาโคลพริด',{back:'S8'})}
+  <div class="body">
+    <div class="tiles"><div><b>4</b>IRAC</div><div><b>14 วัน</b>1 รุ่นเพลี้ยไฟ</div><div><b>${ICO.bee}</b>พิษต่อผึ้งสูง</div></div>
+    <div class="row"><span>สถานะทะเบียน</span><span class="tag ok">อนุญาต</span></div>
+    <div class="row"><span>PHI</span><span>ไม่มีข้อมูล ดูฉลาก</span></div>
+    <div class="row"><span>ช่วงปลอดฝน</span><span>24 ชม.</span></div>
+    ${more('<span>ที่มาของข้อมูล</span>','กรมวิชาการเกษตร 2566 · สถานะการตรวจ: ยืนยันจากแหล่งที่เปิดอ่าน · ข้อมูลอ้างอิง ref 2569-12-09')}
+    <span class="link" onclick="go('S19')">กลุ่มสารคืออะไร</span>
+  </div>`;
+S.S9.note=`<h3>S9 แบบกระชับ</h3>ตัวเลขสำคัญเป็นช่อง 3 ช่อง ที่มาพับไว้`;
+
+S.S12.html=`${appbar('ค่าใช้จ่าย')}
+  <div class="body">
+    <div class="row"><span class="link">‹</span><b>ธ.ค. 2569</b><span class="link">›</span></div>
+    <div class="tiles"><div><b>1,120</b>บาท</div><div><b>4</b>ครั้ง</div><div><b>280</b>บาท/ครั้ง</div></div>
+    <div class="row" onclick="go('S13')" style="cursor:pointer"><span class="tag wait">2 ผลิตภัณฑ์ยังไม่ระบุราคา</span><span>›</span></div>
+    <div class="sec">แยกตามผลิตภัณฑ์</div>
+    <div class="row"><span>ทริปโมดา<div class="bar2" style="width:180px"><i style="width:67%"></i></div></span><b>620</b></div>
+    <div class="row"><span>ไวต์ออยล์<div class="bar2" style="width:180px"><i style="width:33%"></i></div></span><b>300</b></div>
+    ${more('<span>รายการแต่ละครั้ง</span>','<div class="row"><span>9 ธ.ค.</span><span>255</span></div><div class="row"><span>7 ธ.ค.</span><span>340</span></div><div class="row"><span>2 ธ.ค.</span><span>255</span></div><div class="row"><span>1 ธ.ค.</span><span>270</span></div>')}
+  </div>`;
+S.S12.note=`<h3>S12 แบบกระชับ</h3>ตัวเลขรวม 3 ช่อง แท่งสัดส่วนต่อผลิตภัณฑ์ รายการแต่ละครั้งพับไว้`;
+
+S.S13.html=`${appbar('ผลิตภัณฑ์ของฉัน',{back:'S12'})}
+  <div class="body">
+    ${[['ทริปโมดา','4','350 บาท',''],['ไวต์ออยล์','–','',''],['ผลิตภัณฑ์ไม่ทราบชื่อ','?','','รอระบุสาร'],['สารจับใบ ABC','–','','']]
+      .map(b=>`<div class="row"><div class="thumb" style="width:48px;height:48px">ภาพ</div><div style="flex:1"><b>${b[0]}</b><br>${b[3]?`<span class="tag wait">${b[3]}</span>`:b[2]?`<span class="muted small">${b[2]}</span>`:`<span class="tag wait" style="background:#f2f2f2;color:#666">ยังไม่ระบุราคา</span>`}</div><span class="gbadge">${b[1]}</span></div>`).join('')}
+  </div>
+  <div class="footer"><button class="btn ghost">+ เพิ่มผลิตภัณฑ์</button></div>`;
+S.S13.note=`<h3>S13 แบบกระชับ</h3>แถวละผลิตภัณฑ์ ป้ายเลขกลุ่มชิดขวา สถานะเป็นป้าย`;
+
+S.S14.html=`${appbar('คลังภาพศัตรูพืช')}
+  <div class="body">
+    <div class="tabs"><span class="chip on">แมลง</span><span class="chip">ไร</span><span class="chip">โรค</span></div>
+    <div class="thumb" style="width:100%;height:210px;font-size:15px">ภาพเพลี้ยไฟ (ปัดซ้าย-ขวา 1/4)</div>
+    <h3 style="margin:8px 0 2px">เพลี้ยไฟ</h3>
+    <div class="muted small">ใต้ใบอ่อน ดอก และผลอ่อน · พบมากช่วงแตกใบอ่อน</div>
+    ${more('<span>ลักษณะแต่ละระยะ</span>','...')}
+    ${more('<span>ชนิดที่คล้ายกันและวิธีแยก</span>','...')}
+    ${more('<span>วิธีสำรวจในสวน</span>','...')}
+    <div class="muted" style="font-size:11px">ที่มาภาพ: ...</div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S10')">บันทึกการพบ</button></div>`;
+S.S14.note=`<h3>S14 แบบกระชับ</h3>ภาพใหญ่ + สรุป 1 บรรทัด หัวข้อรายละเอียดพับไว้ (เนื้อหาจริงจาก pest_identification.csv)`;
+
+S.S15.html=`${appbar('แจ้งปัญหา')}
+  <div class="body">
+    <div class="field" style="height:180px;color:#999">พิมพ์ปัญหาหรือข้อเสนอแนะ...</div>
+    <div class="grid2"><button class="btn ghost">แนบภาพ</button><button class="btn ghost">ภาพหน้าจอ</button></div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S15d')">ส่งทาง LINE</button></div>`;
+S.S15.note=`<h3>S15 แบบกระชับ</h3>ปุ่มบอกปลายทางเลย ("ส่งทาง LINE") ไม่ต้องมีคำอธิบาย`;
+S.S15d.html=S.S15d.html.replace('ส่งข้อความเรียบร้อย','ส่งต่อไปยัง LINE แล้ว').replace('ขอบคุณสำหรับข้อเสนอแนะ','ขอบคุณสำหรับข้อเสนอแนะ');
+
+S.S17.html=`${appbar('การตั้งค่า')}
+  <div class="body">
+    <div class="sec">สวน</div>
+    ${[['ตำแหน่งสวน','S1'],['ผลิตภัณฑ์ของฉัน','S13'],['ขนาดถังเริ่มต้น · 200 ลิตร',''],['ช่วงเวลาพ่นประจำ · 06:00–10:00','']].map(r=>`<div class="row" ${r[1]?`onclick="go('${r[1]}')" style="cursor:pointer"`:''}><span>${r[0]}</span><span>›</span></div>`).join('')}
+    <div class="sec">แจ้งเตือน</div>
+    <div class="row"><span>แจ้งเตือนสภาพอากาศ</span><span class="seg"><span class="on">เปิด</span><span>ปิด</span></span></div>
+    <div class="row"><span>แบตเตอรี่ <span class="tag wait">ควรตั้งค่า</span></span><span>›</span></div>
+    <div class="sec">ข้อมูล</div>
+    ${['ส่งออกข้อมูล (CSV)','เวอร์ชันข้อมูลอ้างอิง · 2569-12-09'].map(t=>`<div class="row"><span>${t}</span><span>›</span></div>`).join('')}
+    <div class="row" onclick="go('S0')" style="cursor:pointer"><span style="color:var(--ban)">ออกจากระบบ</span></div>
+  </div>`;
+S.S17.note=`<h3>S17 แบบกระชับ</h3>แบ่งหมวด ค่าปัจจุบันแสดงในแถว แบตเตอรี่มีป้ายเตือนถ้ายังไม่ได้ตั้ง`;
+
+S.S11w.html=`${appbar('วางแผนพ่นสาร')}
+  <div class="body">
+    ${planTabs(1)}
+    <div class="row"><span>พฤหัสบดี 10 ธ.ค.</span><span class="field" style="margin:0">06:00–10:00</span></div>
+    <div class="card"><span class="tag wait">ควรตรวจสอบอีกครั้ง</span><div class="muted small">ผลเบื้องต้น · ผลจริงแจ้งประมาณ 20:00 น.</div></div>
+  </div>
+  <div class="footer"><button class="btn primary" onclick="go('S11n')">บันทึกแผนพ่นพรุ่งนี้</button></div>`;
+S.S11c.html=`${appbar('ตรวจสอบก่อนพ่น')}
+  <div class="body">
+    <div class="card"><span class="tag ok">เหมาะสมต่อการพ่น</span> <span class="muted small">05:50 น.</span></div>
+    ${['ไม่มีเมฆฝนและฟ้าร้อง','ลมอ่อน ฝุ่นไม่ฟุ้ง','ใบไม่เปียกจนน้ำหยด','อ่านฉลากแล้ว'].map((t,i)=>`<div class="check ${i<2?'done':''}"><div class="box"></div><div>${t}</div></div>`).join('')}
+    <span class="link">ดูเรดาร์ตรวจอากาศ</span>
+  </div>
+  <div class="footer"><div class="grid2"><button class="btn primary" onclick="go('S3')">เริ่มพ่น</button><button class="btn ghost" onclick="go('S11w')">เลื่อน</button></div></div>`;
+
+S.S3x.html=S.S3x.html.replace('สารกลุ่ม 4 ใช้ครบ 3 ครั้งในรุ่นปัจจุบันแล้ว ต้องการบันทึกต่อหรือไม่','สารกลุ่ม 4 งดใช้ถึง 25 ธ.ค.');
+S.S16.hidden=true; S.S16.name='ประวัติการพ่นสาร (รวมในภาพรวม)';
+S.S2.html=S.S2.html.replace(`<div class="grid2">`,`<div class="grid2">`);
+
+// real rotation data from data/rotation_sequences.csv: thrips 4 -> 2, red mite 12 -> 10 -> 19
+
+
+// ================= HOME v2 + bottom nav =================
+const NI={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg>',
+ scout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+ more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
+function bnav(a){return `<div class="bnav">${[['home','หน้าหลัก','S2'],['cal','ปฏิทิน','S20'],['plan','แผน','S11'],['scout','สำรวจ','S10'],['more','เพิ่มเติม','S21']].map(n=>`<span class="${n[0]==a?'on':''}" onclick="go('${n[2]}')">${NI[n[0]]}${n[1]}</span>`).join('')}</div>`;}
+ICO.sun=`<span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="10" r="4" fill="#f2b705"/><path d="M8 18a4 4 0 0 1 .6-7.9 5 5 0 0 1 9.4 1.6A3.2 3.2 0 0 1 17.5 18Z" fill="#c9d6e3"/></svg></span>`;
+
+S.S2.html=`
+  <div class="statusbar"><span>07:10</span><span>4G ▮▮▮ 78%</span></div>
+  <div class="appbar"><div class="title">สวนของฉัน<div class="muted" style="font-size:13px;font-weight:400">พุธ 9 ธ.ค. 2569</div></div>
+    <button class="chip-btn" onclick="go('S17')" aria-label="การตั้งค่า">⚙</button></div>
+  <div class="body">
+    <div class="hcard next" onclick="go('S11')" style="cursor:pointer">
+      <div class="lbl">พ่นครั้งถัดไป</div>
+      <div class="big">12 ธ.ค. <span style="font-size:15px;font-weight:600;color:var(--muted)">อีก 3 วัน</span></div>
+      <div style="margin:4px 0">เพลี้ยไฟ <span class="gbadge">2</span> · ใบจุด <span class="gbadge f">3</span></div>
+      <div class="alert" style="margin:6px 0 0" onclick="event.stopPropagation();go('S19')"><span>▲</span><span>ยังไม่มีผลิตภัณฑ์กลุ่ม 2</span><span>›</span></div>
+    </div>
+    <div class="wxrow">
+      <div onclick="go('S11w')">${ICO.sun}<span>วันนี้<br><b>30%</b></span></div>
+      <div onclick="go('S11b')">${ICO.rain}<span>พรุ่งนี้<br><b>70%</b></span></div>
+    </div>
+    <div class="hcard">
+      <div class="row" style="border:0;padding:0 0 4px"><b>งานสัปดาห์นี้</b><span class="link small" onclick="go('S20')">ปฏิทิน</span></div>
+      <div class="task"><span class="dt"><b>10</b>พฤ.</span><span><i style="background:#257de0"></i>แผนพ่น · รอผลอากาศ</span><span class="tag wait">ตรวจสอบ</span></div>
+      <div class="task"><span class="dt"><b>12</b>ส.</span><span><i style="background:#257de0"></i>พ่นสาร · <i style="background:#00b894"></i>ให้น้ำ</span><span></span></div>
+      <div class="task" style="border:0"><span class="dt"><b>15</b>อ.</span><span><i style="background:#f47230"></i>ใส่ปุ๋ย</span><span></span></div>
+    </div>
+    <div class="alert" onclick="go('S10')"><span>▲</span><span>ติดตามผลเพลี้ยไฟ 16 ธ.ค.</span><span>›</span></div>
+    <div class="alert" onclick="go('S17')"><span>▲</span><span>ตั้งค่าแบตเตอรี่เพื่อไม่ให้แจ้งเตือนหาย</span><span>›</span></div>
+    <div class="row" onclick="go('S12')" style="cursor:pointer;margin-top:4px"><span>ค่าสารเดือนนี้</span><span><b>1,120 บาท</b> ›</span></div>
+  </div>
+  <div class="fab"><button class="btn primary" onclick="go('S3')">+ บันทึกการพ่นสาร</button></div>
+  ${bnav('home')}`;
+S.S2.note=`<h3>S2 หน้าหลัก (ใหม่)</h3>
+<ol style="padding-left:18px;margin:4px 0">
+<li><b>พ่นครั้งถัดไป</b> วันที่ + ศัตรูพืช + กลุ่มสาร และเตือนถ้ายังไม่มีผลิตภัณฑ์ในกลุ่มนั้น (กดการ์ดไปหน้าแผน)</li>
+<li><b>อากาศย่อ</b> วันนี้/พรุ่งนี้ โอกาสฝน</li>
+<li><b>งานสัปดาห์นี้</b> 3 รายการจากปฏิทิน</li>
+<li><b>เรื่องที่ต้องรู้</b> ขึ้นเฉพาะเมื่อมี (ติดตามผล, แบตเตอรี่, รอระบุสาร, ยังไม่ซิงก์)</li>
+<li><b>ค่าสารเดือนนี้</b> บรรทัดเดียว</li>
+<li><b>แถบล่าง 5 ปุ่ม</b> + ปุ่มบันทึกการพ่นสารปุ่มเดียว</li></ol>
+ปุ่ม "แจ้งปัญหา" ย้ายไปอยู่ในหน้าเพิ่มเติม เพื่อให้หัวหน้าหลักโล่ง`;
+
+S.S21={name:'เพิ่มเติม (เมนู)', html:`${appbar('เพิ่มเติม',{back:false})}
+  <div class="body">
+    ${[['ภาพรวมการพ่นสาร','S18'],['ค่าใช้จ่าย','S12'],['ผลิตภัณฑ์ของฉัน','S13'],['คำแนะนำกลุ่มสาร','S8'],['กลุ่มสาร (IRAC / FRAC)','S19'],['คลังภาพศัตรูพืช','S14'],['การตั้งค่า','S17'],['แจ้งปัญหา','S15']].map(r=>`<div class="row" onclick="go('${r[1]}')" style="cursor:pointer;padding:12px 0"><span>${r[0]}</span><span>›</span></div>`).join('')}
+  </div>
+  ${bnav('more')}`,
+  note:`<h3>S21 เพิ่มเติม (ใหม่)</h3>รวมหน้าที่ใช้ไม่บ่อยไว้ที่เดียว แทนปุ่ม 9 ปุ่มบนหน้าหลักเดิม`};
+
+// bottom nav on the other top-level pages
+S.S20.html=S.S20.html.replace(/<div class="footer"><div class="grid2"><button class="btn secondary">\+ ให้น้ำ \/ ใส่ปุ๋ย<\/button><button class="btn primary" onclick="go\('S3'\)">\+ พ่นสาร<\/button><\/div><\/div>/,
+  `<div class="fab"><div class="grid2"><button class="btn secondary">+ ให้น้ำ / ใส่ปุ๋ย</button><button class="btn primary" onclick="go('S3')">+ พ่นสาร</button></div></div>${bnav('cal')}`);
+S.S20.html=S.S20.html.replace("<button class=\"back\" onclick=\"go('S2')\" aria-label=\"ย้อนกลับ\">‹</button>","");
+S.S11.html=S.S11.html.replace("<button class=\"back\" onclick=\"go('S2')\" aria-label=\"ย้อนกลับ\">‹</button>","")+'';
+S.S11.html=S.S11.html.replace(/<div class="footer"><button class="btn primary" onclick="go\('S11w'\)">วางแผนพ่นพรุ่งนี้<\/button><\/div>$/,`<div class="fab"><button class="btn primary" onclick="go('S11w')">วางแผนพ่นพรุ่งนี้</button></div>${bnav('plan')}`);
+S.S10.html=S.S10.html.replace("<button class=\"back\" onclick=\"go('S2')\" aria-label=\"ย้อนกลับ\">‹</button>","");
+S.S10.html=S.S10.html.replace(/<div class="footer">([\s\S]*?)<\/div><\/div>\s*$/,(m,g)=>`<div class="fab">${g}</div></div>${bnav('scout')}`);
+
+const order = Object.keys(S).filter(k=>!S[k].hidden);
+const idx = document.getElementById('index');
+order.forEach(k=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span class="code">${k}</span><span>${S[k].name}</span>`;
+  b.onclick=()=>go(k); b.dataset.k=k; idx.appendChild(b);
+});
+function go(k){
+  const s=S[k]; if(!s) return;
+  document.getElementById('screen').innerHTML=s.html;
+  document.getElementById('note').innerHTML=s.note||'';
+  const base=k.replace(/[a-z]$/,'').replace('S3x','S3').replace('S15d','S15');
+  idx.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===base));
+  location.hash=k;
+}
+go(location.hash.slice(1)||'S2');
+</script>
+</body>
+</html>

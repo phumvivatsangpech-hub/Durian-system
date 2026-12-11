@@ -1,0 +1,73 @@
+{
+  "@@locale": "th",
+
+  "appTitle": "สมุดพ่นยา สวนทุเรียน",
+  "@appTitle": {"description": "S0 app name, two lines on the sign-in screen"},
+  "appTitleLine1": "สมุดพ่นยา",
+  "appTitleLine2": "สวนทุเรียน",
+
+  "signInTagline": "บันทึกการพ่นสาร แนะนำการสลับกลุ่มสาร\nและตรวจสอบสภาพอากาศก่อนพ่น",
+  "signInWithGoogle": "เข้าสู่ระบบด้วย Google",
+  "signInPrivacy": "ข้อมูลของคุณจัดเก็บในบัญชีของคุณเท่านั้น\nแอปใช้ตำแหน่งสวนเพื่อขอข้อมูลพยากรณ์อากาศเท่านั้น",
+  "signInFailed": "เข้าสู่ระบบไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง",
+
+  "localModeBanner": "โหมดทดลองในเครื่อง ข้อมูลยังไม่ส่งขึ้นบัญชี และจะหายเมื่อปิดแอป",
+  "@localModeBanner": {"description": "Shown while google-services.json is missing and the local stand-in data layer is used"},
+
+  "cautionTitle": "ก่อนเริ่มใช้งาน",
+  "cautionHeading": "ข้อควรทราบ",
+  "cautionItem1": "ข้อมูลในแอปใช้ประกอบการตัดสินใจ ฉลากและคำแนะนำของเจ้าหน้าที่เกษตรมาก่อนเสมอ",
+  "cautionItem2": "พยากรณ์อากาศอาจคลาดเคลื่อนจากสภาพจริงที่สวน",
+  "cautionItem3": "หากได้ยินเสียงฟ้าร้อง ให้หยุดปฏิบัติงานและเข้าที่กำบังทันที",
+  "cautionShownOnce": "ข้อความนี้แสดงครั้งเดียว ดูซ้ำได้จากลิงก์ \"ข้อควรระวัง\" ในแต่ละหน้า",
+  "cautionAcknowledge": "รับทราบ",
+  "cautionLink": "ข้อควรระวัง",
+  "cautionLinkBody": "ข้อมูลในแอปใช้ประกอบการตัดสินใจเท่านั้น โปรดปฏิบัติตามฉลากและคำแนะนำของเจ้าหน้าที่เกษตร · พยากรณ์อาจคลาดเคลื่อนจากสภาพจริง · หากได้ยินเสียงฟ้าร้อง ให้หยุดปฏิบัติงานและเข้าที่กำบังทันที",
+
+  "farmSetupTitle": "ตั้งค่าสวน",
+  "farmSetupStep": "ตั้งค่าสวน ({step}/{total})",
+  "@farmSetupStep": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
+  "farmNameLabel": "ชื่อสวน",
+  "farmNameDefault": "สวนของฉัน",
+  "farmNameHint": "พิมพ์ชื่อสวน หรือใช้ชื่อนี้",
+  "next": "ถัดไป",
+  "saveFailed": "บันทึกไม่สำเร็จ โปรดลองอีกครั้ง หากยังไม่ได้ ให้ปิดแล้วเปิดแอปใหม่",
+
+  "navHome": "หน้าหลัก",
+  "navCalendar": "ปฏิทิน",
+  "navPlan": "แผน",
+  "navScout": "สำรวจ",
+  "navMore": "เพิ่มเติม",
+
+  "screenHome": "สวนของฉัน",
+  "screenCalendar": "ปฏิทินงานสวน",
+  "screenPlan": "วางแผนพ่นสาร",
+  "screenScout": "บันทึกการสำรวจ",
+  "screenMore": "เพิ่มเติม",
+  "screenSprayLog": "บันทึกการพ่นสาร",
+  "screenOverview": "ภาพรวมการพ่นสาร",
+  "screenCost": "ค่าใช้จ่าย",
+  "screenMyProducts": "ผลิตภัณฑ์ของฉัน",
+  "screenGroupAdvice": "คำแนะนำกลุ่มสาร",
+  "screenMoaGroups": "กลุ่มสาร (IRAC / FRAC)",
+  "@screenMoaGroups": {"description": "S21 menu row to S19. One of the few places IRAC/FRAC may appear (design doc 3.1)"},
+  "screenMoaGroupsTitle": "กลุ่มสารคืออะไร",
+  "screenPestGallery": "คลังภาพศัตรูพืช",
+  "screenSettings": "การตั้งค่า",
+  "screenFeedback": "แจ้งปัญหา",
+
+  "settingsTooltip": "การตั้งค่า",
+  "homeNextSpray": "พ่นครั้งถัดไป",
+  "homeNoPlan": "ยังไม่มีแผนพ่นสาร",
+  "homeAddSpray": "+ บันทึกการพ่นสาร",
+  "underConstruction": "หน้านี้อยู่ระหว่างพัฒนา",
+
+  "settingsSectionFarm": "สวน",
+  "settingsSectionData": "ข้อมูล",
+  "settingsFarmName": "ชื่อสวน",
+  "settingsRefVersion": "เวอร์ชันข้อมูลอ้างอิง",
+  "signOut": "ออกจากระบบ",
+
+  "errorLoadReference": "เปิดข้อมูลอ้างอิงไม่สำเร็จ โปรดติดตั้งแอปใหม่",
+  "retry": "ลองอีกครั้ง"
+}

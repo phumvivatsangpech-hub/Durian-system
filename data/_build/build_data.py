@@ -128,6 +128,138 @@ SOURCES = [
      "iNaturalist observation 181273775, photo id 315902757: Mudaria luteileprosa ตัวเต็มวัย ที่ Fraser's Hill มาเลเซีย (research grade; สัญญาอนุญาต CC BY 4.0; ปีคือปีที่เปิดอ่าน ไม่ใช่ปีที่ถ่าย)",
      "iNaturalist",
      "https://www.inaturalist.org/observations/181273775", "2026-12-09"),
+    # ---- added 2026-12-11 (spray_intervals.csv round 2)
+    ("nkpt_ext_mango_2565", "กลุ่มอารักขาพืช สำนักงานเกษตรจังหวัดนครปฐม (เรียบเรียงจากข้อมูลกรมวิชาการเกษตร)", "2565",
+     "เอกสารเตือนภัย 4 หน้า: ระวังโรคแอนแทรคโนสในมะม่วง, ระวังโรคราแป้งในมะม่วง, แมลงวันหนอนชอนใบในพืชตระกูลแตง, ราสนิมขาวในผักบุ้งจีน "
+     "(ไม่มีปีบนเอกสาร ปี 2565 มาจากวันที่สร้างไฟล์ PDF 28 ธ.ค. 2565)",
+     "สำนักงานเกษตรและสหกรณ์จังหวัด (opsmoac.go.th) กระทรวงเกษตรและสหกรณ์",
+     "https://www.opsmoac.go.th/nakhonpathom-warning-files-442991791434", "2026-12-11"),
+    # ---- added 2026-12-11 (owner "ใช่ทั้งหมด" Q36-Q43, docs/research/interval-gaps-research.md)
+    # only sources whose values were imported; accessed 2026-12-11
+    ("vn_ppd_tbkt_2021", "Nguyễn Văn Liêm, Lê Đình Thao, Lê Thu Hiền และคณะ (Cục Bảo vệ thực vật)", "2021",
+     "Quy trình quản lý tổng hợp bệnh héo ngọn, chết cây và một số sinh vật gây hại chính trên cây sầu riêng tại tỉnh Đắk Lắk (TBKT 01-114:2021/BVTV)",
+     "Cục Bảo vệ thực vật, Bộ NN&PTNT (กรมอารักขาพืช เวียดนาม)",
+     "https://ppd.gov.vn/FileUpload/Documents/P.%20Ke%20hoach/TBKT/21.12.25_%20Quy%20tr%C3%ACnh%20QLSB%20sau%20rieng-revised%203.pdf", "2026-12-11"),
+    ("doa_ew_rayong_2569a", "คณะทำงานพยากรณ์และเตือนภัยศัตรูพืช กรมวิชาการเกษตร", "2569",
+     "เตือนภัยการเกษตร ช่วงวันที่ 29 เมษายน - 12 พฤษภาคม 2569",
+     "สำนักงานเกษตรและสหกรณ์จังหวัดระยอง (opsmoac.go.th)",
+     "https://www.opsmoac.go.th/rayong-warning-files-481191791083", "2026-12-11"),
+    ("doa_ew_chonburi_2569", "คณะทำงานพยากรณ์และเตือนภัยศัตรูพืช กรมวิชาการเกษตร", "2569",
+     "เตือนภัยการเกษตร ช่วงวันที่ 10-23 มิถุนายน 2569",
+     "สำนักงานเกษตรและสหกรณ์จังหวัดชลบุรี (opsmoac.go.th)",
+     "https://www.opsmoac.go.th/chonburi-warning-files-481391791915", "2026-12-11"),
+    ("pest_situation_2568_11", "ไม่ระบุผู้จัดทำในไฟล์", "2568",
+     "สถานการณ์ศัตรูพืชระบาด ข้อมูล ณ วันที่ 12 พฤศจิกายน 2568",
+     "สำนักงานเกษตรและสหกรณ์จังหวัดสระแก้ว (opsmoac.go.th)",
+     "https://www.opsmoac.go.th/sakaeo-warning-files-472891791195", "2026-12-11"),
+    ("ir4_algal_2019", "Vea, E.; Palmer, C. (IR-4 Environmental Horticulture Program)", "2019",
+     "Algal Leaf Spot Efficacy & Literature Review: Cephaleuros virescens",
+     "IR-4 Project, NC State University",
+     "https://ir4.cals.ncsu.edu/ehc/RegSupport/ResearchSummary/AlgalLeafSpotEfficacySummary2019.pdf", "2026-12-11"),
+    ("ufifas_pp344_2018", "Phillips, D.; Flor, N. C.; Harmon, P. F.", "2018",
+     "Algal Stem Blotch in Southern Highbush Blueberry in Florida (PP344)",
+     "UF/IFAS Extension EDIS",
+     "https://doi.org/10.32473/edis-pp344-2018", "2026-12-11"),
+    ("reuveni2018_cropprot", "Reuveni, M.; Gur, L.; Farber, A.", "2018",
+     "Development of improved disease management for powdery mildew on mango trees in Israel (อ่านเฉพาะบทคัดย่อ)",
+     "Crop Protection (Elsevier)",
+     "https://doi.org/10.1016/j.cropro.2017.07.017 (บทคัดย่อ https://agris.fao.org/search/en/records/65e00f594c5aef494fe7d8d4)", "2026-12-11"),
+    ("perez2017_pab", "Pérez-Rodríguez, A.; Monteón-Ojeda, A.; Mora-Aguilera, J. A.; Hernández-Castro, E.", "2017",
+     "Epidemiology and strategies for chemical management of powdery mildew in mango",
+     "Pesquisa Agropecuária Brasileira 52(9): 715-723",
+     "https://doi.org/10.1590/S0100-204X2017000900003", "2026-12-11"),
+    ("chomchaj1999_ppc", "Amnat Chomchajchawarn; Kittiphum Guywipakbanyai; Singhadej Techanaparuks; Veerayut Jirapanich; Sayomchai Singhara Na Ayuthaya", "1999",
+     "Evaluation of fenazaquin 20 percent SC for the control of African red mite, Eutetranychus africanus (Tucker) in durian (อ่านเฉพาะบทคัดย่อ)",
+     "Proceedings of the Fourth National Plant Protection Conference, Thailand Plant Protection Association หน้า 9-12",
+     "https://agris.fao.org/search/es/records/6472456753aa8c8963043947", "2026-12-11"),
+    ("ctahr_ckm_adestructor_2007", "Kessing, J. L. M.; Mau, R. F. L. (ปรับปรุงโดย Diez, J. M.)", "2007",
+     "Aspidiotus destructor (Crop Knowledge Master)",
+     "University of Hawaii CTAHR",
+     "https://cms.ctahr.hawaii.edu/ckm/Home/Insects-and-Other-Pests/Scales/Aspidiotus-destructor", "2026-12-11"),
+    ("salahuddin2015_pjz", "Salahuddin; Rahman, H.; Khan, I.; Daud, M. K.; Mamoon-ur-Rashid, M.", "2015",
+     "Biology of coconut scale, Aspidiotus destructor, on mango under laboratory and greenhouse conditions (อ่านเฉพาะบทคัดย่อ)",
+     "Pakistan Journal of Zoology 47(4): 1163-1170",
+     "ecc.isc.ac/showJournal/9277/82241/1080286 (บทคัดย่อ)", "2026-12-11"),
+    ("kersting1999_jae", "Kersting, U.; Satar, S.; Uygun, N.", "1999",
+     "Effect of temperature on development rate and fecundity of apterous Aphis gossypii reared on Gossypium hirsutum (อ่านเฉพาะบทคัดย่อ)",
+     "Journal of Applied Entomology 123(1): 23-27",
+     "https://doi.org/10.1046/j.1439-0418.1999.00309.x", "2026-12-11"),
+    ("kimura1978_jarq", "Kimura, N.", "1978",
+     "A new nettle caterpillar of oil palm in Sabah, Malaysia",
+     "JARQ 12(1): 53-54",
+     "https://www.jircas.go.jp/sites/default/files/publication/jarq/12-1-053-054_0.pdf", "2026-12-11"),
+    ("redmanking_homona", "Redman King, C. B.", "ไม่ทราบปี (ราว 1934-35)",
+     "The Tea Tortrix (Homona coffearia Nietn.)",
+     "NSF Sri Lanka Digital Library",
+     "https://dl.nsf.gov.lk/bitstreams/636380ed-0d35-49ab-ba6e-812abcdd6bea/download", "2026-12-11"),
+    ("minamikawa1953_tea", "Minamikawa, J.", "1953",
+     "Biological Notes on the Tea Small Tortrix (Adoxophyes privatana) Part 2 (อ่านเฉพาะบทคัดย่อ)",
+     "Tea Research Journal 1953(2): 36-41",
+     "https://doi.org/10.5979/cha.1953.2_36", "2026-12-11"),
+    ("naturalis_tortricidae_aprivatana", "Naturalis Biodiversity Center", "ไม่ระบุ",
+     "Eurasian Tortricidae database: Adoxophyes privatana (species id 115547, อ้าง Siu-King 1958)",
+     "Naturalis Biodiversity Center",
+     "Eurasian Tortricidae database species id 115547", "2026-12-11"),
+    ("zhong2017_fe", "Zhong, B.; Lv, C.; Qin, W.", "2017",
+     "Effect of temperature on the population growth of Tirathaba rufivena on Areca catechu",
+     "Florida Entomologist 100(3): 578-582",
+     "https://doi.org/10.1653/024.100.0314", "2026-12-11"),
+    ("su2019_tmundella", "Su, C. M. และคณะ", "2019",
+     "Life cycle of oil palm bunch moth, Tirathaba mundella, on artificial diet (อ่านเฉพาะบทคัดย่อ)",
+     "Universiti Putra Malaysia (ระเบียน PSAS IR)",
+     "http://psasir.upm.edu.my/id/eprint/81222/", "2026-12-11"),
+    ("mir2018_jer", "Mir, A. H.", "2018",
+     "Bionomics of Batocera rufomaculata in mulberry farms of Jammu and Kashmir (อ่านเฉพาะบทคัดย่อ)",
+     "Journal of Entomological Research 42(2): 245-254",
+     "https://doi.org/10.5958/0974-4576.2018.00041.5", "2026-12-11"),
+    ("ppdb_2026", "University of Hertfordshire AERU", "2026",
+     "PPDB: Pesticide Properties DataBase (รายงานรายสาร เลขหน้ารายงานอยู่ใน notes ของ active_ingredients.csv)",
+     "University of Hertfordshire",
+     "https://sitem.herts.ac.uk/aeru/ppdb/en/Reports/", "2026-12-11"),
+    ("bpdb_2026", "University of Hertfordshire AERU", "2026",
+     "BPDB: Bio-Pesticides DataBase (รายงานรายสายพันธุ์)",
+     "University of Hertfordshire",
+     "https://sitem.herts.ac.uk/aeru/bpdb/Reports/", "2026-12-11"),
+    ("epa_eco_effects", "US EPA", "ไม่ระบุ",
+     "Technical Overview of Ecological Risk Assessment: Ecological Effects Characterization (เกณฑ์ contact LD50 ของผึ้ง)",
+     "US EPA",
+     "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/technical-overview-ecological-risk-assessment-0", "2026-12-11"),
+    ("ncda_label_pollinator", "NCDA&CS", "ไม่ระบุ",
+     "Protecting Pollinators through the Pesticide Label",
+     "North Carolina Department of Agriculture & Consumer Services",
+     "https://ncagr.gov/divisions/structural-pest-control-and-pesticides/pollinator/protecting-pollinators-through-the-pesticide-label-pdf/open", "2026-12-11"),
+    ("ncda_traffic_light", "NCDA&CS Structural Pest Control and Pesticides Division", "ไม่ระบุ",
+     "Pesticide Toxicity to Bees \"Traffic Light\"",
+     "North Carolina Department of Agriculture & Consumer Services",
+     "https://ncagr.gov/divisions/structural-pest-control-and-pesticides/pesticide/pollinator/traffic-light-pesticide-toxicity-to-bees-pdf/open", "2026-12-11"),
+    ("epa_rt25", "US EPA", "ไม่ระบุ",
+     "Residual Time to 25% Bee Mortality (RT25) Data",
+     "US EPA",
+     "https://epa.gov/pollinator-protection/residual-time-25-bee-mortality-rt25-data", "2026-12-11"),
+    ("epa_sulfur_red_1991", "US EPA", "1991",
+     "R.E.D. Facts: Sulfur (EPA 738-F-91-110)",
+     "US EPA",
+     "https://archive.epa.gov/pesticides/reregistration/web/pdf/0031fact.pdf", "2026-12-11"),
+    ("epa_copper_red_2006", "US EPA", "2006",
+     "Reregistration Eligibility Decision for Coppers (EPA 738-R-06-020)",
+     "US EPA",
+     "https://archive.epa.gov/pesticides/reregistration/web/pdf/copper_red.pdf", "2026-12-11"),
+    ("epa_copper_facts_2008", "US EPA", "2008",
+     "Copper Facts (EPA 738-F-06-014)",
+     "US EPA",
+     "https://archive.epa.gov/pesticides/reregistration/web/pdf/copper_red_fs.pdf", "2026-12-11"),
+    ("epa_trichoderma_2007", "US EPA", "2007",
+     "Trichoderma Species Summary Document, Registration Review",
+     "US EPA",
+     "https://archive.epa.gov/oppsrrd1/registration_review/web/pdf/trichoderma_summary.pdf", "2026-12-11"),
+    ("npic_fipronil_2009", "Jackson, D.; Cornell, C. B.; Luukinen, B.; Buhl, K.; Stone, D.", "2009",
+     "Fipronil Technical Fact Sheet",
+     "National Pesticide Information Center, Oregon State University",
+     "https://www.npic.orst.edu/factsheets/archive/fiptech.html", "2026-12-11"),
+    ("doa_ard_banned_list", "กลุ่มควบคุมวัตถุอันตราย สำนักควบคุมพืชและวัสดุการเกษตร กรมวิชาการเกษตร", "ไม่ระบุ (รายการล่าสุดในไฟล์คือประกาศฉบับที่ 6 พ.ศ. 2563)",
+     "วัตถุอันตรายทางการเกษตรที่ได้ประกาศห้ามใช้แล้ว (ตารางที่ 1-8 ปี 2520 ถึงฉบับที่ 6 พ.ศ. 2563)",
+     "กรมวิชาการเกษตร (สำเนาบนเว็บไซต์ ส.ป.ก. alro.go.th)",
+     "https://alro.go.th/uploads/org/public/files/วัตถุอันตรายทางการเกษตรที่ได้ประกาศเป็นวัตถุอันตรายชนิดที่-4-1.pdf", "2026-12-11"),
 ]
 A57 = "doa_fruit_insects_2557"
 O6 = "doa_oard6_rootrot_2565"
@@ -322,6 +454,151 @@ AIS = [
 ]
 # tidy the generic placeholder used for list order numbers that were not read individually
 AIS = [tuple(x.replace("(ลำดับที่ ตามบัญชี) ", "") if isinstance(x, str) else x for x in row) for row in AIS]
+
+# ---------------------------------------------------------------- 2026-12-09: app columns (durian-expert)
+# once_per_generation, rainfast_hours, bee_toxicity, bee_verified. The source of each value is added to the
+# row's source_ids and explained in notes, so every value can be traced.
+S66_MITE = ("doa_safe_2566 PDF หน้า 236 บรรทัด 26098-26102: ไรแดงและไรขาวมีชั่วอายุขัยประมาณ 14 วัน สารฆ่าไรที่มีระยะเวลา"
+            "ประสิทธิภาพนานกว่าชั่วอายุขัยใช้ได้ 1 ครั้งในแต่ละรอบหมุนเวียน")
+ONCE = {  # id -> (value, note)
+    "hexythiazox": ("1", "once_per_generation = 1: " + S66_MITE + "; เฮกซีไทอะซอกซ์ 1.8% EC 40 มล./น้ำ 20 ลิตร ป้องกันกำจัดไรแดงแอฟริกัน "
+                    "72-92% นาน 21 วัน ยาวกว่า 14 วัน (doa_safe_2566 PDF หน้า 109 บรรทัด 12137-12150) ข้อจำกัด: ตัวเลขนี้อยู่ในตารางมะละกอ "
+                    "ไม่ใช่ทุเรียน แต่เป็นไรชนิดเดียวกัน ตารางทุเรียน (PDF หน้า 95) ไม่ระบุระยะเวลาประสิทธิภาพ"),
+    "amitraz": ("", "once_per_generation เว้นว่าง: อะมิทราซ 20% EC ป้องกันกำจัดไรแดงแอฟริกันนาน 10 วัน (doa_safe_2566 PDF หน้า 109 "
+                "บรรทัด 12167-12180 ตารางมะละกอ) สั้นกว่าชั่วอายุขัยไร 14 วัน จึงไม่เข้าเงื่อนไข 1 ครั้งต่อรอบ"),
+    "propargite": ("1", "once_per_generation = 1 (คำตัดสินเจ้าของ Q37 11 ธ.ค. 2569): " + S66_MITE + "; chomchaj1999_ppc (บทคัดย่อ AGRIS) "
+                   "ทดสอบบนทุเรียน จันทบุรี 2 แปลง พ่น 1 ครั้ง โพรพาร์ไกต์คุมไรแดงแอฟริกันได้ 90.6% ที่ 28 วันหลังพ่น ยาวกว่าชั่วอายุไร 14 วัน "
+                   "จึงเข้าเงื่อนไข 1 ครั้งต่อรอบ " + INF + "; ข้อจำกัด: งานปี 2542 อ่านเฉพาะบทคัดย่อ บทคัดย่อเดียวกันรายงานว่าพบไรดื้อสารฆ่าไรบางชนิดในแปลงแล้ว "
+                   "ประสิทธิภาพปัจจุบันอาจต่ำกว่านี้; doa_safe_2566 และ doa_insect_2562 ไม่ระบุระยะเวลาประสิทธิภาพของสารนี้"),
+}
+ONCE_SRC = {"propargite": ["chomchaj1999_ppc", S66]}
+# max_per_year (2026-12-11 owner decision, "ใช่ทั้งหมด"): sources disagree, the app uses the safer combination
+MAX_YEAR = {  # id -> (value, note)
+    "hexythiazox": ("2", "max_per_year = 2: แหล่งข้อมูลขัดแย้งกัน doa_safe_2566 PDF หน้า 236 บรรทัด 26098-26102 ให้ใช้ 1 ครั้งต่อรอบหมุนเวียน "
+                    "(ทุกชั่วอายุไร 14 วัน) แต่ตารางส้มของเอกสารเดียวกัน (PDF หน้า 122 บรรทัด 13881-13897 เฮกซีไทอะซอกซ์ 1.8% EC) "
+                    "ให้ใช้เพียง 1-2 ครั้งต่อปีเท่านั้นเพราะไรแดงแอฟริกันและไรเหลืองส้มต้านทานสารกลุ่มนี้ได้; คำตัดสินเจ้าของ 11 ธ.ค. 2569 "
+                    "ใช้ทั้งสองเพดานพร้อมกัน (once_per_generation = 1 และ max_per_year = 2) เป็นค่าที่ปลอดภัยกว่า; ข้อจำกัด: ตัวเลขต่อปีมาจากตารางส้ม ไม่ใช่ทุเรียน"),
+}
+RAIN_NOTE = ("rainfast_hours 24: doa_insect_2562 PDF หน้า 76 บรรทัด 2384-2386 ระบุว่าไม่ควรพ่นสารฆ่าแมลงและไรเมื่อพยากรณ์ว่า"
+             "อีก 24 ชั่วโมงจะมีฝน เป็นค่าทั่วไปของสารฆ่าแมลงและไรทุกชนิด ไม่ใช่ค่าเฉพาะสาร ฉลากบางผลิตภัณฑ์อาจกำหนดสั้นกว่า "
+             "ใช้ค่านี้เพราะปลอดภัยกว่า")
+RAIN_NONE = ("rainfast_hours เว้นว่าง: ยังไม่พบหลักฐานที่ตรวจสอบได้เรื่องช่วงปลอดฝนของสารป้องกันกำจัดโรคพืชและชีวภัณฑ์ "
+             "ใน doa_disease_2562 และ frac_code_list_2026 ควรอ่านจากฉลาก")
+BEE_V = {  # "มีพิษร้ายแรงต่อผึ้ง" printed next to the substance in the durian table, doa_safe_2566 PDF หน้า 93-95
+    "imidacloprid": "บรรทัด 10018 และ 10187",
+    "dinotefuran": "บรรทัด 9999",
+    "clothianidin": "บรรทัด 10085 และ 10172",
+    "acetamiprid": "บรรทัด 10200",
+}
+# bee_toxicity for the other substances (owner "ใช่ทั้งหมด" Q43, 11 Dec 2569; docs/research/interval-gaps-research.md หัวข้อ 5).
+# Values: high / moderate / low (empty = not found). Level set from honeybee contact LD50 with the EPA bands
+# (epa_eco_effects, ncda_label_pollinator): < 2 ug/bee high, 2 to < 11 moderate, >= 11 low. PPDB's own words
+# (Moderate = 1-100 ug, ppdb_bg_2026) are NOT used. Where data are not enough, the more cautious level is used and
+# bee_verified = 0. PPDB/BPDB numbers below = report page (sitem.herts.ac.uk/aeru/ppdb/en/Reports/<n>.htm).
+BEE_RULE = "เกณฑ์ EPA จาก contact LD50 (epa_eco_effects; ncda_label_pollinator): น้อยกว่า 2 = high, 2 ถึงน้อยกว่า 11 = moderate, ตั้งแต่ 11 = low หน่วยไมโครกรัมต่อผึ้ง"
+BEE_CRIT = ["epa_eco_effects", "ncda_label_pollinator"]
+PP, NC, RT = "ppdb_2026", "ncda_traffic_light", "epa_rt25"
+BEE = {  # id -> (level, bee_verified, [sources], note)
+    "thiamethoxam": ("high", "1", [PP, NC, S66], "PPDB 631 contact 0.024 oral 0.005; NCDA Highly toxic; doa_safe_2566 บรรทัด 11454 (ตารางมะม่วง) มีพิษสูงต่อผึ้ง; RT25 ประมาณ 48 ชม."),
+    "lambda_cyhalothrin": ("high", "1", [PP, NC, S66], "PPDB 415 contact 0.038 oral 0.91; NCDA; doa_safe_2566 บรรทัด 11380 มีพิษสูงต่อผึ้ง; ผสมถังกับ DMI (FRAC 3) เพิ่มพิษต่อผึ้ง"),
+    "deltamethrin": ("high", "1", [PP, NC, RT], "PPDB 205 contact 0.0015 oral 0.07; NCDA; RT25 5-34 ชม. ขึ้นกับอัตรา"),
+    "beta_cyfluthrin": ("high", "1", [PP, NC, RT], "PPDB 74 contact 0.012 oral 0.05; NCDA และ RT25 (มากกว่า 240 ชม.) เป็นค่าของ cyfluthrin สารแม่"),
+    "carbaryl": ("high", "1", [PP, NC, RT], "PPDB 115 contact 0.14 oral มากกว่า 0.21; NCDA; RT25 มากกว่า 42 ชม."),
+    "carbosulfan": ("high", "1", [PP], "PPDB 121 contact 0.18 oral 1.04 (แหล่งเดียว)"),
+    "diazinon": ("high", "1", [PP, NC, RT], "PPDB 212 contact 0.13 oral 0.09; NCDA; RT25 ประมาณ 42 ชม."),
+    "malathion": ("high", "1", [PP, NC, RT], "PPDB 421 contact 0.16 oral 0.40; NCDA; สูตร ULV RT25 154 ชม."),
+    "chlorpyrifos": ("high", "1", [PP, NC, RT], "PPDB 154 contact 0.068 oral 0.15; NCDA; ห้ามใช้ในไทยแล้ว เก็บไว้อ้างอิง"),
+    "fipronil": ("high", "1", [PP, "npic_fipronil_2009"], "PPDB 316 contact 0.0059 oral 0.00417; NPIC highly toxic to honeybees by contact and ingestion"),
+    "flonicamid": ("low", "1", [PP, NC, S66], "PPDB 321 contact มากกว่า 100 oral มากกว่า 60.5; NCDA; doa_safe_2566 บรรทัด 11439 มีพิษน้อย"),
+    "buprofezin": ("low", "1", [PP, NC, S66], "PPDB 100 contact มากกว่า 200 oral มากกว่า 163.5; NCDA; doa_safe_2566 บรรทัด 11424 มีพิษน้อย"),
+    "pymetrozine": ("low", "1", [PP, NC, S66], "PPDB 562 contact มากกว่า 100 oral มากกว่า 62.7; NCDA; doa_safe_2566 บรรทัด 11409 มีพิษน้อย"),
+    "petroleum_oil": ("low", "1", [PP, NC], "PPDB 1376, 878, 965 (paraffin oil) contact มากกว่า 96.5 ถึง 244 แล้วแต่ CAS; NCDA Mineral oil; ต้องดู CAS บนฉลาก"),
+    "propargite": ("low", "1", [PP, NC], "PPDB 547 contact 47.9 oral มากกว่า 100; NCDA"),
+    "amitraz": ("low", "1", [PP, NC, RT], "PPDB 30 contact 50 (ข้อมูลระดับ L3); NCDA; RT25 0 ชม."),
+    "hexythiazox": ("low", "1", [PP, NC], "PPDB 385 contact มากกว่า 200 oral มากกว่า 112; NCDA"),
+    "metalaxyl": ("low", "1", [PP, NC], "PPDB 444 contact 200 oral 269; NCDA"),
+    "fosetyl_aluminium": ("low", "1", [PP, NC], "PPDB 363 contact มากกว่า 100 oral มากกว่า 108.5; NCDA"),
+    "phosphonic_acid": ("low", "1", [PP], "PPDB 1738 (potassium phosphonates) oral มากกว่า 145 ไม่มีค่าทางสัมผัส (แหล่งเดียว)"),
+    "copper_oxychloride": ("low", "1", [PP, "epa_copper_red_2006", "epa_copper_facts_2008", NC], "PPDB 177 contact 44.3 oral 12.1 (ค่าทางปากใกล้ขอบ 11); EPA practically nontoxic"),
+    "copper_hydroxide": ("low", "1", [PP, "epa_copper_red_2006"], "PPDB 175 contact มากกว่า 44.46 oral 49.0; EPA พูดถึงทองแดงรวม"),
+    "cuprous_oxide": ("low", "1", [PP, NC, "epa_copper_red_2006"], "PPDB 176 contact มากกว่า 22.0 oral มากกว่า 116"),
+    "sulfur": ("low", "1", [PP, "epa_sulfur_red_1991"], "PPDB 605 contact มากกว่า 100 oral มากกว่า 106.8; EPA practically non-toxic"),
+    "mancozeb": ("low", "1", [PP, NC], "PPDB 424 contact มากกว่า 85.3 oral มากกว่า 110; NCDA"),
+    "carbendazim": ("low", "1", [PP, NC], "PPDB 116 contact มากกว่า 50 oral มากกว่า 100; NCDA"),
+    "benomyl": ("moderate", "1", [PP, NC], "PPDB 66 contact 10 (ระดับ F3); NCDA Moderately toxic"),
+    "hexaconazole": ("low", "1", [PP], "PPDB 382 contact มากกว่า 100 oral มากกว่า 100 (แหล่งเดียว); DMI ห้ามผสมถังกับไพรีทรอยด์/นีโอนิโคตินอยด์ช่วงดอก " + INF),
+    "tebuconazole": ("low", "1", [PP], "PPDB 610 contact มากกว่า 200 oral มากกว่า 83.05 (แหล่งเดียว); DMI เตือนผสมถังเหมือนเฮกซะโคนาโซล " + INF),
+    "flutriafol": ("moderate", "0", [PP], "PPDB 353 contact มากกว่า 50 oral มากกว่า 2.0 แต่ PPDB ติดธง R10 (contact หรือ oral ไม่เกิน 2) ดูเฉพาะ contact จะเป็น low "
+                   "คำตัดสินเจ้าของ Q43 ใช้ระดับที่เตือนมากกว่า (moderate) จึงตั้ง bee_verified = 0"),
+    "prochloraz": ("low", "1", [PP], "PPDB 536 contact 141.3 oral มากกว่า 101 (แหล่งเดียว); DMI เตือนผสมถัง " + INF),
+    "azoxystrobin": ("low", "1", [PP, NC], "PPDB 54 contact มากกว่า 200 oral มากกว่า 25; NCDA"),
+    "trifloxystrobin": ("low", "1", [PP, NC], "PPDB 664 contact มากกว่า 200 oral มากกว่า 200; NCDA"),
+    "pyraclostrobin": ("low", "1", [PP, NC], "PPDB 564 contact มากกว่า 100 oral มากกว่า 110; NCDA (อนุมานหมวดจากตำแหน่งในตาราง)"),
+    "pyrazophos": ("high", "0", [PP], "PPDB 566 contact มากกว่า 0.25 (ขอบล่างเท่านั้น ระดับ L3 ธง R10) จัดระดับจากตัวเลขไม่ได้ "
+                   "คำตัดสินเจ้าของ Q43 ถือว่าพิษสูงไว้ก่อน จึงตั้ง bee_verified = 0"),
+    "penthiopyrad": ("low", "1", [PP], "PPDB 1210 contact มากกว่า 500 oral มากกว่า 500 (แหล่งเดียว)"),
+    "trichoderma_spp": ("low", "1", ["bpdb_2026", "epa_trichoderma_2007"], "BPDB 2524, 2043, 2036, 2041, 2044, 2035 (ค่าต่างตามสายพันธุ์ เช่น T25 มากกว่า 100 ในรูปผลิตภัณฑ์); EPA not expected to harm honey bees; ดูสายพันธุ์บนฉลาก"),
+    "bacillus_subtilis": ("low", "1", ["bpdb_2026"], "BPDB 2474, 56, 3220 (GB03 มากกว่า 100) แหล่งเดียว; ดูสายพันธุ์บนฉลาก"),
+}
+ACET_NOTE = (" | แหล่งข้อมูลขัดแย้งกัน: doa_safe_2566 หน้า 95 บรรทัด 10200 (ตารางทุเรียน) มีพิษร้ายแรงต่อผึ้ง แต่หน้า 104 บรรทัด 11472 "
+             "(ตารางมะม่วง) มีพิษปานกลางต่อผึ้ง คำตัดสินเจ้าของ Q43 คง high (เตือนมากกว่า)")
+assert not set(BEE) & set(BEE_V)
+# Registration / ban re-check 11 Dec 2569 (owner request). Ban = thai_status BAN (red); none found, statuses unchanged.
+_REG = ("ตรวจสถานะห้ามใช้ 11 ธ.ค. 2569: ไม่พบชื่อสารนี้ในรายการวัตถุอันตรายทางการเกษตรที่ได้ประกาศห้ามใช้แล้วของกรมวิชาการเกษตร "
+        "(doa_ard_banned_list ตารางที่ 1-8 ถึงประกาศฉบับที่ 6 พ.ศ. 2563) และไม่พบการเปลี่ยนเป็นวัตถุอันตรายชนิดที่ 4 ในประกาศฉบับที่ 7-8 "
+        "(doa_ard_haz_index, moi_haz_list8_2568); ค้นเว็บภาษาไทยและอังกฤษไม่พบประกาศยกเลิกทะเบียนหรือคำสั่งห้ามใช้ จึงไม่ตั้งเป็น ห้ามใช้; ")
+REG_CHECK = {
+    "benomyl": _REG + "ฐานข้อมูลทะเบียน doa_ard_reg_db_2569 ยังมีทะเบียนที่ไม่หมดอายุ (ล่าสุดหมดอายุ 5 พ.ค. 2575 ดู registered_products.csv) thai_status คง ใช้ได้",
+    "carbosulfan": _REG + "ทะเบียนทุกรายการหมดอายุตามกำหนด (ล่าสุด 19 ก.ค. 2566) ไม่มีวันยกเลิกในฐานข้อมูล thai_status คง ไม่มีทะเบียนที่ใช้ได้",
+    "pyrazophos": _REG + "ไม่เคยพบทะเบียนในฐานข้อมูลปี 2554-2569 thai_status คง ไม่มีทะเบียนที่ใช้ได้",
+}
+
+def _app_cols(a):
+    aid, typ, status = a[0], a[3], a[8]
+    srcs, notes = a[10].split(";"), [a[12]] if a[12] else []
+    once, maxy = "", ""
+    if aid in MAX_YEAR:
+        maxy, n = MAX_YEAR[aid]
+        notes.append(n)
+    if aid in ONCE:
+        once, n = ONCE[aid]
+        notes.append(n)
+        for s in ONCE_SRC.get(aid, []):
+            if s not in srcs:
+                srcs.append(s)
+    if typ in (INS, ACA) and status != BAN:
+        rain = "24"
+        notes.append(RAIN_NOTE)
+        if I62 not in srcs:
+            srcs.append(I62)
+    else:
+        rain = ""
+        if status != BAN:
+            notes.append(RAIN_NONE)
+    if aid in BEE_V:
+        bee, bv = "high", "1"
+        notes.append("bee_toxicity high ยืนยันจากแหล่งที่เปิดอ่าน: doa_safe_2566 " + BEE_V[aid] + " มีพิษร้ายแรงต่อผึ้ง"
+                     + (ACET_NOTE if aid == "acetamiprid" else ""))
+        if S66 not in srcs:
+            srcs.append(S66)
+    elif aid in BEE:
+        bee, bv, bsrc, bnote = BEE[aid]
+        notes.append("bee_toxicity %s (bee_verified = %s, เข้าถึง 11 ธ.ค. 2569): %s | %s" % (bee, bv, bnote, BEE_RULE))
+        for s in bsrc + BEE_CRIT:
+            if s not in srcs:
+                srcs.append(s)
+    else:
+        bee, bv = "", "0"
+        notes.append("bee_toxicity เว้นว่าง: ยังไม่พบหลักฐานที่ตรวจสอบได้ในแหล่งที่เปิดอ่าน (ไม่ได้ค้น เพราะแหล่งไม่ระบุชนิดเชื้อ)")
+    if aid in REG_CHECK:
+        notes.append(REG_CHECK[aid])
+        if "doa_ard_banned_list" not in srcs:
+            srcs.append("doa_ard_banned_list")
+    status_v = C if aid in MAX_YEAR else a[11]  # conflicting sources behind max_per_year -> row status C
+    return a[:10] + (";".join(srcs), status_v, " | ".join(notes), once, rain, bee, bv, maxy)
+
+AIS = [_app_cols(a) for a in AIS]
+assert next(a for a in AIS if a[0] == "acetamiprid")[15] == "high"
 
 # ---------------------------------------------------------------- pests
 def pest(id_, typ, th, alt, sci, grp, part, stage, sym, cond, nonchem, srcs, ver, notes=""):
@@ -981,7 +1258,8 @@ write("moa_index.csv",
       ["name_en", "moa_system", "moa_group_code", "moa_subgroup", "chemical_group", "source_id", "notes", "active_ingredient_id"], MOA_INDEX)
 write("active_ingredients.csv",
       ["id", "name_en", "name_th", "type", "moa_system", "moa_group_code", "moa_subgroup", "chemical_group",
-       "thai_status", "precautions", "source_ids", "verification_status", "notes"], AIS)
+       "thai_status", "precautions", "source_ids", "verification_status", "notes",
+       "once_per_generation", "rainfast_hours", "bee_toxicity", "bee_verified", "max_per_year"], AIS)
 write("pests.csv",
       ["id", "type", "name_th", "name_th_alt", "scientific_name", "pathogen_group_or_order", "plant_part_affected",
        "risk_stage", "symptoms", "favorable_conditions", "non_chemical_control", "source_ids", "verification_status", "notes",

@@ -35,7 +35,40 @@ S66_LOC_CAT = "PDF หน้า 234 บรรทัด 25994-25995 (safe2566.txt
 
 COLS = ["pest_id", "stage", "days_min", "days_max", "days_typical", "host_or_condition", "generations_per_year",
         "source_ids", "source_location", "verification_status", "notes",
-        "rotation_window_days", "is_app_value", "is_estimate"]
+        "rotation_window_days", "is_app_value", "is_estimate", "days_from_gen_start",
+        "stage_desc_th", "stage_desc_source"]
+
+# Short text for the stage slider in the app (owner request 11 Dec 2569): what can be seen and where,
+# at most 60 characters, taken only from the DOA document doa_insect_2562 (insect2562.txt).
+# Empty when the DOA text does not describe the stage (the row's own numbers may come from other sources,
+# so stage_desc_source names the source of the text, which can differ from source_ids).
+D = I62 + " PDF หน้า %s บรรทัด %s (insect2562.txt)"
+STAGE_DESC = {
+    ("durian_seed_borer", "egg"): ("ไข่ฟองเดี่ยว วางบนผลทุเรียนขณะผลยังอ่อน", D % ("18", "578-579")),
+    ("durian_seed_borer", "nymph_or_larva"): ("หนอนอยู่ในผล กัดกินเมล็ด รอยเจาะเล็กมาก สังเกตยาก", D % ("18", "579-582")),
+    ("durian_seed_borer", "pupa"): ("หนอนเจาะรูกลมออกจากผล แล้วเข้าดักแด้ในดิน", D % ("18", "586-587")),
+    ("durian_seed_borer", "adult"): ("ผีเสื้อกลางคืน วางไข่บนผลอ่อน พบได้ที่กับดักแสงไฟ", D % ("18", "578, 589-590")),
+    ("durian_psyllid", "egg"): ("ตุ่มสีเหลืองหรือน้ำตาล เป็นกลุ่มในเนื้อใบ", D % ("24", "725")),
+    ("durian_psyllid", "nymph_or_larva"): ("ตัวอ่อนบนใบอ่อน มีปุยขาวยาวที่ท้ายตัวคล้ายหางไก่", D % ("24", "726-728, 731")),
+    ("durian_psyllid", "adult"): ("สีน้ำตาลปนเขียว ยาวราว 5 มม. ไม่ค่อยบินถ้าไม่ถูกรบกวน", D % ("24", "729-730")),
+    ("yellow_peach_moth", "egg"): ("ไข่วางบนเปลือกผลทุเรียน", D % ("28", "840")),
+    ("yellow_peach_moth", "nymph_or_larva"): ("หนอนหัวสีน้ำตาล แทะผิวแล้วเจาะเข้าเปลือกผล", D % ("28", "840-841")),
+    ("yellow_peach_moth", "pupa"): ("ดักแด้ระหว่างหนามผล มีใยและมูลหนอนหุ้มตัว", D % ("28", "843-844")),
+    ("yellow_peach_moth", "adult"): ("ผีเสื้อกลางคืนตัวเล็ก ปีกสีเหลือง มีจุดสีดำทั่วปีก", D % ("28", "839-840")),
+    ("mealybugs", "egg"): ("ไข่เป็นกลุ่ม ฟักอยู่ในถุงใต้ท้องเพศเมีย", D % ("33", "957-958")),
+    ("mealybugs", "nymph_or_larva"): ("ตัวอ่อนสีเหลืองอ่อน ไม่มีผงขาว คลานออกหาที่อยู่", D % ("33", "959-960")),
+    ("mealybugs", "adult"): ("เพศเมียอ้วนสั้น สีเหลืองอ่อนหรือชมพู มีผงขาวคล้ายแป้งคลุม", D % ("33", "956-957")),
+    ("chili_thrips", "egg"): ("ไข่สีขาวคล้ายเมล็ดถั่ว ฝังในเนื้อใบใกล้เส้นกลางใบ", D % ("36", "1068-1069")),
+    ("chili_thrips", "nymph_or_larva"): ("ตัวอ่อนสีเหลืองอ่อนถึงเหลืองส้ม ตัวเล็กมาก", D % ("36", "1069-1071")),
+    ("chili_thrips", "pupa"): ("มีตุ่มปีกสั้นที่อก หนวดชี้ไปด้านหน้า", D % ("36", "1072-1073")),
+    ("chili_thrips", "adult"): ("ตัวสีเหลืองหรือน้ำตาลอ่อน ขอบปีกมีขนเป็นแผง เคลื่อนไหวเร็ว", D % ("36", "1065-1066")),
+    ("durian_longhorn_borer", "egg"): ("ไข่สีขาวขุ่นคล้ายเมล็ดข้าวสาร ฝังในรอยแผลที่เปลือกต้น", D % ("44", "1318, 1322")),
+    ("durian_longhorn_borer", "nymph_or_larva"): ("หนอนตัวขาวขุ่น เขี้ยวใหญ่ ไชกินอยู่ใต้เปลือกไม้", D % ("44", "1323-1325")),
+    ("durian_longhorn_borer", "pupa"): ("ดักแด้ในช่องกลางกิ่งหรือลำต้น ปิดทางเข้าด้วยขี้ไม้", D % ("45", "1354-1356")),
+    ("durian_longhorn_borer", "adult"): ("ด้วงสีน้ำตาล ยาว 5 ซม. ปีกมีจุดเหลืองหรือส้ม หนวดยาว", D % ("43", "1296-1299")),
+    ("durian_scale", "adult"): ("เพศผู้มีปีก 1 คู่ แผ่นคลุมตัวเล็กกว่าเพศเมีย", D % ("48", "1448-1449")),
+    ("african_red_mite", "adult"): ("เพศเมียอ้วนกลม แบน สีน้ำตาลเข้ม พบด้านบนใบ", D % ("52", "1555-1556, 1575")),
+}
 
 OWNER = "เจ้าของตัดสินใจ 9 ธ.ค. 2569"
 OWNER_LONG = (OWNER + " ใช้รอบสลับกลุ่มสาร 30 วัน อนุมานจากค่าหนอนผีเสื้อ 30 วันของ doa_safe_2566 ไม่มีแหล่งกำหนดตรง "
@@ -43,9 +76,10 @@ OWNER_LONG = (OWNER + " ใช้รอบสลับกลุ่มสาร 3
 
 def r(pest, stage, dmin, dmax, dtyp, host, gen, srcs, loc, ver, notes="", app="", est=False):
     """app = rotation window (days) the app uses for this pest; set on exactly one row per pest.
-    est = True when the app value is an owner-approved estimate with no species data (app must say so)."""
+    est = True when the app value is an owner-approved estimate with no species data (app must say so).
+    The last two columns (stage_desc_th, stage_desc_source) are filled in main() from STAGE_DESC."""
     return [pest, stage, dmin, dmax, dtyp, host, gen, ";".join(srcs), loc, ver, notes,
-            app, "1" if app else "", "1" if est else ""]
+            app, "1" if app else "", "1" if est else "", "", "", ""]
 
 ROWS = [
     # ------------------------------------------------------------ หนอนเจาะเมล็ด
@@ -208,9 +242,182 @@ ROWS += [
     r("black_citrus_aphid", "generation", "6", "21", "6", "บนส้ม ไข่ถึงตัวเต็มวัย 6 วันที่ 25 องศาเซลเซียส 3 สัปดาห์ที่ 15 องศาเซลเซียส (ไม่ใช่ทุเรียน)", "", [A57],
       "แมลงศัตรูไม้ผล 2557 PDF หน้า 83 บรรทัด 2237-2238 (บทส้ม)", V,
       "ย่อหน้านี้อยู่ใต้หัวข้อที่รวม Toxoptera citricida และ T. aurantii ไม่ได้แยกชนิด; อุณหภูมิในสวนตราดใกล้ 25 องศามากกว่า 15 องศา " + INF, app="6"),
+    # ------------------------------------------------------------ 2026-12-11 owner "ใช่ทั้งหมด" Q39-Q40
+    # (docs/research/interval-gaps-research.md หัวข้อ 4); replaces the earlier estimate rows of these two pests
+    r("cotton_aphid", "generation", "", "", "10.4", "บนฝ้าย ห้องปฏิบัติการ 30 องศาเซลเซียส (ตุรกี ไม่ใช่ทุเรียน)", "", ["kersting1999_jae"],
+      "Kersting et al. 1999 บทคัดย่อ (J. Appl. Entomol. 123(1): 23-27)", V,
+      "Mean generation time 10.4 วันที่ 30 องศา (เพลี้ยอ่อนเพศเมียไม่มีปีก ออกลูกเป็นตัว ไม่มีระยะไข่; ระยะตัวอ่อน 4.1-4.5 วันที่ 30 องศา) "
+      "อ่านเฉพาะบทคัดย่อ แหล่งเดียวที่ยืนยันตัวเลขได้ | คำตัดสินเจ้าของ Q40 11 ธ.ค. 2569: แอปใช้ 10 วัน (ปัดลงจาก 10.4 เดิมเป็นค่าประมาณ 14 วัน) "
+      "ค่าสั้นลงทำให้สลับกลุ่มเร็วขึ้น", app="10"),
+    r("coconut_scale", "generation", "35", "39.5", "35", "เพศเมีย ไข่ถึงเริ่มวางไข่ บนกล้ามะพร้าว ประมาณ 26 องศา (ฟิจิ) และบนมะม่วง 30 องศา (ปากีสถาน) ไม่ใช่ทุเรียน", "",
+      ["ctahr_ckm_adestructor_2007", "salahuddin2015_pjz"],
+      "CTAHR Crop Knowledge Master ส่วน life history (อ้าง Taylor 1935); Salahuddin et al. 2015 บทคัดย่อ", C,
+      "ขัดกัน: CTAHR ระบุ 34-35 วัน (ประมาณ 26 องศา บนกล้ามะพร้าว) Salahuddin et al. (2015) พบเพศเมีย 39.5 วันที่ 30 องศา บนมะม่วง (อ่านเฉพาะบทคัดย่อ) "
+      "| คำตัดสินเจ้าของ Q39 11 ธ.ค. 2569: แอปใช้ 35 วัน (ค่าสั้นกว่า) ค่าเดิมเป็นค่าประมาณที่ยืมจาก durian_scale ตอนนี้มีแหล่งรองรับ จึงไม่ใช่ค่าประมาณแล้ว", app="35"),
 ]
 
+# Owner "ใช่ทั้งหมด" Q39 (11 Dec 2569): Lepidoptera and beetles whose real generation is longer than 30 days keep the
+# 30-day rotation window (longer window = same group allowed longer = more resistance risk). The real length and its
+# source are kept in notes (and source_ids) for information only. pest_id -> (note, [sources])
+LONG_REAL = {
+    "nettle_caterpillar_setora": ("Setora nitens บนปาล์มน้ำมัน ซาบาห์ (ต่างชนิด ต่างพืช): หนอน 39.1-42.2 วัน รังดักแด้ 17.6-39.7 วัน รวมอย่างน้อย 57 วัน ยังไม่รวมไข่ "
+                                  "(kimura1978_jarq ตารางที่ 1 หน้า 54 PDF เป็น OCR)", ["kimura1978_jarq"]),
+    "leafroller_homona": ("Homona coffearia บนชา ศรีลังกา (ต่างชนิด งานเก่า): ไข่ 6-11 หนอน 18-37 ดักแด้ 6-7.5 วัน วงจร 5-10 สัปดาห์ ผลบวกค่าต่ำสุด 30 วัน "
+                          "(redmanking_homona หน้า 156-157)", ["redmanking_homona"]),
+    "leafroller_adoxophyes": ("แหล่งข้อมูลขัดแย้งกัน: ไข่ถึงตัวเต็มวัย 33.2 วันที่ 25 องศา บนชา ญี่ปุ่น (minamikawa1953_tea บทคัดย่อ อาจเป็น A. honmai) "
+                              "กับ 36.5 วัน (naturalis_tortricidae_aprivatana อ้าง Siu-King 1958 จีน)", ["minamikawa1953_tea", "naturalis_tortricidae_aprivatana"]),
+    "tirathaba_fruit_borer": ("Tirathaba ต่างชนิด: T. rufivena บนหมาก ไข่ถึงตัวเต็มวัย 43.5 วันที่ 20 องศา 29.5 วันที่ 36 องศา (zhong2017_fe Table 1); "
+                              "T. mundella 51.6 วันที่ 25 องศา อาหารเทียม (su2019_tmundella บทคัดย่อ); ที่ 28-30 องศาน่าจะ 30-35 วัน " + INF,
+                              ["zhong2017_fe", "su2019_tmundella"]),
+    "durian_seed_borer": ("ผลบวกจาก doa_insect_2562 PDF หน้า 18: ผีเสื้อออกถึงไข่ฟักประมาณ 10 + หนอนในผล 38 + ก่อนเข้าดักแด้ 8 + ดักแด้อย่างน้อย 30 วัน "
+                          "= อย่างน้อยประมาณ 86 วัน แปรผันมาก ปีละ 1-2 รุ่น", [I62]),
+    "durian_longhorn_borer": ("ผลบวกประมาณ 130 วัน: ไข่ 14 + หนอนอย่างน้อย 90 วัน (doa_insect_2562 PDF หน้า 43-44) + ดักแด้ 27.5 วัน "
+                              "(mir2018_jer บทคัดย่อ บนหม่อน แคชเมียร์ ซึ่งรายงานวงจร 1 ปี); ตัวเต็มวัยวางไข่ต่อเนื่อง 4-6 เดือน รุ่นจึงซ้อนกัน "
+                              "ไม่เหมาะใช้ความยาวรุ่นเป็นรอบสลับกลุ่ม", [I62, "mir2018_jer"]),
+}
+LONG_REAL_HEAD = ("ความยาวรุ่นจริงยาวกว่า 30 วัน (ข้อมูลประกอบเท่านั้น ไม่ใช่ค่าที่แอปใช้; คำตัดสินเจ้าของ Q39 11 ธ.ค. 2569 คงรอบสลับกลุ่ม 30 วัน "
+                  "เพราะรอบยาวขึ้นทำให้ใช้กลุ่มเดิมได้นานขึ้น เสี่ยงดื้อยามากกว่า): ")
+
+
+def add_long_real(rows):
+    done = set()
+    for row in rows:
+        if row[0] in LONG_REAL and row[12] == "1":
+            assert row[11] == "30", row[:2]
+            note, srcs = LONG_REAL[row[0]]
+            row[10] = row[10] + " | " + LONG_REAL_HEAD + note
+            have = row[7].split(";")
+            row[7] = ";".join(have + [s for s in srcs if s not in have])
+            done.add(row[0])
+    assert done == set(LONG_REAL), set(LONG_REAL) - done
+
+# ------------------------------------------------------------ step 2 (2026-12-09): estimate rows
+# Every insect or mite in pests.csv that has no app row gets an owner-approved estimate:
+# Lepidoptera 30 days, every other insect or mite 14 days (owner decision 9 Dec 2569).
+EST_NOTE = "ค่าประมาณ เจ้าของตัดสินใจ 9 ธ.ค. 2569"
+EST_LEP = (" ไม่มีข้อมูลรุ่นของชนิดนี้ในแหล่งที่ตรวจ ใช้ 30 วันตามคำตัดสินสำหรับหนอนผีเสื้อ "
+           "(ค่าเฉลี่ยหนอนผีเสื้อขนาดกลาง 30 วัน ช่วง 25-40 วัน ของ doa_safe_2566 " + S66_LOC_CAT + ") " + INF +
+           " แอปต้องบอกลุงว่าเป็นค่าประมาณ")
+EST_OTHER = (" ไม่มีข้อมูลรุ่นของชนิดนี้ในแหล่งที่ตรวจ ใช้ 14 วันตามคำตัดสินสำหรับแมลงและไรอื่น "
+             "(ค่าเพลี้ยไฟเฉลี่ย 14 วัน และไรแดง 14 วัน ของ doa_safe_2566) " + INF + " แอปต้องบอกลุงว่าเป็นค่าประมาณ")
+EST_LONG = {  # species whose order is known for long life cycles: flag, but keep the owner's 14 days
+    "Coleoptera": " ข้อสังเกต: ด้วงชนิดอื่นในตารางนี้มีรุ่นยาวกว่า 14 วันมาก (gold_dust_weevil ระยะหนอน 22-37 วัน, durian_longhorn_borer หลายเดือน) "
+                  "14 วันจึงน่าจะสั้นกว่ารุ่นจริง ซึ่งทำให้กติกาไม่เกิน 3 ครั้งต่อรุ่นหลวมกว่าความจริง เสนอให้เจ้าของพิจารณาใช้ 30 วันแบบ gold_dust_weevil " + INF,
+    "coconut_scale": " ข้อสังเกต: เพลี้ยหอยเกล็ดทุเรียน (durian_scale) ในตารางนี้มีรุ่น 35-40 วัน 14 วันจึงน่าจะสั้นกว่ารุ่นจริงของเพลี้ยหอย "
+                     "เสนอให้เจ้าของพิจารณา " + INF,
+}
+
+# Owner decision 11 Dec 2569: species with no generation data and a long-cycle order use a longer window.
+OWNER_1112 = "เจ้าของตัดสินใจ 11 ธ.ค. 2569"
+EST_OVERRIDE = {  # pest_id: (days, note)
+    "leaf_beetle_aprosterna": ("30", "ด้วง"),
+    "root_grub_leucopholis": ("30", "ด้วง"),
+    "weevil_platytrachelus": ("30", "ด้วง"),
+    # coconut_scale moved to an explicit sourced row (Q39, 11 Dec 2569)
+}
+EST_OVERRIDE_NOTE = {
+    "ด้วง": (" ใช้ 30 วันแทน 14 วัน ค่าประมาณ ไม่มีข้อมูลรุ่นของชนิดนี้ในแหล่งที่ตรวจ "
+             "ใช้ค่าเดียวกับด้วงชนิดอื่นในตารางนี้ (gold_dust_weevil และ durian_longhorn_borer ใช้ 30 วัน) " + INF +
+             " แอปต้องบอกลุงว่าเป็นค่าประมาณ"),
+    "เพลี้ยหอย": (" ใช้ 35 วันแทน 14 วัน ค่าประมาณ ไม่มีข้อมูลรุ่นของชนิดนี้ในแหล่งที่ตรวจ "
+                  "ยืมค่ารุ่นสั้นสุดของเพลี้ยหอยเกล็ดทุเรียน (durian_scale 35-40 วันต่อรุ่น, doa_insect_2562 PDF หน้า 48 บรรทัด 1450-1451) " + INF +
+                  " แอปต้องบอกลุงว่าเป็นค่าประมาณ"),
+}
+
+def estimate_rows(pests, rows):
+    have = {x[0] for x in rows if x[12] == "1"}
+    out = []
+    for p in pests:
+        if p["type"] not in ("แมลง", "ไร") or p["id"] in have:
+            continue
+        if p["id"] in EST_OVERRIDE:
+            days, kind = EST_OVERRIDE[p["id"]]
+            scale = kind == "เพลี้ยหอย"
+            out.append(r(p["id"], "generation", "", "", "",
+                         "ค่าประมาณตามคำตัดสินของเจ้าของ ไม่ใช่ข้อมูลของชนิดนี้", "", [I62] if scale else [A57, I62],
+                         "insect2562 PDF หน้า 48 บรรทัด 1450-1451 (ค่าของ durian_scale)" if scale
+                         else "ดูแถว gold_dust_weevil และ durian_longhorn_borer ในไฟล์นี้", V,
+                         OWNER_1112 + EST_OVERRIDE_NOTE[kind], app=days, est=True))
+            continue
+        lep = p["pathogen_group_or_order"].startswith("Lepidoptera")
+        note = EST_NOTE + (EST_LEP if lep else EST_OTHER)
+        if not lep:
+            note += EST_LONG.get(p["id"], EST_LONG.get(p["pathogen_group_or_order"].split(":")[0], ""))
+        out.append(r(p["id"], "generation", "", "", "",
+                     "ค่าประมาณตามคำตัดสินของเจ้าของ ไม่ใช่ข้อมูลของชนิดนี้", "", [S66],
+                     "safe2566 " + (S66_LOC_CAT if lep else S66_LOC_THRIPS + "; " + S66_LOC_MITE), V,
+                     note, app="30" if lep else "14", est=True))
+    return out
+
+# ------------------------------------------------------------ step 1 (2026-12-09): days_from_gen_start
+# Days from egg laying to the first day of the stage the grower sees. The value is the sum of the
+# preceding stages' days_min (days_typical when days_min is blank). The shortest sum is used because
+# it puts the end of the generation latest, so uses of a group stay counted in the current generation
+# longer (stricter for the "3 uses per generation" rule). Blank = the app counts a full generation from
+# the day seen (the behaviour in the design doc before this column existed).
+STAGE_ORDER = ["egg", "nymph_or_larva", "pupa", "adult"]
+STAGE_TH = {"egg": "ไข่", "nymph_or_larva": "ตัวอ่อนหรือหนอน", "pupa": "ดักแด้", "adult": "ตัวเต็มวัย"}
+DFS = "days_from_gen_start"
+
+def _fmt(x):
+    return ("%.1f" % x).rstrip("0").rstrip(".")
+
+def fill_days_from_gen_start(rows):
+    window = {x[0]: float(x[11]) for x in rows if x[12] == "1"}
+    by = {}
+    for x in rows:
+        if x[1] in STAGE_ORDER:
+            assert x[1] not in by.setdefault(x[0], {}), ("duplicate stage row", x[:2])
+            by[x[0]][x[1]] = x
+    for pid, st in by.items():
+        W = window[pid]
+        total, parts, missing = 0.0, [], None
+        if "egg" not in st:
+            missing = "ไม่มีแถวระยะไข่"
+        for s in STAGE_ORDER:
+            if s not in st:
+                continue
+            row = st[s]
+            if s == "egg":
+                row[14] = "0"
+                add = DFS + " = 0 (วันวางไข่คือวันเริ่มรุ่น)"
+            elif missing:
+                add = DFS + " เว้นว่าง: " + missing + " แอปนับเต็มรุ่นจากวันที่เห็น"
+            else:
+                val = int(total)  # floor: the shorter offset is the safer one
+                calc = " + ".join(parts) + " = " + _fmt(total) + " วัน"
+                if val >= W:
+                    add = (DFS + " เว้นว่าง: ผลรวมระยะก่อนหน้า " + calc + " ไม่น้อยกว่ารอบที่แอปใช้ " + _fmt(W) +
+                           " วัน แปลว่าเมื่อเห็นระยะนี้รุ่นเดิมจบแล้วและรุ่นลูกกำลังเริ่ม แอปนับเต็มรุ่นจากวันที่เห็น " + INF)
+                else:
+                    row[14] = str(val)
+                    add = (DFS + " = " + str(val) + ": ผลรวม days_min ของระยะก่อนหน้า (ใช้ days_typical เมื่อไม่มี days_min) " + calc +
+                           " ปัดลง " + INF + " ใช้ค่าต่ำสุดเพราะทำให้วันจบรุ่นช้าที่สุด (เข้มกว่า) ตัวเลขแต่ละระยะมาจากแหล่งและพืชที่ระบุในแถวนั้น")
+            row[10] = (row[10] + " | " if row[10] else "") + add
+            d = row[2] if row[2] != "" else row[4]
+            if d == "":
+                if not missing:
+                    missing = "ไม่มีอายุขั้นต่ำหรืออายุเฉลี่ยของระยะ" + STAGE_TH[s]
+            else:
+                total += float(d)
+                parts.append(STAGE_TH[s] + " " + d)
+
 def main():
+    pests_rows = list(csv.DictReader(io.open(os.path.join(OUT, "pests.csv"), encoding="utf-8-sig")))
+    ROWS.extend(estimate_rows(pests_rows, ROWS))
+    add_long_real(ROWS)
+    fill_days_from_gen_start(ROWS)
+    for row in ROWS:
+        assert len(row) == len(COLS), row[:2]
+    used = set()
+    for row in ROWS:
+        key = (row[0], row[1])
+        if key in STAGE_DESC and row[1] != "generation":
+            assert key not in used, key
+            used.add(key)
+            row[15], row[16] = STAGE_DESC[key]
+            assert len(row[15]) <= 60, (key, len(row[15]))
+    assert used == set(STAGE_DESC), set(STAGE_DESC) - used
     path = os.path.join(OUT, "pest_life_cycle.csv")
     with io.open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, lineterminator="\r\n")
@@ -234,7 +441,15 @@ def main():
         assert row[0] in pests, row[0]
         for s in filter(None, row[7].split(";")):
             assert s in srcs, s
-    print("pest_life_cycle.csv", len(ROWS))
+    # every insect and mite has an app row; days_from_gen_start is shorter than that pest's window
+    missing = [p["id"] for p in pests_rows if p["type"] in ("แมลง", "ไร") and p["id"] not in app]
+    assert not missing, missing
+    window = {x[0]: float(x[11]) for x in ROWS if x[12] == "1"}
+    for row in ROWS:
+        if row[14]:
+            assert row[1] in STAGE_ORDER and float(row[14]) < window[row[0]], row[:2] + [row[14]]
+    print("pest_life_cycle.csv", len(ROWS), "estimate rows added", len([x for x in ROWS if EST_NOTE in x[10]]),
+          "days_from_gen_start values", len([x for x in ROWS if x[14]]))
 
 if __name__ == "__main__":
     main()
